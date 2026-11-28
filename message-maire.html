@@ -537,7 +537,7 @@ html body .bt-fab{opacity:.92}
   <section class="temoigner" id="temoigner">
     <h1 class="sec-title" id="temoigner-titre"></h1>
     <p class="intro" id="temoigner-intro"></p>
-        <div id="lettre" style="max-width:720px;margin:24px auto;font:400 19px/1.6 Georgia,serif"><p>MESSAGE À INSÉRER</p></div>
+        
   </section>
   <footer id="pied"></footer>
 </div>
@@ -686,7 +686,7 @@ html body .bt-fab{opacity:.92}
 
     var t = d.temoigner || {};
     $("temoigner-titre").innerHTML = 'Message à <span style="color:#b8975a">Monsieur le maire</span>';
-    $("temoigner-intro").textContent = "Message de Bondy TV Magazine à Monsieur le maire, Stéphane Hervé.";
+    $("temoigner-intro").style.display = "none";
     if (t.encart && t.encart.citation && document.getElementById("t-side")) { var sd = document.getElementById("t-side"); sd.innerHTML = "<blockquote>" + esc(t.encart.citation) + '</blockquote><p class="t-auteur">' + esc(t.encart.auteur || "") + "</p><p>" + esc(t.encart.texte || "") + "</p>"; sd.hidden = false; }
 
     var p = d.proposer || {};
