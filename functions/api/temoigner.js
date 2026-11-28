@@ -5,7 +5,7 @@ import { json, clean, cleanLine, normTel, validLink, sameOrigin, limit } from ".
 
 const MAX_PIECE = 8 * 1024 * 1024;
 const MAX_AUDIO = 4 * 1024 * 1024;
-const TYPES = ["Un témoignage", "Une vidéo", "Mon point de vue (vidéo d'1 min 10 maximum)", "Une photo", "Une idée de sujet", "Logement", "Ce qui doit changer à Bondy", "L'essentiel", "Invité du podcast", "Idée de t-shirt (boutique)"];
+const TYPES = ["Message à Monsieur le maire", "Un témoignage", "Une vidéo", "Mon point de vue (vidéo d'1 min 10 maximum)", "Une photo", "Une idée de sujet", "Logement", "Ce qui doit changer à Bondy", "L'essentiel", "Invité du podcast", "Idée de t-shirt (boutique)"];
 
 function typeReel(u8, claim) {
   if (u8.length > 4 && u8[0] === 0x25 && u8[1] === 0x50 && u8[2] === 0x44 && u8[3] === 0x46) return "application/pdf";
@@ -43,8 +43,8 @@ export async function onRequestPost({ request, env }) {
   const id = ts + "-" + suf;
   let page = "";
   try { page = new URL(request.headers.get("Referer") || "").pathname.replace(/\.html$/, "").replace(/^\//, ""); } catch (e) {}
-  if (["logement", "essentiel", "temoigner", "ecrire"].indexOf(page) < 0) page = "";
-  if (page === "ecrire") page = "temoigner";
+  if (["logement", "essentiel", "temoigner", "ecrire", "message-maire"].indexOf(page) < 0) page = "";
+  if (page === "ecrire" || page === "message-maire") page = "temoigner";
   const rec = { nom, tel, adresse, type, message, lien: lien || "", ts, page };
   const file = f.get("piece");
   if (file && typeof file !== "string" && file.size) {
