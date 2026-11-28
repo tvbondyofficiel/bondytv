@@ -549,7 +549,7 @@ h1 em, .ed-head h1 em, .pubpage .ici h1 em, .bi-head h1 em, .ph-head h1 em { col
 .shop .qty button{width:48px;height:48px;border:0;background:none;font:700 22px/1 var(--body);cursor:pointer;color:inherit}.shop .qty span{min-width:44px;text-align:center;font:700 18px/1 var(--body)}
 .shop .sum{background:#fff;color:#12141c;border:1px solid rgba(18,20,28,.12);border-radius:12px;padding:16px 18px;display:flex;flex-direction:column;gap:6px}
 .shop .sum div{display:flex;justify-content:space-between}.shop .sum .tot{border-top:1px solid #e1dbcc;padding-top:8px;margin-top:4px;font-weight:800;font-size:20px}
-.shop .pp{background:#ffc439;color:#12141c;border:0;border-radius:10px;min-height:56px;font:800 18px/1 var(--body);cursor:pointer;width:100%;display:flex;align-items:center;justify-content:center;gap:10px}
+.shop .pp.su{background:#12141c;color:#fff;margin-top:10px}.shop .suform{display:grid;gap:8px;margin-top:10px}.shop .suform input{padding:12px 14px;border:1px solid rgba(18,20,28,.25);border-radius:8px;font:500 16px var(--body);width:100%;box-sizing:border-box}.shop .pp{background:#ffc439;color:#12141c;border:0;border-radius:10px;min-height:56px;font:800 18px/1 var(--body);cursor:pointer;width:100%;display:flex;align-items:center;justify-content:center;gap:10px}
 .shop .pp[disabled],.shop .pp[aria-disabled=true]{opacity:.5;cursor:not-allowed}
 .shop .pp i{font-style:italic;font-weight:800;color:#003087}.shop .pp i u{text-decoration:none;color:#009cde}
 .shop .note{font-size:14px;color:var(--muted);line-height:1.5;margin:0}
@@ -682,7 +682,7 @@ html body .bt-fab{opacity:.92}
     var cols = b.collections || [];
     var head = "";
     if (!b.actif) head += '<p class="apercu">Aperçu privé : la boutique n’est pas encore visible du public. Elle apparaîtra dans le menu quand tu l’activeras dans le tableau de bord.</p>';
-    if (Q.has("merci")) head += '<p class="merci">Merci pour ta commande ! Tu vas recevoir un mail de confirmation de PayPal. Nous préparons ton colis.</p>';
+    if (Q.has("merci")) head += '<p class="merci">Merci pour ta commande ! Tu vas recevoir un mail de confirmation. Nous préparons ton colis.</p>';
 
     var aid = Q.get("article");
     var art = aid && arts.filter(function (a) { return a.id === aid; })[0];
@@ -783,8 +783,8 @@ html body .bt-fab{opacity:.92}
     h0 += '<div><span class="lb">3 · Couleur du t-shirt</span><div class="sw" id="psc"></div></div><div><span class="lb">4 · Couleur du texte</span><div class="sw" id="psk"></div></div>';
     if (tailles.length) h0 += '<div><span class="lb">5 · Taille</span><div class="sz" role="group" aria-label="Taille" id="psz"></div></div>';
     h0 += '<div><span class="lb">Quantité</span><div class="qty"><button type="button" id="pqm" aria-label="Moins">−</button><span id="pqn" aria-live="polite">1</span><button type="button" id="pqp" aria-label="Plus">+</button></div></div>';
-    h0 += '<div><span class="lb">6 · Pour t’envoyer ton aperçu et te prévenir</span><div class="row2"><input class="ti" id="pnom" placeholder="Prénom et nom" autocomplete="name"><input class="ti" id="pmail" type="email" placeholder="Ton e-mail" autocomplete="email"></div><input class="ti" id="ptel" type="tel" placeholder="Téléphone (facultatif)" autocomplete="tel"></div>';
-    h0 += '<div class="sum" id="psum"></div><button type="button" class="pp" id="ppay"></button><p class="msg" id="pmsg" role="status"></p><p class="note">Tu paies avec PayPal. Ton texte et l’image de ton t-shirt sont envoyés à Bondy TV avant le paiement, pour qu’on imprime exactement ce que tu as vu. Ton adresse de livraison est demandée sur PayPal.' + (b.delai_livraison ? " Délai : " + esc(b.delai_livraison) + "." : "") + "</p>";
+    h0 += '<div><span class="lb">6 · Pour t’envoyer ton aperçu et te prévenir</span><div class="row2"><input class="ti" id="pnom" placeholder="Prénom et nom" autocomplete="name"><input class="ti" id="pmail" type="email" placeholder="Ton e-mail" autocomplete="email"></div><input class="ti" id="ptel" type="tel" placeholder="Téléphone (facultatif)" autocomplete="tel">' + (b.sumup_actif && b.sumup_code ? '<input class="ti" id="padr" placeholder="Adresse de livraison (pour le paiement par carte)" autocomplete="street-address">' : "") + "</div>";
+    h0 += '<div class="sum" id="psum"></div><button type="button" class="pp" id="ppay"></button>' + (b.sumup_actif && b.sumup_code ? '<button type="button" class="pp su" id="psu">Payer par carte bancaire</button>' : "") + '<p class="msg" id="pmsg" role="status"></p><p class="note">Tu paies avec PayPal. Ton texte et l’image de ton t-shirt sont envoyés à Bondy TV avant le paiement, pour qu’on imprime exactement ce que tu as vu. Ton adresse de livraison est demandée sur PayPal.' + (b.delai_livraison ? " Délai : " + esc(b.delai_livraison) + "." : "") + "</p>";
     h0 += "</div></div>" + shopInfo(b);
     box.innerHTML = h0;
     var cv = document.getElementById("pcv"), ctx = cv.getContext("2d");
@@ -840,6 +840,8 @@ html body .bt-fab{opacity:.92}
       if (!L.length) { say("Écris au moins une ligne de texte.", true); return; }
       if (nom.length < 3) { say("Écris ton prénom et ton nom.", true); return; }
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(mail)) { say("Écris une adresse e-mail valide.", true); return; }
+      var su = !!window.__su; window.__su = false; var adr = ((document.getElementById("padr") || {}).value || "").trim();
+      if (su && adr.length < 8) { say("Écris ton adresse de livraison.", true); return; }
       if (apercu) { say("Mode aperçu : rien n’est envoyé.", false); return; }
       pb.setAttribute("aria-disabled", "true"); say("Envoi de ton aperçu…", false);
       draw(true);
@@ -848,6 +850,7 @@ html body .bt-fab{opacity:.92}
         var fd = new FormData(); fd.append("image", blob, "tshirt.png"); fd.append("article", a.id); fd.append("taille", st.t || ""); fd.append("quantite", st.q); fd.append("lignes", JSON.stringify(L)); fd.append("police", FONTS[st.f][0]); fd.append("couleur_tshirt", st.c); fd.append("couleur_texte", st.k); fd.append("nom", nom); fd.append("email", mail); fd.append("telephone", tel); fd.append("pos_x", Math.round(st.x)); fd.append("pos_y", Math.round(st.y)); fd.append("zoom", st.z); fd.append("botcheck", "");
         fetch("/api/perso", { method: "POST", body: fd }).then(function (r) { return r.json().catch(function () { return {}; }); }).then(function (j) {
           if (!j.ok) { var E = { mail: "La commande personnalisée n’est pas encore ouverte. Reviens bientôt.", trop_de_tentatives: "Trop d’essais. Réessaie plus tard.", image: "L’image n’a pas pu être créée. Réessaie." }; say(E[j.error] || "L’envoi n’a pas marché. Réessaie.", true); sum(); return; }
+          if (su) { return fetch("/api/sumup", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ article: a.id, taille: st.t || "", quantite: st.q, perso: j.ref, nom: nom, email: mail, telephone: tel, adresse: adr }) }).then(function (r2) { return r2.json().catch(function () { return {}; }); }).then(function (k) { if (k.ok && k.url) { location.href = k.url; return; } say("Le paiement par carte n’a pas démarré. Réessaie ou paie avec PayPal.", true); sum(); }).catch(function () { say("Le paiement par carte n’a pas démarré. Réessaie ou paie avec PayPal.", true); sum(); }); }
           var u = "https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=" + encodeURIComponent(b.paypal_email) +
             "&item_name=" + encodeURIComponent(a.nom + " perso " + j.ref + (st.t ? " - taille " + st.t : "") + " (Bondy TV)") + "&item_number=" + encodeURIComponent(j.ref) +
             "&amount=" + Number(a.prix || 0).toFixed(2) + "&quantity=" + st.q + "&shipping=" + Number(b.frais_livraison || 0).toFixed(2) + "&shipping2=0.00" +
@@ -857,6 +860,7 @@ html body .bt-fab{opacity:.92}
         }).catch(function () { say("L’envoi n’a pas marché. Réessaie.", true); sum(); });
       }, "image/png");
     });
+    var psu = document.getElementById("psu"); if (psu) psu.addEventListener("click", function () { window.__su = true; document.getElementById("ppay").click(); });
     fonts(); sw("psc", TEES, "c"); sw("psk", INKS, "k"); sizes(); sum(); draw();
     if (document.fonts && document.fonts.load) Promise.all(FONTS.map(function (x) { return document.fonts.load(x[3] + " 40px " + x[2].split(",")[0]); })).then(draw).catch(function () {});
   }
@@ -865,7 +869,7 @@ html body .bt-fab{opacity:.92}
     if (a.perso) return persoProduct(b, a, cols, head);
     var col = cols.filter(function (c) { return c.id === a.collection; })[0];
     var tailles = a.tailles || [];
-    var st = { t: null, q: 1, i: 0 };
+    var st = { t: null, q: 1, i: 0, n: "", m: "", p: "", a: "", ouvert: false };
     var back = '<a class="back" href="/boutique.html' + (col ? "?collection=" + encodeURIComponent(col.id) + (apercu ? "&apercu=1" : "") : (apercu ? "?apercu=1" : "")) + '">← ' + (col ? esc(col.nom) : "Retour à la boutique") + "</a>";
     document.title = a.nom + " · Boutique · Bondy TV Magazine";
     var ph = (a.photos || []).filter(img);
@@ -893,12 +897,26 @@ html body .bt-fab{opacity:.92}
       if (out) h += '<p class="err">Cet article est épuisé pour le moment.</p>';
       else if (!b.paypal_email) h += '<button type="button" class="pp" disabled><i>Pay<u>Pal</u></i> Paiement bientôt disponible</button>';
       else h += '<button type="button" class="pp" id="pay"' + (can ? "" : ' aria-disabled="true"') + "><i>Pay<u>Pal</u></i> " + (tailles.length && !st.t ? "Choisis une taille" : "Payer maintenant") + "</button>";
+      if (!out && b.sumup_actif && b.sumup_code) h += '<details class="sudet"' + (st.ouvert ? " open" : "") + '><summary style="cursor:pointer;font-weight:700;margin-top:12px">Ou payer par carte bancaire</summary><div class="suform"><input id="sn" placeholder="Prénom et nom" autocomplete="name" value="' + esc(st.n) + '"><input id="sm" type="email" placeholder="Ton e-mail" autocomplete="email" value="' + esc(st.m) + '"><input id="sp" type="tel" placeholder="Téléphone (facultatif)" autocomplete="tel" value="' + esc(st.p) + '"><input id="sa" placeholder="Adresse de livraison" autocomplete="street-address" value="' + esc(st.a) + '"><button type="button" class="pp su" id="sumup">' + (tailles.length && !st.t ? "Choisis une taille" : "Payer par carte bancaire") + '</button><p class="msg" id="sumsg" role="status"></p></div></details>';
       h += '<p class="note">Paiement sécurisé par PayPal. Ton adresse de livraison est demandée sur PayPal, puis tu reçois un mail de confirmation.' + (b.delai_livraison ? " Délai de livraison : " + esc(b.delai_livraison) + "." : "") + "</p>";
       h += "</div></div>" + shopInfo(b);
       box.innerHTML = h;
       box.querySelectorAll("[data-t]").forEach(function (x) { x.addEventListener("click", function () { st.t = x.getAttribute("data-t"); draw(); }); });
       box.querySelectorAll("[data-q]").forEach(function (x) { x.addEventListener("click", function () { st.q = Math.max(1, Math.min(10, st.q + Number(x.getAttribute("data-q")))); draw(); }); });
       box.querySelectorAll("[data-i]").forEach(function (x) { x.addEventListener("click", function () { st.i = Number(x.getAttribute("data-i")); draw(); }); });
+      var sd = box.querySelector(".sudet"); if (sd) sd.addEventListener("toggle", function () { st.ouvert = sd.open; });
+      [["sn", "n"], ["sm", "m"], ["sp", "p"], ["sa", "a"]].forEach(function (x) { var el = document.getElementById(x[0]); if (el) el.addEventListener("input", function () { st[x[1]] = el.value; }); });
+      var sb = document.getElementById("sumup");
+      if (sb) sb.addEventListener("click", function () {
+        var msg = document.getElementById("sumsg"); function m(t) { msg.textContent = t; msg.className = "msg err"; }
+        if (tailles.length && !st.t) { m("Choisis ta taille."); return; }
+        if (st.n.trim().length < 3) { m("Écris ton prénom et ton nom."); return; }
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(st.m.trim())) { m("Écris une adresse e-mail valide."); return; }
+        if (st.a.trim().length < 8) { m("Écris ton adresse de livraison."); return; }
+        if (apercu) { m("Mode aperçu : rien n’est envoyé."); return; }
+        sb.disabled = true; msg.textContent = "Ouverture du paiement…"; msg.className = "msg";
+        fetch("/api/sumup", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ article: a.id, taille: st.t || "", quantite: st.q, nom: st.n.trim(), email: st.m.trim(), telephone: st.p.trim(), adresse: st.a.trim() }) }).then(function (r) { return r.json().catch(function () { return {}; }); }).then(function (k) { if (k.ok && k.url) { location.href = k.url; return; } sb.disabled = false; m("Le paiement par carte n’a pas démarré. Réessaie ou paie avec PayPal."); }).catch(function () { sb.disabled = false; m("Le paiement par carte n’a pas démarré. Réessaie ou paie avec PayPal."); });
+      });
       var pay = document.getElementById("pay");
       if (pay) pay.addEventListener("click", function () {
         if (!can) return;

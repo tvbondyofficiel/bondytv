@@ -2234,7 +2234,9 @@
         "perso": true,
         "infos": []
       }
-    ]
+    ],
+    "sumup_code": "MESECVA2",
+    "sumup_actif": false
   },
   "pages_libres": [
     {
