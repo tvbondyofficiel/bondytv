@@ -902,7 +902,7 @@ html body .bt-fab{opacity:.92}
       return '<section class="sx-sec"><header class="sx-h"><i>' + nb(sxn) + '</i><h3>' + esc(g.t) + '</h3><span>' + g.items.length + (g.items.length > 1 ? " sujets" : " sujet") + '</span></header><ul class="sx-g">' + g.items.map(sxCard).join("") + '</ul></section>';
     }).join("");
     var nn = String(d.numero || "").replace(/\D/g, "") || "1", st = String(d.sommaire_titre || "Dans ce numéro").split(" "), sl = st.pop();
-    $("sommaire").innerHTML = '<div class="ph-head"><h1>' + esc(st.join(" ")) + ' <em>' + esc(sl) + '</em></h1><p>N°' + esc(nn) + ' · ' + arts.length + ' sujets à découvrir, des gens d\'ici, des histoires vraies.</p></div>' + smc + '<h3 class="mo-more">Et aussi dans le magazine</h3><ul class="mo-pages">' + more + "</ul>";
+    $("sommaire").innerHTML = '<div class="ph-head"><h1>' + esc(st.join(" ")) + ' <em>' + esc(sl) + '</em></h1><p>N°' + esc(nn) + ' · ' + arts.length + ' sujets à découvrir, des gens d\'ici, des histoires vraies.</p><p style="margin-top:16px"><a class="btn" href="/magazine/n2.html">Lire le magazine page par page</a> <a class="btn" href="/magazine/bondy-tv-magazine-n2.pdf" download>Télécharger le PDF</a></p></div>' + smc + '<h3 class="mo-more">Et aussi dans le magazine</h3><ul class="mo-pages">' + more + "</ul>";
 
     var cats = [];
     list.forEach(function (a) { if (a.rubrique && cats.indexOf(a.rubrique) < 0) cats.push(a.rubrique); });
