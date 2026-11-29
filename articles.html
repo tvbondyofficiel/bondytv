@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Actualité · Bondy TV Magazine</title>
+<title>Articles · Bondy TV Magazine</title>
 <meta property="og:type" content="website"><meta property="og:site_name" content="Bondy TV Magazine"><meta property="og:locale" content="fr_FR"><meta property="og:title" content="Articles du magazine · Bondy TV Magazine"><meta property="og:description" content="Tous les articles de Bondy TV Magazine : actualité de Bondy (93), culture et balades, histoire, commerce, solidarité et vie locale."><meta property="og:url" content="https://www.bondytv.com/articles.html"><meta property="og:image" content="https://www.bondytv.com/images/partage.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://www.bondytv.com/articles.html">
 <meta property="og:url" content="https://www.bondytv.com/articles.html">
@@ -685,6 +685,7 @@ html body .bt-fab{opacity:.92}
       <a class="nav-home" href="/">Accueil</a>
       <a class="nav-home" href="/images.html">Voir</a>
       <a class="nav-home" href="/magazine/n2.html">Le magazine</a>
+      <a class="nav-home" href="/articles.html" aria-current="page">Articles</a>
       <a class="nav-home" href="/numeros.html">Numéros PDF</a>
       <a class="nav-home" href="/temoigner.html">Participer</a>
       <a class="nav-home" href="/tribune.html">Tribune</a>
@@ -899,7 +900,7 @@ html body .bt-fab{opacity:.92}
     var cats = [];
     list.forEach(function (a) { var c = window.btvSec(a.rubrique); if (c && cats.indexOf(c) < 0) cats.push(c); });
     cats.sort(function (x, y) { var o = window.BTV_SECTIONS.map(function (q) { return q.t; }), i = o.indexOf(x), j = o.indexOf(y); return (x === "À la une" ? -1 : i < 0 ? 99 : i) - (y === "À la une" ? -1 : j < 0 ? 99 : j); });
-    var tt = String("L’actualité de Bondy").split(" "), tl = tt.pop();
+    var tt = String("Les articles de Bondy").split(" "), tl = tt.pop();
     var f = '<div class="ar-head"><h1>' + esc(tt.join(" ")) + " <em>" + esc(tl) + '</em></h1><p>Écrit par l\u2019équipe de Bondy TV. Les textes des habitants et des associations sont dans <a href="/vos-articles.html">Articles des habitants</a>.</p></div><div class="filters ar-filters" role="group" aria-label="Filtrer par rubrique"><button type="button" data-f="all" aria-pressed="true">Tous</button>';
     f += cats.map(function (k) { return '<button type="button" data-f="' + esc(k) + '" aria-pressed="false">' + esc(k) + "</button>"; }).join("");
     f += '</div><div class="ar-empty" id="ar-empty" hidden></div><div class="grid ar-grid">' + (function () {
