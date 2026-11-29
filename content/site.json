@@ -507,7 +507,7 @@
     }
   ],
   "banniere": {
-    "actif": true,
+    "actif": false,
     "annonceur": "Bondy TV",
     "image": "/images/pub-bondytv.jpg",
     "lien": "/temoigner.html",
