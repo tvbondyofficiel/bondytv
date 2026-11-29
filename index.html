@@ -383,6 +383,8 @@ footer .social { display: flex; justify-content: center; align-items: center; ga
 .une2 .mag { margin: 0 0 8px; }
 .cov { position: relative; margin-top: 18px; aspect-ratio: 16 / 9; overflow: hidden; background: var(--surface); box-shadow: 10px 10px 0 var(--beige); }
 .cov img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; display: block; }
+.cov:has(img[src*="numero-2"]) { aspect-ratio: 794 / 1123; max-width: 640px; margin-left: auto; margin-right: auto; }
+.cov:has(img[src*="numero-2"])::after { display: none; }
 .cov::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(8,10,16,.78) 0%, rgba(8,10,16,.25) 45%, transparent 70%); pointer-events: none; }
 .cov-lines { position: absolute; z-index: 2; left: 0; bottom: 0; right: 18%; display: flex; flex-direction: column; align-items: flex-start; gap: 7px; padding: 0 0 22px 0; }
 .cov-lines a { display: inline-block; text-decoration: none; font-family: var(--display); text-transform: uppercase; font-weight: 700; line-height: 1; font-size: clamp(20px, 3.4vw, 36px); padding: 9px 18px 9px 22px; background: rgba(12,14,22,.9); color: #fff; }
