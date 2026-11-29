@@ -34,7 +34,14 @@
   "couverture": {
     "image": "/images/numero-2-photo.jpg",
     "image_description": "Un homme applaudi à la tribune, puis le même homme seul, assis sur des marches : L’homme qui avait oublié la lumière",
-    "lignes": []
+    "lignes": [
+      {
+        "titre": "L’homme qui avait oublié la lumière",
+        "sous_titre": "Point de vue",
+        "cible": "n2-lumiere",
+        "en_rouge": false
+      }
+    ]
   },
   "articles_titre": "Les articles du magazine",
   "titre_site": "Bondy TV Mag",
@@ -2289,5 +2296,78 @@
       }
     ]
   },
-  "livres_bientot": true
+  "livres_bientot": true,
+  "message_maire": {
+    "actuel": {
+      "numero": "N°2",
+      "titre_debut": "Monsieur le maire,",
+      "titre_fin": "qu'en est-il de votre responsabilité ?",
+      "chapo": "Au-delà des fêtes, des animations et des événements, quel est réellement le rôle du maire et de ses élus auprès des habitants de Bondy ?",
+      "chapo2": "C'est une question que les Bondynois sont en droit de se poser.",
+      "blocs": [
+        {
+          "type": "p",
+          "texte": "Organiser des festivités, participer à des cérémonies, danser et partager des moments conviviaux font partie de la vie municipale. Mais est-ce vraiment cela, l'essentiel d'un mandat d'élu ?"
+        },
+        {
+          "type": "p",
+          "texte": "Le rôle d'un maire est avant tout de diriger la commune, de prendre des décisions, de gérer les finances publiques, de veiller au bon fonctionnement des services municipaux et surtout de répondre aux préoccupations de ses habitants."
+        },
+        {
+          "type": "p",
+          "texte": "Être maire, ce n'est pas seulement occuper une fonction ou représenter une ville lors des événements. C'est assumer des responsabilités, prendre des engagements et rendre des comptes."
+        },
+        {
+          "type": "p",
+          "texte": "Mais aujourd'hui, une question revient chez certains habitants : où sont passés les élus que l'on voyait autrefois à votre écoute ?"
+        },
+        {
+          "type": "p",
+          "texte": "Il fut un temps où la proximité avec les habitants semblait davantage mise en avant. On voyait des élus sur le terrain, disponibles pour échanger, écouter les difficultés et entendre les revendications."
+        },
+        {
+          "type": "p",
+          "texte": "Aujourd'hui, certains Bondynois ont le sentiment de ne plus retrouver cette même proximité. Les habitants ont parfois l'impression que les portes sont moins accessibles, que les réponses se font attendre et que leurs préoccupations ne trouvent pas toujours d'écho."
+        },
+        {
+          "type": "p",
+          "texte": "Est-ce une évolution de la manière de gouverner ? Une fatigue du pouvoir ? Un éloignement progressif des réalités quotidiennes ? Nous ne pouvons pas présumer des raisons, mais nous pouvons poser la question."
+        },
+        {
+          "type": "p",
+          "texte": "Après plusieurs années aux responsabilités, les attentes sont pourtant toujours là : propreté, sécurité, logement, emploi, commerces, jeunesse, solidarité et amélioration du cadre de vie."
+        },
+        {
+          "type": "p",
+          "texte": "Les habitants ne demandent pas uniquement des événements festifs. Ils attendent des décisions concrètes, une présence sur le terrain et des réponses à leurs problèmes quotidiens."
+        },
+        {
+          "type": "p",
+          "texte": "Monsieur le Maire, votre responsabilité ne s'arrête pas aux discours et aux inaugurations. Elle commence aussi lorsque les habitants vous interpellent et attendent des réponses."
+        },
+        {
+          "type": "citation",
+          "texte": "Une fonction élective n'est pas un privilège personnel. C'est un engagement envers toute une population."
+        },
+        {
+          "type": "question",
+          "texte": "Alors, Monsieur le Maire, une question mérite aujourd'hui une réponse claire : avez-vous toujours la même volonté d'être au contact des habitants et d'entendre leurs difficultés ?"
+        },
+        {
+          "type": "p",
+          "texte": "Bondy a besoin d'élus présents, accessibles et responsables. Des élus qui ne se souviennent pas des habitants uniquement lorsqu'il faut célébrer ou communiquer, mais qui restent à leurs côtés tout au long de l'année."
+        },
+        {
+          "type": "p",
+          "texte": "Car être élu, c'est recevoir la confiance des habitants. Être responsable, c'est ne jamais oublier pourquoi ils vous ont accordé cette confiance."
+        },
+        {
+          "type": "citation",
+          "texte": "Les Bondynois ne demandent pas des promesses supplémentaires. Ils demandent de la présence, de l'écoute, des actes et des comptes."
+        }
+      ],
+      "fin": "Monsieur le Maire, les habitants attendent des réponses."
+    },
+    "precedents": []
+  }
 }
