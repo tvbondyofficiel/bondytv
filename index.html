@@ -385,6 +385,9 @@ footer .social { display: flex; justify-content: center; align-items: center; ga
 .cov img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; display: block; }
 .cov:has(img[src*="numero-2"]) { aspect-ratio: 3 / 2; }
 .cov:has(img[src*="numero-2"])::after { display: none; }
+.voix-accueil { position: fixed; top: 16px; right: 16px; z-index: 50; }
+.voix-accueil button { display: inline-flex; align-items: center; gap: 8px; font: 700 14px/1 var(--display, Arial, sans-serif); letter-spacing: .1em; text-transform: uppercase; padding: 10px 18px; border: 0; border-radius: 999px; background: var(--beige, #f3ead2); color: #12141c; cursor: pointer; box-shadow: 0 2px 8px rgba(0,0,0,.15); }
+.voix-accueil button[aria-pressed="true"] { background: #12141c; color: #fff; }
 .cov::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(8,10,16,.78) 0%, rgba(8,10,16,.25) 45%, transparent 70%); pointer-events: none; }
 .cov-lines { position: absolute; z-index: 2; left: 0; bottom: 0; right: 18%; display: flex; flex-direction: column; align-items: flex-start; gap: 7px; padding: 0 0 22px 0; }
 .cov-lines a { display: inline-block; text-decoration: none; font-family: var(--display); text-transform: uppercase; font-weight: 700; line-height: 1; font-size: clamp(20px, 3.4vw, 36px); padding: 9px 18px 9px 22px; background: rgba(12,14,22,.9); color: #fff; }
@@ -680,6 +683,7 @@ html body .bt-fab{opacity:.92}
   <h1 class="sr-only">Bondy TV Magazine : le magazine gratuit de Bondy</h1>
   <section class="dia" id="diaporama" aria-label="Diaporama de photos" hidden></section>
   <section class="une une2" id="top"><p class="loading">Chargement du magazine…</p></section>
+  <div class="voix-accueil" id="voix-accueil"><button type="button" id="voix-btn" aria-label="Écouter la voix" aria-pressed="false"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg><span id="voix-txt">Écouter</span></button><audio id="voix-audio" src="/audio/accueil-n2.mp3" preload="auto"></audio></div>
   <p class="share-site"><a href="https://wa.me/?text=Bondy%20TV%20Magazine%2C%20le%20m%C3%A9dia%20gratuit%20des%20Bondynois%20%3A%20https%3A%2F%2Fwww.bondytv.com" target="_blank" rel="noopener">Partager Bondy TV avec vos proches</a></p>
   <section class="found" id="essentiel" aria-labelledby="foundt">
     <h2 class="fbt" id="foundt"><a href="/essentiel.html">L’essentiel de Bondy TV</a></h2>
@@ -1130,5 +1134,22 @@ fetch("/content/site.json",{cache:"no-store"}).then(function(r){return r.json()}
  b.onclick=function(){if(au.paused){if(a.type==="video")au.style.display="block";au.play().catch(function(){});}else{au.pause();}};
  au.onplay=function(){set(true)};au.onpause=function(){set(false)};au.onended=function(){set(false);au.currentTime=0;if(a.type==="video")au.style.display="none"};
 }).catch(function(){});})();</script>
+<script>
+(function () {
+  var a = document.getElementById("voix-audio"), b = document.getElementById("voix-btn"), t = document.getElementById("voix-txt");
+  if (!a || !b) return;
+  var started = false;
+  function maj() { var on = !a.paused; b.setAttribute("aria-pressed", on ? "true" : "false"); t.textContent = on ? "Pause" : "Écouter"; }
+  function lire() { var p = a.play(); if (p && p.then) p.then(function () { started = true; maj(); }, function () { maj(); }); }
+  b.addEventListener("click", function (e) { e.stopPropagation(); started = true; if (a.paused) lire(); else a.pause(); maj(); });
+  a.addEventListener("play", maj); a.addEventListener("pause", maj); a.addEventListener("ended", maj);
+  var dejaLu = false; try { dejaLu = sessionStorage.getItem("voix-n2") === "1"; } catch (e) {}
+  if (dejaLu) return;
+  try { sessionStorage.setItem("voix-n2", "1"); } catch (e) {}
+  lire();
+  function premier() { if (!started && a.paused) lire(); ["click", "touchstart", "keydown", "scroll"].forEach(function (n) { window.removeEventListener(n, premier, true); }); }
+  ["click", "touchstart", "keydown", "scroll"].forEach(function (n) { window.addEventListener(n, premier, true); });
+})();
+</script>
 </body>
 </html>
