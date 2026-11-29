@@ -2214,13 +2214,6 @@
         "texte": "La fierté de Bondy.",
         "photo": "",
         "exemple": true
-      },
-      {
-        "id": "a-ton-texte",
-        "nom": "À ton texte",
-        "texte": "Écris tes mots, on les imprime pour toi.",
-        "photo": "",
-        "exemple": true
       }
     ],
     "articles": [
