@@ -854,28 +854,22 @@ html body .bt-fab{opacity:.92}
       var tt = esc(ei.titre || "Bondy en images").split(" ");
       var last = tt.pop();
       var html = '<div class="ph-head" id="images"><h1>' + tt.join(" ") + ' <em>' + last + '</em></h1>' + (ei.introduction ? '<p>' + esc(ei.introduction) + '</p>' : "") + '</div><div class="hs-inv va-design"><div><h2>Vous aimez la photo ?</h2><p>Habitants de Bondy, amateurs ou passionnés : envoyez-nous vos plus belles images de la ville. Les meilleures sont publiées avec votre nom. Les photos doivent être de vous.</p></div><a class="hs-btn" href="/temoigner.html">Envoyer ma photo</a></div><h2 class="hs-t">Les photos de Bondy</h2><div class="mos">';
-      var BIG = [0, 19, 30, 36, 31], smalls = [], bigs = BIG.filter(function (k) { return ph[k]; });
-      ph.forEach(function (x, i) { if (bigs.indexOf(i) < 0) smalls.push(i); });
-      var mv = smalls.indexOf(4); if (mv > -1) { smalls.splice(mv, 1); smalls.splice(Math.min(smalls.length, mv + 7), 0, 4); }
-      function nn(i) { var n = String(i + 1); return n.length < 2 ? "0" + n : n; }
-      function btn(i, cls) { var x = ph[i]; return '<button type="button" class="mb ' + cls + '" data-i="' + i + '" aria-label="Voir en grand : ' + esc(x.titre) + '"><img src="' + esc(x.image) + '" alt="' + esc(x.description || x.titre) + '" loading="' + (i < 4 ? "eager" : "lazy") + '"><span class="mb-c"><i>' + nn(i) + '</i><b>' + esc(x.titre) + '</b></span></button>'; }
-      var per = [5, 5, 5, 5, 4], pos = 0;
-      bigs.forEach(function (bi, k) {
-        var n = per[k] || 5, grp = smalls.slice(pos, pos + n); pos += n;
-        var bx = ph[bi], rev = k % 2 === 1, tile = n === 4 ? "mb-tile wide" : "mb-tile";
-        html += '<div class="mblock' + (rev ? " rev" : "") + '">' + btn(bi, "mb-big") + grp.map(function (i) { return btn(i, "mb-s"); }).join("") +
-          '<div class="' + tile + '"><span class="mt-n">' + nn(k) + '</span><b>' + esc(bx.titre) + '</b>' + (bx.legende ? '<small>' + esc(bx.legende) + '</small>' : "") + (n === 4 ? '<a class="mt-a" href="/temoigner.html">Envoyer ma photo →</a>' : "") + '</div></div>';
-      });
-      if (pos < smalls.length) { html += '<div class="mblock extra">' + smalls.slice(pos).map(function (i) { return btn(i, "mb-s"); }).join("") + '</div>'; }
+      html += '<style>.gm{display:flex;flex-direction:column;gap:12px;max-width:1120px;margin:0 auto}.gm .gr{display:flex;gap:12px}.gm .mb{display:block;min-width:0;margin:0;padding:0;border:0;background:none;cursor:zoom-in}.gm .mb img{display:block;width:100%;height:auto;border-radius:4px}</style><div class="gm" id="gm"></div>';
       html += '</div><div class="lb" hidden role="dialog" aria-modal="true" aria-label="Photo en grand"><button class="x" aria-label="Fermer">×</button><button class="pv" aria-label="Précédente">‹</button><button class="nx" aria-label="Suivante">›</button><figure><img alt=""><figcaption></figcaption></figure></div>';
       document.getElementById("gal").innerHTML = html;
       var lb = document.querySelector(".lb"), cur = 0;
       function show(i) { cur = (i + ph.length) % ph.length; var x = ph[cur]; lb.querySelector("img").src = x.image; lb.querySelector("img").alt = x.description || x.titre; lb.querySelector("figcaption").innerHTML = "<b>" + esc(x.titre) + "</b>" + esc(x.legende || ""); lb.hidden = false; }
-      document.querySelectorAll(".mb").forEach(function (b) { b.addEventListener("click", function () { show(+b.dataset.i); }); });
       lb.querySelector(".x").onclick = function () { lb.hidden = true; };
       lb.querySelector(".pv").onclick = function () { show(cur - 1); };
       lb.querySelector(".nx").onclick = function () { show(cur + 1); };
       lb.addEventListener("click", function (e) { if (e.target === lb) lb.hidden = true; });
+
+      (function () { var box = document.getElementById("gm"), ars = [], n = 0;
+        function go() { var rows = [[0, 1, 2], [3, 4, 5], [6, 7]], h = "";
+          rows.forEach(function (r) { var idx = r.filter(function (i) { return ph[i]; }); if (!idx.length) return;
+            h += '<div class="gr">' + idx.map(function (i) { var x = ph[i]; return '<button type="button" class="mb" data-i="' + i + '" style="flex:' + ars[i] + ' 1 0" aria-label="Voir en grand : ' + esc(x.titre) + '"><img src="' + esc(x.image) + '" alt="' + esc(x.description || x.titre) + '"></button>'; }).join("") + '</div>'; });
+          box.innerHTML = h; box.querySelectorAll(".mb").forEach(function (b) { b.addEventListener("click", function () { show(+b.dataset.i); }); }); }
+        ph.forEach(function (x, i) { var im = new Image(); im.onload = im.onerror = function () { ars[i] = im.naturalWidth && im.naturalHeight ? im.naturalWidth / im.naturalHeight : 1; if (++n === ph.length) go(); }; im.src = x.image; }); })();
       document.addEventListener("keydown", function (e) { if (lb.hidden) return; if (e.key === "Escape") lb.hidden = true; if (e.key === "ArrowLeft") show(cur - 1); if (e.key === "ArrowRight") show(cur + 1); });
     }
 
