@@ -657,6 +657,8 @@ html body .bt-fab{opacity:.92}
     </nav>
   </div>
 
+  <div style="text-align:center;margin:14px 16px 0"><a id="dl-pdf" href="/numeros.html" style="display:inline-block;background:#d3141f;color:#fff;font:700 17px/1 'Barlow Condensed',Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:14px 22px;border-radius:4px;text-decoration:none">Télécharger le magazine en PDF</a></div>
+  <script>fetch("/content/site.json").then(function(r){return r.json()}).then(function(d){var n=(d.numeros||[])[0];if(n&&n.pdf)document.getElementById("dl-pdf").href=n.pdf}).catch(function(){})</script>
   <section id="sommaire"></section>
   <footer id="pied"></footer>
 </div>
