@@ -2357,7 +2357,7 @@
         "couleur_texte": "#e8dcc0",
         "exemple": true,
         "epuise": false,
-        "cache": false,
+        "cache": true,
         "perso": true,
         "infos": []
       }
