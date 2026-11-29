@@ -13,7 +13,7 @@
     { t: "Commerce", r: ["Commerce", "À l'honneur", "La bonne adresse"] },
     { t: "Autrefois", r: ["Autrefois", "Histoire et fierté"] },
     { t: "Point de vue", r: ["Point de vue"] },
-    { t: "Paroles d'élus", r: ["Paroles d'élus"] },
+    { t: "Tribune", r: ["Tribune", "Paroles d'élus"] },
     { t: "Fable du mois", r: ["Fable du mois"] },
     { t: "Évadez-vous", r: ["Évadez-vous"] },
     { t: "Pratique", r: ["Pratique"] },
