@@ -855,7 +855,7 @@ html body .bt-fab{opacity:.92}
       var tt = esc(ei.titre || "Bondy en images").split(" ");
       var last = tt.pop();
       var html = '<div class="ph-head" id="images"><h1>' + tt.join(" ") + ' <em>' + last + '</em></h1>' + (ei.introduction ? '<p>' + esc(ei.introduction) + '</p>' : "") + '</div><div class="hs-inv va-design"><div><h2>Vous aimez la photo ?</h2><p>Habitants de Bondy, amateurs ou passionnés : envoyez-nous vos plus belles images de la ville. Les meilleures sont publiées avec votre nom. Les photos doivent être de vous.</p></div><a class="hs-btn" href="/temoigner.html">Envoyer ma photo</a></div><h2 class="hs-t">Les photos de Bondy</h2><div class="mos">';
-      var BIG = [11, 22, 28, 23, 15], smalls = [], bigs = BIG.filter(function (k) { return ph[k]; });
+      var BIG = [0, 19, 30, 36, 31], smalls = [], bigs = BIG.filter(function (k) { return ph[k]; });
       ph.forEach(function (x, i) { if (bigs.indexOf(i) < 0) smalls.push(i); });
       var mv = smalls.indexOf(4); if (mv > -1) { smalls.splice(mv, 1); smalls.splice(Math.min(smalls.length, mv + 7), 0, 4); }
       function nn(i) { var n = String(i + 1); return n.length < 2 ? "0" + n : n; }
