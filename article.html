@@ -726,6 +726,7 @@ html body .bt-fab{opacity:.92}
     var t = esc(s);
     t = t.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, function (m, a, b) { return link(a, b.replace(/&amp;/g, "&")); });
     t = t.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
+    t = t.replace(/(^|[^*])\*([^*\n]+?)\*(?!\*)/g, "$1<em>$2</em>");
     t = t.replace(/==(.+?)==/g, '<mark class="fill">$1</mark>');
     return t;
   }
