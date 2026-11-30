@@ -977,7 +977,8 @@
   ],
   "pages_desactivees": [
     "logement.html",
-    "boutique.html"
+    "boutique.html",
+    "message-maire.html"
   ],
   "mise_en_page": {
     "bouton_magazine": "gauche",
