@@ -1384,6 +1384,10 @@
   "fables_video": {
     "items": [
       {
+        "fichier": "/videos/fable-chapitre-1.mp4",
+        "titre": "Chapitre 1"
+      },
+      {
         "fichier": "/videos/fable-chapitre-2.mp4",
         "titre": "Chapitre 2"
       }
