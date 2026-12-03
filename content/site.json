@@ -337,7 +337,24 @@
       "etiquette": "Fable des temps modernes",
       "titre": "Le Castor et la Guitare",
       "chapo": "",
-      "texte": "Dans un royaume où chacun cherchait sa place,\nVivait un Castor, fort habile à bâtir,\nQui, plutôt que d’œuvrer pour embellir l’espace,\nPrenait un malin plaisir à contrarier l’avenir.\n\nNon loin de là chantait une Guitare,\nDont les cordes faisaient vibrer quelques vérités.\nLe Castor, lui, préférait les couloirs,\nLes petits détours et les portes verrouillées.\n\nQuand la Guitare voulait jouer son morceau,\nLe Castor s’empressait d’en troubler la mélodie.\nUn barrage ici, un obstacle là,\nEt le plaisir de voir l’autre perdre l’harmonie.\n\n« Pourquoi tant d’efforts à gêner ton prochain ? »\nDit un vieux Hibou, témoin de leurs manèges.\n« Le temps que tu passes à assombrir son chemin\nPourrait servir à bâtir le tien, sans pièges. »\n\nLe Castor riait, croyant tout maîtriser,\nPensant que le pouvoir rendait ses actes invisibles.\nMais la forêt garde ce qu’on croit effacer,\nEt les petites injustices deviennent parfois indélébiles.\n\nLa Guitare, elle, continua de jouer.\nNi la rancune, ni les obstacles n’étouffèrent ses notes.\nCar celui qui choisit de rester droit\nNe laisse pas les méfaits des autres écrire sa propre histoire.\n\n**Moralité**\nOn peut barrer la route, ralentir le pas,\nFermer des portes et semer le doute.\nMais celui qui passe son temps à nuire à autrui\nFinit souvent par se perdre sur sa propre route.\n\nEt la Guitare, malgré les cordes malmenées,\nFinira toujours par faire entendre sa vérité.",
+      "texte": "Dans un royaume où chacun cherchait sa place,\nVivait un Castor, fort habile à bâtir,\nQui, plutôt que d’œuvrer pour embellir l’espace,\nPrenait un malin plaisir à contrarier l’avenir.\n\nNon loin de là chantait une Guitare,\nDont les cordes faisaient vibrer quelques vérités.\nLe Castor, lui, préférait les couloirs,\nLes petits détours et les portes verrouillées.\n\nQuand la Guitare voulait jouer son morceau,\nLe Castor s’empressait d’en troubler la mélodie.\nUn barrage ici, un obstacle là,\nEt le plaisir de voir l’autre perdre l’harmonie.\n\n« Pourquoi tant d’efforts à gêner ton prochain ? »\nDit un vieux Hibou, témoin de leurs manèges.\n« Le temps que tu passes à assombrir son chemin\nPourrait servir à bâtir le tien, sans pièges. »\n\nLe Castor riait, croyant tout maîtriser,\nPensant que le pouvoir rendait ses actes invisibles.\nMais la forêt garde ce qu’on croit effacer,\nEt les petites injustices deviennent parfois indélébiles.\n\nLa Guitare, elle, continua de jouer.\nNi la rancune, ni les obstacles n’étouffèrent ses notes.\nCar celui qui choisit de rester droit\nNe laisse pas les méfaits des autres écrire sa propre histoire.\n\n**Moralité**\nOn peut barrer la route, ralentir le pas,\nFermer des portes et semer le doute.\nMais celui qui passe son temps à nuire à autrui\nFinit souvent par se perdre sur sa propre route.\n\nEt la Guitare, malgré les cordes malmenées,\nFinira toujours par faire entendre sa vérité."
+    },
+    {
+      "lien_video": "",
+      "texte_visible": "",
+      "pleine_largeur": false,
+      "image": "/images/n2-fable.jpg",
+      "image_description": "Un castor qui joue de la guitare au bord de l’eau",
+      "credit": "",
+      "visuel": "image",
+      "image_portrait": false,
+      "affiche_entiere": true,
+      "id": "n2-fable-video",
+      "rubrique": "Fable du mois",
+      "etiquette": "Fable des temps modernes",
+      "titre": "La fable en vidéo",
+      "chapo": "",
+      "texte": "",
       "fichier_video": "/videos/fable-chapitre-2.mp4"
     },
     {
