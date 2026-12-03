@@ -343,24 +343,6 @@
       "lien_video": "",
       "texte_visible": "",
       "pleine_largeur": false,
-      "image": "/images/n2-fable.jpg",
-      "image_description": "Un castor qui joue de la guitare au bord de l’eau",
-      "credit": "",
-      "visuel": "image",
-      "image_portrait": false,
-      "affiche_entiere": true,
-      "id": "n2-fable-video",
-      "rubrique": "Fable du mois",
-      "etiquette": "Fable des temps modernes",
-      "titre": "La fable en vidéo",
-      "chapo": "",
-      "texte": "",
-      "fichier_video": "/videos/fable-chapitre-2.mp4"
-    },
-    {
-      "lien_video": "",
-      "texte_visible": "",
-      "pleine_largeur": false,
       "image": "/images/n2-portrait-samir.jpg",
       "image_description": "Samir Gassama, vice-président et directeur sportif du Bondy Cécifoot Club",
       "credit": "",
@@ -1398,5 +1380,13 @@
       "fin": "Monsieur le Maire, les habitants attendent des réponses."
     },
     "precedents": []
+  },
+  "fables_video": {
+    "items": [
+      {
+        "fichier": "/videos/fable-chapitre-2.mp4",
+        "titre": "Chapitre 2"
+      }
+    ]
   }
 }
