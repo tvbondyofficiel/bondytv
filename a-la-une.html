@@ -674,7 +674,24 @@ html body .bt-fab{opacity:.92}
 </style>
 <style id="dd-mob">@media(max-width:899px){.bar nav .dd{position:static}.bar nav details.dd .dd-m{left:16px!important;right:16px!important;width:auto;max-width:none;min-width:0}.bar{position:relative}}</style>
 <style>.fv-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,560px));gap:28px;justify-content:center;justify-items:center;padding:8px 16px 40px}.fv{margin:0;width:100%}.fv img{display:block;width:100%;height:auto}.fv figcaption{padding:10px 0;font-family:var(--display);text-transform:uppercase;font-size:20px}</style>
-<style>.alu-art{max-width:680px;margin:0 auto;padding:8px 18px 28px}.alu-k{margin:0 0 6px;font:700 14px var(--display);letter-spacing:.14em;text-transform:uppercase;color:#8a6d2f}.alu-art h2{margin:0 0 14px;font-family:var(--display);text-transform:uppercase;font-size:clamp(30px,6vw,46px);line-height:1.02}.alu-chapo{font-weight:700;font-size:19px;line-height:1.45}.alu-art p{line-height:1.65;font-size:17px}</style>
+<style>
+.ju{max-width:1040px;margin:0 auto;padding:8px 18px 48px;color:#12141c}
+.ju-k{margin:0 0 6px;font:700 13px var(--display);letter-spacing:.16em;text-transform:uppercase;color:#8a6d2f}
+.ju h1{margin:0;font-family:var(--display);font-weight:800;text-transform:uppercase;line-height:1;font-size:clamp(34px,6.4vw,64px);text-align:left}
+.ju h1 em{font-style:normal;color:#8a6d2f}
+.ju-rule{margin:14px 0 18px;height:4px;background:#12141c;position:relative}
+.ju-rule:after{content:"";position:absolute;left:0;right:0;top:7px;height:2px;background:#b8975a}
+.ju-main{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:12px;margin-top:20px;align-items:stretch}
+.ju-ph{margin:0}.ju-ph img{display:block;width:100%;height:auto}
+.ju-txt{display:flex;flex-direction:column;justify-content:space-between;gap:12px}
+.ju-txt p{margin:0;font-size:17px;line-height:1.6}
+.ju-chapo{font-family:var(--display);font-weight:800;text-transform:uppercase;font-size:clamp(20px,2.6vw,28px)!important;line-height:1.12!important;color:#12141c}
+.ju-lead{font-weight:700}
+.ju-end{border-left:6px solid #b8975a;padding:12px 16px;background:#f3ead2;font-weight:700}
+.ju-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
+.ju-row figure{margin:0}.ju-row img{display:block;width:100%;height:auto}
+@media(max-width:720px){.ju-main{grid-template-columns:1fr}.ju-row{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -863,7 +880,11 @@ html body .bt-fab{opacity:.92}
 
     var FB = d.a_la_une || {};
     if (document.getElementById("vid")) {
-      document.getElementById("vid").innerHTML = '<div class="ph-head" id="fables"><h1>À la <em>une</em></h1></div><article class="alu-art"><p class="alu-k">AS Bondy Judo</p><h2>' + esc(FB.titre || "") + '</h2><p class="alu-chapo">' + esc(FB.chapo || "") + '</p>' + (FB.paragraphes || []).map(function (t) { return '<p>' + esc(t) + '</p>'; }).join("") + '</article><div class="fv-list">' + (FB.items || []).map(function (x) { return '<figure class="fv"><img alt="AS Bondy Judo" loading="lazy" src="' + esc(x.fichier) + '"></figure>'; }).join("") + '</div>';
+      var it = FB.items || [], ps = FB.paragraphes || [], ti = esc(FB.titre || "").split(" ");
+      var cut = 3; var t1 = ti.slice(0, cut).join(" "), t2 = ti.slice(cut).join(" ");
+      document.getElementById("vid").innerHTML = '<div class="ju"><div class="ju-top"><p class="ju-k">À la une · AS Bondy Judo</p><h1>' + t1 + ' <em>' + t2 + '</em></h1><div class="ju-rule"></div></div>' +
+        '<div class="ju-main"><figure class="ju-ph"><img alt="AS Bondy Judo" src="' + esc((it[0] || {}).fichier) + '"></figure><div class="ju-txt"><p class="ju-chapo">' + esc(FB.chapo || "") + '</p>' + ps.slice(0, -1).map(function (t, i) { return '<p' + (i === 0 ? ' class="ju-lead"' : "") + '>' + esc(t) + '</p>'; }).join("") + '<p class="ju-end">' + esc(ps[ps.length - 1] || "") + '</p></div></div>' +
+        '<div class="ju-row">' + it.slice(1).map(function (x) { return '<figure><img alt="AS Bondy Judo" loading="lazy" src="' + esc(x.fichier) + '"></figure>'; }).join("") + '</div></div>';
     }
 
     if (document.getElementById("rep")) {
