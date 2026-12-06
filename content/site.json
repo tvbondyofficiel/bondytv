@@ -1319,5 +1319,21 @@
         "titre": "Chapitre 2"
       }
     ]
+  },
+  "a_la_une": {
+    "items": [
+      {
+        "fichier": "/images/a-la-une-1.jpg"
+      },
+      {
+        "fichier": "/images/a-la-une-2.jpg"
+      },
+      {
+        "fichier": "/images/a-la-une-3.jpg"
+      },
+      {
+        "fichier": "/images/a-la-une-4.jpg"
+      }
+    ]
   }
 }
