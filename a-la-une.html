@@ -674,6 +674,7 @@ html body .bt-fab{opacity:.92}
 </style>
 <style id="dd-mob">@media(max-width:899px){.bar nav .dd{position:static}.bar nav details.dd .dd-m{left:16px!important;right:16px!important;width:auto;max-width:none;min-width:0}.bar{position:relative}}</style>
 <style>.fv-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,560px));gap:28px;justify-content:center;justify-items:center;padding:8px 16px 40px}.fv{margin:0;width:100%}.fv img{display:block;width:100%;height:auto}.fv figcaption{padding:10px 0;font-family:var(--display);text-transform:uppercase;font-size:20px}</style>
+<style>.alu-art{max-width:680px;margin:0 auto;padding:8px 18px 28px}.alu-k{margin:0 0 6px;font:700 14px var(--display);letter-spacing:.14em;text-transform:uppercase;color:#8a6d2f}.alu-art h2{margin:0 0 14px;font-family:var(--display);text-transform:uppercase;font-size:clamp(30px,6vw,46px);line-height:1.02}.alu-chapo{font-weight:700;font-size:19px;line-height:1.45}.alu-art p{line-height:1.65;font-size:17px}</style>
 </head>
 <body>
 <div class="wrap">
@@ -862,7 +863,7 @@ html body .bt-fab{opacity:.92}
 
     var FB = d.a_la_une || {};
     if (document.getElementById("vid")) {
-      document.getElementById("vid").innerHTML = '<div class="ph-head" id="fables"><h1>À la <em>une</em></h1><p style="margin:6px 0 0;text-align:center;font:700 15px var(--display);letter-spacing:.14em;text-transform:uppercase">AS Bondy Judo</p></div><div class="fv-list">' + (FB.items || []).map(function (x) { return '<figure class="fv"><img alt="AS Bondy Judo" loading="lazy" src="' + esc(x.fichier) + '"></figure>'; }).join("") + '</div>';
+      document.getElementById("vid").innerHTML = '<div class="ph-head" id="fables"><h1>À la <em>une</em></h1></div><article class="alu-art"><p class="alu-k">AS Bondy Judo</p><h2>' + esc(FB.titre || "") + '</h2><p class="alu-chapo">' + esc(FB.chapo || "") + '</p>' + (FB.paragraphes || []).map(function (t) { return '<p>' + esc(t) + '</p>'; }).join("") + '</article><div class="fv-list">' + (FB.items || []).map(function (x) { return '<figure class="fv"><img alt="AS Bondy Judo" loading="lazy" src="' + esc(x.fichier) + '"></figure>'; }).join("") + '</div>';
     }
 
     if (document.getElementById("rep")) {
