@@ -1323,16 +1323,24 @@
   "a_la_une": {
     "items": [
       {
-        "fichier": "/images/a-la-une-1.jpg"
+        "fichier": "/images/a-la-une-1.jpg",
+        "w": 1200,
+        "h": 1600
       },
       {
-        "fichier": "/images/a-la-une-2.jpg"
+        "fichier": "/images/a-la-une-2.jpg",
+        "w": 1600,
+        "h": 1200
       },
       {
-        "fichier": "/images/a-la-une-3.jpg"
+        "fichier": "/images/a-la-une-3.jpg",
+        "w": 1600,
+        "h": 1200
       },
       {
-        "fichier": "/images/a-la-une-4.jpg"
+        "fichier": "/images/a-la-une-4.jpg",
+        "w": 1600,
+        "h": 1200
       }
     ],
     "titre": "L'AS Bondy Judo réussit son rendez-vous annuel",
@@ -1341,6 +1349,10 @@
       "C'est un rendez-vous que l'AS Bondy Judo organise tous les ans, et cette édition restera comme une grande réussite. Du début à la fin, l'organisation était au top.",
       "L'association a réuni les bonnes personnes et de bons athlètes. Sur les tatamis, la compétition n'avait rien à envier à ce que l'on voit dans les grandes organisations : un niveau et une tenue de très haute qualité.",
       "Derrière cet événement, il y a un club qui fait vraiment de belles choses pour Bondy. Bravo à l'AS Bondy Judo, à ses bénévoles et à tous ceux qui ont rendu cette journée possible."
-    ]
+    ],
+    "encadre": {
+      "gros": "TOUS LES ANS",
+      "texte": "Un rendez-vous organisé chaque année par l'AS Bondy Judo."
+    }
   }
 }
