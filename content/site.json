@@ -1353,6 +1353,21 @@
     "encadre": {
       "gros": "TOUS LES ANS",
       "texte": "Un rendez-vous organisé chaque année par l'AS Bondy Judo."
-    }
+    },
+    "colonnes": [
+      {
+        "lead": "C'est un rendez-vous que l'AS Bondy Judo organise tous les ans, et cette édition restera comme une grande réussite. Du début à la fin, l'organisation était au top.",
+        "sous": "De bons athlètes",
+        "texte": "L'association a réuni les bonnes personnes et de bons athlètes."
+      },
+      {
+        "sous": "Une compétition à la hauteur",
+        "texte": "Sur les tatamis, la compétition n'avait rien à envier à ce que l'on voit dans les grandes organisations : un niveau et une tenue de très haute qualité."
+      },
+      {
+        "sous": "Un club qui fait de belles choses",
+        "fin": "Derrière cet événement, il y a un club qui fait vraiment de belles choses pour Bondy. Bravo à l'AS Bondy Judo, à ses bénévoles et à tous ceux qui ont rendu cette journée possible."
+      }
+    ]
   }
 }

@@ -676,6 +676,10 @@ html body .bt-fab{opacity:.92}
 <style>.fv-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,560px));gap:28px;justify-content:center;justify-items:center;padding:8px 16px 40px}.fv{margin:0;width:100%}.fv img{display:block;width:100%;height:auto}.fv figcaption{padding:10px 0;font-family:var(--display);text-transform:uppercase;font-size:20px}</style>
 <style>
 .ju{max-width:1040px;margin:0 auto;padding:8px 18px 48px;color:#12141c}
+.ju-tab{display:inline-block;background:#006233;color:#fff;font:700 15px var(--display);letter-spacing:.22em;text-transform:uppercase;padding:10px 22px;margin:0 0 14px}
+.ju-cols h3{margin:0 0 8px;padding-top:8px;border-top:3px solid #b8975a;font-family:var(--display);font-weight:800;text-transform:uppercase;font-size:18px;line-height:1.1;color:#8a6d2f}
+.ju-cols>div{border-left:0!important;padding-left:0!important}
+.ju-cols{gap:20px!important}
 .ju-k{margin:0 0 6px;font:700 13px var(--display);letter-spacing:.16em;text-transform:uppercase;color:#8a6d2f}
 .ju h1{margin:0;font-family:var(--display);font-weight:800;text-transform:uppercase;line-height:1;font-size:clamp(34px,6.4vw,64px);text-align:left}
 .ju h1 em{font-style:normal;color:#8a6d2f}
@@ -883,9 +887,9 @@ html body .bt-fab{opacity:.92}
       var it = FB.items || [], ps = FB.paragraphes || [], ti = esc(FB.titre || "").split(" "), EN = FB.encadre || {};
       var t1 = ti.slice(0, 3).join(" "), t2 = ti.slice(3).join(" ");
       var ch = esc(FB.chapo || ""), hero = it[it.length - 1] || {}, row = it.slice(0, -1);
-      document.getElementById("vid").innerHTML = '<div class="ju"><div class="ju-top"><p class="ju-k">À la une · AS Bondy Judo</p><h1>' + t1 + ' <em>' + t2 + '</em></h1><div class="ju-rule"></div></div>' +
+      document.getElementById("vid").innerHTML = '<div class="ju"><div class="ju-top"><span class="ju-tab">Sport</span><p class="ju-k">À la une · AS Bondy Judo</p><h1>' + t1 + ' <em>' + t2 + '</em></h1><div class="ju-rule"></div></div>' +
         '<div class="ju-main"><figure class="ju-ph"><img alt="AS Bondy Judo" src="' + esc(hero.fichier) + '"></figure><div class="ju-side"><p class="ju-chapo">Chaque année, <em>l\'AS Bondy Judo organise sa compétition.</em></p><div class="ju-box"><b>' + esc(EN.gros || "") + '</b><span>' + esc(EN.texte || "") + '</span></div></div></div>' +
-        '<div class="ju-cols"><div><p class="ju-lead">' + esc(ps[0] || "") + '</p></div><div><p>' + esc(ps[1] || "") + '</p></div><div><p class="ju-end">' + esc(ps[2] || "") + '</p></div></div>' +
+        '<div class="ju-cols">' + (FB.colonnes || []).map(function (c) { return '<div>' + (c.lead ? '<p class="ju-lead">' + esc(c.lead) + '</p>' : "") + '<h3>' + esc(c.sous || "") + '</h3>' + (c.texte ? '<p>' + esc(c.texte) + '</p>' : "") + (c.fin ? '<p class="ju-end">' + esc(c.fin) + '</p>' : "") + '</div>'; }).join("") + '</div>' +
         '<div class="ju-row">' + row.map(function (x) { return '<figure style="flex:' + (x.w / x.h).toFixed(3) + ' 1 0"><img alt="AS Bondy Judo" loading="lazy" src="' + esc(x.fichier) + '"></figure>'; }).join("") + '</div></div>';
     }
 
