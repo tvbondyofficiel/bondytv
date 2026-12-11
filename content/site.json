@@ -1405,5 +1405,18 @@
         "fin": "Derrière cet événement, il y a un club qui fait vraiment de belles choses pour Bondy. Bravo à l'AS Bondy Judo, à ses bénévoles et à tous ceux qui ont rendu cette journée possible."
       }
     ]
+  },
+  "pub_cote": {
+    "actif": true,
+    "etiquette": "Prochain événement",
+    "titre1": "Noël",
+    "titre2": "à Bondy",
+    "texte": "Retrouvons-nous pour fêter Noël ensemble.",
+    "date": "2026-12-25",
+    "fin": "",
+    "arbre": true,
+    "label": "",
+    "bouton": "Voir l'agenda",
+    "lien": "/agenda.html"
   }
 }

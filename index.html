@@ -677,6 +677,15 @@ html body .bar nav .cpt>summary:hover{background:#12141c;color:#fff!important}
 html body .bar nav .dd-m{border:1px solid #eee4cc!important;border-radius:12px;box-shadow:0 16px 40px rgba(18,20,28,.14)!important;padding:8px!important;min-width:230px}html body .bar nav .dd-m a{border-radius:8px;padding:11px 14px!important}html body .bar nav .dd-m a[aria-current="page"]{background:#f3ead2}
 @media(min-width:1360px){html body .bar nav{gap:6px 20px!important}html body .bar nav>a:not(.cpt),html body .bar nav .dd>summary{font-size:15px!important}}
 </style>
+<style id="pubc-css">.cov-row{display:grid;grid-template-columns:minmax(0,1fr) 210px;gap:18px;align-items:stretch;margin-top:18px}.cov-row:has(#pubc[hidden]){grid-template-columns:minmax(0,1fr)}.cov-row .cov{margin-top:0}.cov::after{display:none!important}.cov-all{position:absolute;inset:0;z-index:2}
+.pubc{position:relative;overflow:hidden;background:#12141c;color:#fff;border-top:4px solid #b8975a;display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 16px 20px;border-radius:10px}.pubc[hidden]{display:none}
+.pubc .lab{position:absolute;top:10px;right:10px;font:700 9.5px Barlow,Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#a6aab8}
+.pubc .gl{width:calc(100% + 32px);height:60px;flex:none}.pubc .k{margin-top:12px;font:700 11px Barlow,Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#b8975a}
+.pubc .big{margin:14px 0 0;font:800 46px/.92 "Barlow Condensed",Arial Narrow,Impact,sans-serif;text-transform:uppercase}.pubc .big em{display:block;white-space:nowrap;font-style:normal;color:#b8975a}
+.pubc .tree{width:78px;margin:20px 0 2px}.pubc p{margin:12px 0 0;color:#d9d6cf;font-size:14.5px;line-height:1.45}
+.pubc .j{margin-top:auto;background:#f3ead2;color:#12141c;border-radius:12px;padding:9px 12px;width:100%}.pubc .j b{display:block;font:800 36px/1 "Barlow Condensed",Arial Narrow,sans-serif}.pubc .j span{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.pubc .go{display:block;margin-top:10px;width:100%;background:#b8975a;color:#12141c;text-decoration:none;font-weight:700;font-size:14.5px;padding:12px 8px;border-radius:999px}
+@media(max-width:860px){.cov-row{grid-template-columns:1fr}.pubc{flex-direction:row;flex-wrap:wrap;justify-content:center;gap:4px 16px;padding:0 14px 16px;text-align:left}.pubc .gl{flex:0 0 calc(100% + 28px);width:calc(100% + 28px)}.pubc .tree{display:none}.pubc .big{font-size:44px;margin:4px 0 0}.pubc .k{width:100%;text-align:center}.pubc p{flex:1 1 170px;margin:8px 0 0}.pubc .j{width:auto;margin-top:8px}.pubc .go{width:auto;margin-top:8px;padding:12px 22px}}</style>
 </head>
 <body>
 <div class="wrap">
@@ -871,10 +880,34 @@ html body .bar nav .dd-m{border:1px solid #eee4cc!important;border-radius:12px;b
     var pvi = ((d.point_de_vue || {}).items || [])[0];
     var vcar = "";
     var une = '<div class="head"><div class="logo"><div class="name">Bond<b>y</b></div><div class="side"><div class="tv">TV</div><div class="mag">Magazine</div></div></div><div class="head-mid"><span class="hm-k">Vivre ensemble, mieux</span><b>Ici, la parole est à vous.</b><a class="hs-btn" href="/temoigner.html">Prendre la parole</a></div>' + vcar + '<div class="no1-r"><b>' + esc(d.numero) + '</b><span>Gratuit</span></div></div>';
-    une += '<div class="cov">' + (c.image ? '<img src="' + esc(c.image) + '" alt="' + esc(c.image_description) + '" fetchpriority="high">' : "") + '<div class="cov-lines">' + (c.lignes || []).map(function (l) {
-      return '<a href="/article/' + esc(l.cible) + '"' + (l.en_rouge ? ' class="last"' : "") + ">" + esc(l.titre) + (l.sous_titre ? "<small>" + esc(l.sous_titre) + "</small>" : "") + "</a>";
-    }).join("") + "</div></div>";
+    var l0 = (c.lignes || [])[0];
+    une += '<div class="cov-row"><div class="cov">' + (c.image ? '<img src="' + esc(c.image) + '" alt="' + esc(c.image_description) + '" fetchpriority="high">' : "") + (l0 ? '<a class="cov-all" href="/article/' + esc(l0.cible) + '" aria-label="' + esc(l0.titre) + '"></a>' : "") + '</div><aside class="pubc" id="pubc" aria-label="Annonce" hidden></aside></div>';
     $("top").innerHTML = une;
+
+    (function () {
+      var P = $("pubc"); if (!P) return;
+      var T = new Date(); T.setHours(0, 0, 0, 0);
+      var SVG_GL = '<svg class="gl" viewBox="0 0 210 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 8 Q55 50 105 20 T210 12" fill="none" stroke="#b8975a" stroke-width="1.4" opacity=".7"/><g fill="#b8975a"><circle cx="24" cy="28" r="5"/><circle cx="66" cy="38" r="5"/><circle cx="108" cy="22" r="5"/><circle cx="150" cy="20" r="5"/><circle cx="192" cy="15" r="5"/></g></svg>';
+      var SVG_TREE = '<svg class="tree" viewBox="0 0 80 100" aria-hidden="true"><path d="M40 6l24 30H52l20 26H56l20 26H4l20-26H8l20-26H16z" fill="none" stroke="#b8975a" stroke-width="2.5" stroke-linejoin="round"/><path d="M36 88h8v10h-8z" fill="#b8975a"/><circle cx="40" cy="6" r="3.5" fill="#b8975a"/></svg>';
+      function jours(dt) { var x = new Date(dt + "T00:00:00"); return Math.round((x - T) / 864e5); }
+      function liste(t) { t = String(t || "").trim().split(/\s+/); var n = t.length > 2 ? 2 : 1; return [t.slice(0, t.length - n).join(" "), t.slice(t.length - n).join(" ")]; }
+      function draw(o) {
+        var j = o.date ? jours(o.date) : null;
+        var cpt = j == null ? "" : j < 0 ? "" : '<div class="j"><b>' + (j === 0 ? "Aujourd'hui" : j) + '</b>' + (j === 0 ? "" : '<span>' + (j === 1 ? "jour restant" : "jours restants") + "</span>") + "</div>";
+        if (j != null && j < 0) return;
+        var t1 = o.titre1, t2 = o.titre2;
+        P.innerHTML = (o.label ? '<span class="lab">' + esc(o.label) + "</span>" : "") + SVG_GL + '<div class="k">' + esc(o.etiquette || "Prochain événement") + '</div><h2 class="big">' + esc(t1) + (t2 ? "<em>" + esc(t2) + "</em>" : "") + "</h2>" + (o.arbre ? SVG_TREE : "") + (o.texte ? "<p>" + esc(o.texte) + "</p>" : "") + cpt + '<a class="go" href="' + esc(o.lien || "/agenda.html") + '">' + esc(o.bouton || "Voir l'agenda") + "</a>";
+        P.hidden = false;
+      }
+      var M = d.pub_cote;
+      if (M && M.actif && M.titre1 && !(M.fin && jours(M.fin) < 0) && !(M.date && jours(M.date) < 0)) { draw(M); return; }
+      fetch("/api/agenda").then(function (r) { return r.json(); }).then(function (a) {
+        var ev = (a.evenements || []).filter(function (e) { return e.date && jours(e.date) >= 0; })[0];
+        if (!ev) return;
+        var p = liste(ev.titre);
+        draw({ etiquette: "Prochain événement", titre1: p[0], titre2: p[1], texte: [ev.asso, ev.lieu].filter(Boolean).join(" · "), date: ev.date, lien: "/agenda.html", bouton: "Voir l'agenda" });
+      }).catch(function () {});
+    })();
 
     var arts = d.articles || [];
     var ed = (d.articles || []).filter(function (x) { return x.id === "edito"; })[0];
