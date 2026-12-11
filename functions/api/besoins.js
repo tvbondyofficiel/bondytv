@@ -1,4 +1,4 @@
-// Offres et besoins : « Je cherche un carreleur », « Je propose mes services »… Publication automatique si le détecteur ne voit rien d'anormal (sinon validation par Mohammed), classée selon le type de compte (Habitant, Association, Auto-entrepreneur, Entreprise). Bondy TV peut retirer une annonce.
+// Petites annonces : « Je cherche un carreleur », « Je propose mes services »… Publication automatique si le détecteur ne voit rien d'anormal (sinon validation par Mohammed), classée selon le type de compte (Habitant, Association, Auto-entrepreneur, Entreprise). Bondy TV peut retirer une annonce.
 import { analyser } from "../_lib/alerte.js";
 import { sendMail } from "../_lib/mail.js";
 import { notifierAnnonce } from "../_lib/notif.js";
@@ -69,7 +69,7 @@ export async function onRequestPost({ request, env }) {
   await env.VOTES.put("bs:" + id, JSON.stringify(rec), { expirationTtl: 60 * 60 * 24 * JOURS });
   if (!alertes.length) { rec.alerte_envoyee = true; await env.VOTES.put("bs:" + id, JSON.stringify(rec), { expirationTtl: 60 * 60 * 24 * JOURS }); rec.alerte_envoyee = false; await notifierAnnonce(env, rec); }
   if (alertes.length) {
-    try { await sendMail(env, { to: "tvbondy@gmail.com", name: "Bondy TV", subject: "⚠ Annonce à valider : " + titre.slice(0, 60), text: "Une annonce a été bloquée par le détecteur et attend ta validation.\n\nAuteur : " + rec.auteur + " (" + rec.auteurType + ")\nTitre : " + titre + "\n\n" + texte + "\n\nRaisons de l'alerte :\n- " + alertes.join("\n- ") + "\n\nPour la publier ou la supprimer : https://bondytv.com/tribune-admin.html (section Offres et besoins)." }); } catch (e) {}
+    try { await sendMail(env, { to: "tvbondy@gmail.com", name: "Bondy TV", subject: "⚠ Annonce à valider : " + titre.slice(0, 60), text: "Une annonce a été bloquée par le détecteur et attend ta validation.\n\nAuteur : " + rec.auteur + " (" + rec.auteurType + ")\nTitre : " + titre + "\n\n" + texte + "\n\nRaisons de l'alerte :\n- " + alertes.join("\n- ") + "\n\nPour la publier ou la supprimer : https://bondytv.com/tribune-admin.html (section Petites annonces)." }); } catch (e) {}
   }
   return json({ ok: true, publie: !alertes.length });
 }
