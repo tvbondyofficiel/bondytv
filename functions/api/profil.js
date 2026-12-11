@@ -22,7 +22,7 @@ async function stats(env, id, type) {
   return { moyenne, nb: avis.length, detail, repartition, avis: avis.slice(0, 50).map((x) => ({ auteur: x.auteur, auteurType: x.auteurType, notes: x.notes, texte: x.texte, ts: x.ts })) };
 }
 
-function fiche(a) { return { id: a.id, handle: a.handle || "", nom: nomDe(a), type: typeDe(a), metier: a.metier || "", bio: a.bio || "", photo: a.photoTs ? "/api/profil?photo=" + a.id + "&v=" + a.photoTs : "", depuis: a.created || 0, postit: Object.assign({ fait: "", nonfait: "", possible: "" }, a.postit || {}) }; }
+function fiche(a) { return { id: a.id, handle: a.handle || "", nom: nomDe(a), type: typeDe(a), metier: a.metier || "", bio: a.bio || "", photo: a.photoTs ? "/api/profil?photo=" + a.id + "&v=" + a.photoTs : "", depuis: a.created || 0, verifie: !!a.valide && typeDe(a) !== "Habitant", postit: Object.assign({ fait: "", nonfait: "", possible: "" }, a.postit || {}) }; }
 
 export async function onRequestGet({ request, env }) {
   if (!env.VOTES) return json({ error: "non_branche" }, 503);

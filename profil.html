@@ -57,7 +57,7 @@ input:focus,textarea:focus{border-color:var(--gold)}
 .av{border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin-bottom:10px}
 .av .h{display:flex;justify-content:space-between;gap:8px}
 .mut{color:var(--muted);font-size:14px}
-.msg{min-height:1.4em;margin:10px 0 0;font-weight:600}.msg.err{color:#b3261e}.msg.ok{color:var(--green)}
+.msg{min-height:1.4em;margin:10px 0 0;font-weight:600}.msg.err,.msg.ok{color:#12141c}
 .ed{margin-top:18px}
 .ed[hidden]{display:none}
 .vide{padding:60px 20px;text-align:center}
@@ -90,6 +90,7 @@ input:focus,textarea:focus{border-color:var(--gold)}
 .pit h3{margin:0 0 6px;font:800 19px/1 "Barlow Condensed",Arial Narrow,sans-serif;text-transform:uppercase;letter-spacing:.04em;color:var(--gold-t)}
 .pit p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}.pit .mut{font-size:14px}
 @media(max-width:640px){.wrap{border-radius:0;padding:20px 16px}}
+.vf{color:#006233;font-weight:800;font-size:13px;letter-spacing:.04em;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -110,7 +111,7 @@ function load(){var q=QS.get("h")?"h="+encodeURIComponent(QS.get("h")):QS.get("i
  if(q)go(q);else api("/api/profil?moi=1").then(function(j){if(!j.connecte){$("w").innerHTML='<div class="vide" style="color:#12141c"><h1 style="font:800 40px \'Barlow Condensed\',sans-serif;text-transform:uppercase">Mon profil</h1><p>Connectez-vous pour voir votre profil.</p><p><a class="btn" href="/habitant.html?espace=pro">Se connecter</a></p></div>';return}go("id="+encodeURIComponent(j.profil.id))})}
 function draw(){var f=P.profil,s=P.stats,mine=P.moi;
  var h='<div class="head"><div class="ph"><div class="pic">'+e((f.nom||"?").charAt(0).toUpperCase())+(f.photo?'<img src="'+e(f.photo)+'" alt="" onerror="this.remove()">':'')+'</div>'+(mine?'<button type="button" class="cam" id="cam" aria-label="Changer ma photo ou mon logo"><svg viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></button><input type="file" id="pf" accept="image/jpeg,image/png" hidden>':'')+'</div>'
- +'<div class="id"><h1>'+e(f.nom)+' <span class="badge">'+e(f.type)+'</span></h1><div class="sub"><b>@'+e(f.handle)+'</b>'+(f.metier?'<span>'+e(f.metier)+' · Bondy</span>':'<span>Bondy</span>')+(f.depuis?'<span class="mut">Membre depuis '+e(new Date(f.depuis).toLocaleDateString("fr-FR",{month:"long",year:"numeric"}))+'</span>':'')+'</div></div>'
+ +'<div class="id"><h1>'+e(f.nom)+' <span class="badge">'+e(f.type)+'</span>'+(f.verifie?' <span class="vf" title="Vérifié par Bondy TV">✓ Vérifié</span>':"")+'</h1><div class="sub"><b>@'+e(f.handle)+'</b>'+(f.metier?'<span>'+e(f.metier)+' · Bondy</span>':'<span>Bondy</span>')+(f.depuis?'<span class="mut">Membre depuis '+e(new Date(f.depuis).toLocaleDateString("fr-FR",{month:"long",year:"numeric"}))+'</span>':'')+'</div></div>'
  +'<div class="acts">'+(mine?'<button type="button" class="btn d" id="edb">Modifier mon profil</button>':'<a class="btn" href="/messagerie.html?a='+e(f.id)+'"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Écrire</a>'+(P.criteres.length?'<button type="button" class="btn l" id="gon">★ Donner une note</button>':''))+'</div></div>';
  if(mine)h+='<div class="card ed" id="ed" hidden><h2>Mon profil</h2><label for="e-h">Mon identifiant</label><input id="e-h" type="text" maxlength="30" value="'+e(f.handle)+'">'+(f.type==="Auto-entrepreneur"?'<label for="e-m">Mon métier</label><input id="e-m" type="text" maxlength="60" value="'+e(f.metier)+'">':'')+'<label for="e-b">Ma présentation (500 caractères)</label><textarea id="e-b" rows="4" maxlength="500">'+e(f.bio)+'</textarea><label for="e-p1">Post-it : ce que je fais</label><textarea id="e-p1" rows="2" maxlength="220">'+e((f.postit||{}).fait||"")+'</textarea><label for="e-p2">Post-it : ce que je ne fais pas</label><textarea id="e-p2" rows="2" maxlength="220">'+e((f.postit||{}).nonfait||"")+'</textarea><label for="e-p3">Post-it : ce que je peux faire</label><textarea id="e-p3" rows="2" maxlength="220">'+e((f.postit||{}).possible||"")+'</textarea><div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap"><button type="button" class="btn" id="e-ok">Enregistrer</button><button type="button" class="btn l" id="e-no">Fermer</button></div><p class="msg" id="e-m2" role="status"></p></div>';
  if(P.criteres.length)h+='<div class="kpis"><div class="k n"><div class="big">'+(s.nb?fr(s.moyenne):"–")+'</div><div><div class="stars">'+(s.nb?stars(s.moyenne):"☆☆☆☆☆")+'</div><small>Note moyenne</small></div></div><div class="k"><div class="big">'+s.nb+'</div><small>Avis de Bondynois</small></div></div>';

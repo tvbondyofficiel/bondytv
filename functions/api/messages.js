@@ -11,7 +11,7 @@ const TTL = 60 * 60 * 24 * 400;
 
 function typeDe(a) { return a.role === "habitant" ? "Habitant" : a.role === "association" ? "Association" : a.type === "autoentrepreneur" ? "Auto-entrepreneur" : "Commerce"; }
 function nomDe(a) { return a.role === "habitant" ? abrege(a.nom) : (a.structure || a.nom); }
-const fiche = (a) => ({ id: a.id, handle: a.handle || "", nom: nomDe(a), type: typeDe(a), metier: a.metier || "" });
+const fiche = (a) => ({ id: a.id, handle: a.handle || "", nom: nomDe(a), type: typeDe(a), metier: a.metier || "", verifie: !!a.valide && typeDe(a) !== "Habitant" });
 
 export async function onRequestGet({ request, env }) {
   if (!env.VOTES) return json({ error: "non_branche" }, 503);

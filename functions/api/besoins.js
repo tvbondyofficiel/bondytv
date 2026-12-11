@@ -21,7 +21,9 @@ export async function onRequestGet({ request, env }) {
     return json({ besoins: (await listPrefix(env, "bs:")).filter((b) => b.auteurId === me.id).sort((a, b) => b.ts - a.ts).map(pub) }, 200, { "Cache-Control": "no-store" });
   }
   const tous = (await listPrefix(env, "bs:")).filter((b) => b.statut === "publie").sort((a, b) => b.ts - a.ts).slice(0, 200);
-  return json({ besoins: tous.map(pub) }, 200, { "Cache-Control": "public, max-age=60" });
+  const ids = [...new Set(tous.map((x) => x.auteurId))], ver = {};
+  await Promise.all(ids.map(async (id) => { const a = await env.VOTES.get("ta:" + id, "json"); ver[id] = !!(a && a.valide && a.role !== "habitant"); }));
+  return json({ besoins: tous.map((x) => Object.assign(pub(x), { verifie: !!ver[x.auteurId] })) }, 200, { "Cache-Control": "public, max-age=60" });
 }
 
 export async function onRequestPost({ request, env }) {
