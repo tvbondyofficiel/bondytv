@@ -1168,5 +1168,20 @@ fetch("/content/site.json",{cache:"no-store"}).then(function(r){return r.json()}
 @media(max-width:480px){.wa-fab{padding:10px 14px 10px 12px;font-size:14px}}</style>
 <a class="wa-fab" href="https://wa.me/33749554391" target="_blank" rel="noopener" aria-label="Écrire à Bondy TV sur WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.04 2a9.9 9.9 0 0 0-8.5 14.96L2 22l5.2-1.5A9.9 9.9 0 1 0 12.04 2Zm0 18.1a8.2 8.2 0 0 1-4.2-1.15l-.3-.18-3.08.9.9-3-.2-.31a8.2 8.2 0 1 1 6.88 3.74Zm4.5-6.13c-.25-.12-1.46-.72-1.69-.8-.23-.08-.39-.12-.56.13-.16.25-.64.8-.78.97-.14.16-.29.18-.54.06a6.7 6.7 0 0 1-3.3-2.88c-.25-.43.25-.4.71-1.32.08-.16.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.41-.56-.42h-.47c-.16 0-.43.06-.65.31-.23.25-.86.84-.86 2.05s.88 2.38 1 2.55c.12.16 1.73 2.64 4.2 3.7 1.55.67 2.15.73 2.93.61.47-.07 1.46-.6 1.66-1.17.2-.57.2-1.07.14-1.17-.06-.1-.23-.16-.48-.28Z"/></svg><span>Écrivez-moi sur WhatsApp<small>07 49 55 43 91</small></span></a>
 <script src="/compte.js" defer></script>
+<style id="inst-pop-css">.ip{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:1000;width:min(560px,calc(100vw - 24px));background:#fff;border:1px solid rgba(18,20,28,.14);border-top:4px solid #b8975a;border-radius:10px;box-shadow:0 14px 40px rgba(18,20,28,.22);padding:16px 44px 16px 18px;display:flex;flex-wrap:wrap;gap:12px 16px;align-items:center;font-family:var(--body,Barlow,Arial,sans-serif);color:#12141c}.ip[hidden]{display:none}.ip b{display:block;font:700 20px/1.1 var(--display);text-transform:uppercase}.ip span{display:block;margin-top:4px;font-size:14.5px;line-height:1.4;color:#555a69}.ip .ip-t{flex:1 1 240px}.ip button.ip-go{padding:12px 20px;background:#12141c;color:#fff;border:0;border-radius:999px;font:700 14px/1 var(--body,Arial,sans-serif);cursor:pointer}.ip .ip-x{position:absolute;top:8px;right:8px;width:30px;height:30px;border:0;background:transparent;color:#12141c;font-size:22px;line-height:1;cursor:pointer;border-radius:50%}.ip .ip-x:hover{background:#f3ead2}.ip .ip-h{flex:1 1 100%;margin:0;font-size:14px;line-height:1.45;background:#f7f1de;border-left:3px solid #b8975a;padding:8px 10px}</style>
+<div class="ip" id="ip" role="dialog" aria-label="Installer l'appli Bondy TV" hidden><button type="button" class="ip-x" id="ip-x" aria-label="Fermer">×</button><div class="ip-t"><b>Installer l'appli Bondy TV</b><span>Sur votre téléphone ou votre ordinateur, gratuit, en un geste.</span></div><button type="button" class="ip-go" id="ip-go">Installer</button><p class="ip-h" id="ip-h" hidden></p></div>
+<script>(function(){var p=document.getElementById("ip");if(!p)return;
+var sa=(window.matchMedia&&matchMedia("(display-mode: standalone)").matches)||navigator.standalone===true;if(sa)return;
+try{var t=+localStorage.getItem("bt_ip_x");if(t&&Date.now()-t<14*864e5)return}catch(e){}
+var dp=null,h=document.getElementById("ip-h");
+window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();dp=e});
+function fermer(){p.hidden=true;try{localStorage.setItem("bt_ip_x",String(Date.now()))}catch(e){}}
+document.getElementById("ip-x").addEventListener("click",fermer);
+window.addEventListener("appinstalled",function(){p.hidden=true});
+document.getElementById("ip-go").addEventListener("click",function(){
+ if(dp){dp.prompt();dp.userChoice.finally(function(){dp=null;fermer()});return}
+ var ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+ h.textContent=ios?"Sur iPhone ou iPad : touchez le bouton Partager (le carré avec une flèche), puis « Sur l'écran d'accueil ».":"Ouvrez le menu de votre navigateur (les trois points), puis « Installer l'application » ou « Ajouter à l'écran d'accueil ».";h.hidden=false});
+setTimeout(function(){p.hidden=false},1200)})();</script>
 </body>
 </html>
