@@ -57,6 +57,7 @@ button:disabled{opacity:.6;cursor:wait}
 <label for="h-tel">Numéro de téléphone</label><input id="h-tel" type="tel" autocomplete="tel" inputmode="tel" placeholder="06 12 34 56 78" required>
 <label for="h-mdp">Mot de passe (8 caractères minimum)</label><input id="h-mdp" type="password" autocomplete="new-password" minlength="8" required>
 <label style="display:flex;gap:10px;align-items:flex-start;margin:14px 0;font-weight:400;text-transform:none;letter-spacing:0;font-size:16px"><input id="h-ok" type="checkbox" style="width:auto;margin-top:4px"><span>J'habite à Bondy.</span></label>
+<label style="display:flex;gap:10px;align-items:flex-start;margin:0 0 14px;font-weight:400;text-transform:none;letter-spacing:0;font-size:16px"><input id="h-18" type="checkbox" style="width:auto;margin-top:4px"><span>J'ai 18 ans ou plus. Le site est réservé aux adultes.</span></label>
 <label style="display:flex;gap:10px;align-items:flex-start;margin:0 0 14px;font-weight:400;text-transform:none;letter-spacing:0;font-size:16px"><input id="h-an" type="checkbox" style="width:auto;margin-top:4px"><span>Je veux apparaître dans l'annuaire, pour que les Bondynois puissent m'écrire (mon numéro et mon e-mail restent cachés).</span></label>
 <div class="row"><button id="h-go" type="submit">Créer mon compte</button></div>
 <p id="h-m" class="msg" role="status" aria-live="polite"></p>
@@ -417,9 +418,9 @@ document.querySelector('label[for="id"]').textContent="E-mail ou téléphone";$(
 document.querySelector('label[for="code"]').textContent="Mot de passe";$("code").placeholder="";$("code").autocapitalize="none";
 $("lg-lead").textContent="Connectez-vous avec votre e-mail (ou votre numéro de téléphone) et votre mot de passe.";
 $("oubli").hidden=false;$("hs-box").hidden=false;$("lg-box").hidden=true;
-var ER={nom:"Écrivez votre prénom et nom.",bondy:"Cochez la case : ce compte est réservé aux habitants de Bondy.",email:"Écrivez une adresse e-mail valide.",tel:"Écrivez un numéro de téléphone valide.",mdp:"Le mot de passe doit avoir 8 caractères au moins.",existe:"Un compte existe déjà avec cet e-mail ou ce numéro. Connectez-vous.",trop_de_tentatives:"Trop d'essais. Réessayez plus tard."};
+var ER={nom:"Écrivez votre prénom et nom.",majeur:"Le site est réservé aux personnes de 18 ans ou plus.",bondy:"Cochez la case : ce compte est réservé aux habitants de Bondy.",email:"Écrivez une adresse e-mail valide.",tel:"Écrivez un numéro de téléphone valide.",mdp:"Le mot de passe doit avoir 8 caractères au moins.",existe:"Un compte existe déjà avec cet e-mail ou ce numéro. Connectez-vous.",trop_de_tentatives:"Trop d'essais. Réessayez plus tard."};
 $("hs").addEventListener("submit",function(ev){ev.preventDefault();var m=$("h-m"),b=$("h-go");b.disabled=true;m.textContent="Création du compte…";m.className="msg";
- var body={profil:"habitant",structure:$("h-nom").value,email:$("h-em").value,tel:$("h-tel").value,mdp:$("h-mdp").value,bondy:$("h-ok").checked,annuaire:$("h-an").checked};
+ var body={profil:"habitant",structure:$("h-nom").value,email:$("h-em").value,tel:$("h-tel").value,mdp:$("h-mdp").value,bondy:$("h-ok").checked,majeur:$("h-18").checked,annuaire:$("h-an").checked};
  fetch("/api/inscription",{method:"POST",credentials:"same-origin",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)}).then(function(r){return r.json().catch(function(){return{}})}).then(function(j){
   if(!j.ok){b.disabled=false;m.textContent=ER[j.error]||"La création n'a pas marché. Réessayez.";m.className="msg err";return}
   try{var f=new FormData();f.append("access_key","a10cef59-fca0-479e-81ab-13a661ab12b5");f.append("subject","Nouveau compte citoyen : "+body.structure);f.append("message","Compte créé sur bondytv.com\nNom : "+body.structure+"\nE-mail : "+body.email+"\nTéléphone : "+body.tel);fetch("https://api.web3forms.com/submit",{method:"POST",body:f}).catch(function(){})}catch(x){}

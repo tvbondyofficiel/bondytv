@@ -560,6 +560,7 @@ html body .bar nav .dd-m{border:1px solid #eee4cc!important;border-radius:12px;b
       <div class="fld"><label for="p-email">Adresse e-mail</label><input autocomplete="email" id="p-email" inputmode="email" placeholder="contact@exemple.fr" required type="email"/></div>
       <div class="fld"><label for="p-tel">Numéro de téléphone</label><input autocomplete="tel" id="p-tel" inputmode="tel" placeholder="06 12 34 56 78" required type="tel"/></div>
       <div class="fld"><label for="p-mdp">Mot de passe (8 caractères minimum)</label><input autocomplete="new-password" id="p-mdp" minlength="8" required type="password"/></div>
+      <label class="check" for="p-18" style="display:flex;gap:10px;align-items:flex-start;margin:0 0 14px;font-weight:400;text-transform:none;letter-spacing:0"><input id="p-18" type="checkbox" style="width:auto;margin-top:4px"><span>J’ai 18 ans ou plus. Le site est réservé aux adultes.</span></label>
       <button class="send" id="p-send" type="submit">Créer mon compte</button>
       <p aria-live="polite" class="status" id="p-status" role="status"></p>
     </form>
@@ -726,11 +727,11 @@ html body .bar nav .dd-m{border:1px solid #eee4cc!important;border-radius:12px;b
       [].forEach.call(document.querySelectorAll("input[name=pp]"), function (r) { r.addEventListener("change", lab); }); lab();
       var f = $("pform"), st = $("p-status"), bt = $("p-send");
       function say(m, er) { st.textContent = m; st.className = "status" + (er ? " err" : ""); }
-      var ER = { nom: "Écrivez le nom.", metier: "Écrivez votre métier.", email: "Écrivez une adresse e-mail valide.", tel: "Écrivez un numéro de téléphone valide.", mdp: "Le mot de passe doit avoir 8 caractères au moins.", existe: "Un compte existe déjà avec cet e-mail ou ce numéro. Connectez-vous.", trop_de_tentatives: "Trop d’essais. Réessayez plus tard." };
+      var ER = { majeur: "Le site est réservé aux personnes de 18 ans ou plus.", nom: "Écrivez le nom.", metier: "Écrivez votre métier.", email: "Écrivez une adresse e-mail valide.", tel: "Écrivez un numéro de téléphone valide.", mdp: "Le mot de passe doit avoir 8 caractères au moins.", existe: "Un compte existe déjà avec cet e-mail ou ce numéro. Connectez-vous.", trop_de_tentatives: "Trop d’essais. Réessayez plus tard." };
       f.addEventListener("submit", function (e) {
         e.preventDefault();
         bt.disabled = true; say("Création du compte…", false);
-        var body = { profil: sel.value, structure: $("p-structure").value, email: $("p-email").value, tel: $("p-tel").value, mdp: $("p-mdp").value, metier: $("p-metier").value };
+        var body = { profil: sel.value, structure: $("p-structure").value, email: $("p-email").value, tel: $("p-tel").value, mdp: $("p-mdp").value, metier: $("p-metier").value, majeur: $("p-18").checked };
         if ($("p-bot").checked) body.botcheck = "1";
         fetch("/api/inscription", { method: "POST", headers: { "Content-Type": "application/json" }, credentials: "same-origin", body: JSON.stringify(body) })
           .then(function (r) { return r.json().catch(function () { return {}; }); })

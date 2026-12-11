@@ -57,6 +57,7 @@ export async function onRequestPost({ request, env }) {
   const metier = auto ? cleanLine(b.metier, 60) : "";
   const role = b.profil === "commerce" || auto ? "commerce" : b.profil === "elu" ? "elu" : b.profil === "habitant" ? "habitant" : "association";
   const fonction = cleanLine(b.fonction, 120), groupe = cleanLine(b.groupe, 80);
+  if (role !== "elu" && !b.majeur) return json({ error: "majeur" }, 400);
   if (structure.length < 2) return json({ error: "nom" }, 400);
   if (auto && metier.length < 2) return json({ error: "metier" }, 400);
   if (role === "habitant" && (structure.length < 3 || !b.bondy)) return json({ error: structure.length < 3 ? "nom" : "bondy" }, 400);
