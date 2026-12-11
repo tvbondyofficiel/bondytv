@@ -1407,16 +1407,12 @@
     ]
   },
   "pub_cote": {
-    "actif": true,
-    "etiquette": "Prochain événement",
-    "titre1": "Noël",
-    "titre2": "à Bondy",
-    "texte": "",
-    "date": "2026-12-25",
-    "fin": "",
-    "arbre": true,
-    "label": "",
-    "bouton": "",
-    "lien": "/agenda.html"
+    "actif": false,
+    "etiquette": "À la une",
+    "titre1": "AS",
+    "titre2": "Bondy",
+    "image": "",
+    "date": "",
+    "fin": ""
   }
 }
