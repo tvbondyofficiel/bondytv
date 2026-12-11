@@ -104,8 +104,9 @@ button:disabled{opacity:.6;cursor:wait}
   fetch("/api/videgrenier").then(function(r){return r.json()}).then(function(j){if(!j||!j.auto){lc.style.display=ic.style.display=gb.style.display="";gc.style.display="none";ic.required=true;document.getElementById("lg-lead").textContent="Entrez votre identifiant et le code reçu par téléphone.";document.querySelector('label[for="id"]').textContent="Identifiant";window.VGSTEP=function(){}}}).catch(function(){})}
  else if(pro){document.title="Espace commerçants et associations · Bondy TV Magazine";
   document.getElementById("lg-h1").innerHTML="Espace <em>commerçants et associations</em>";
-  document.getElementById("lg-lead").textContent="Connectez-vous avec l'identifiant et le code que Bondy TV vous a envoyés par téléphone, pour publier vos annonces et vos affiches.";
-  document.getElementById("lg-box").innerHTML='<p>Pas encore de code ? Faites votre demande sur la page <a href="/pro.html">Commerçants et associations</a>. Nous vous rappelons pour vous donner votre accès.</p>';
+  document.querySelector('label[for="id"]').textContent="E-mail ou téléphone";document.getElementById("id").placeholder="contact@exemple.fr";document.querySelector('label[for="code"]').textContent="Mot de passe";document.getElementById("code").placeholder="";document.getElementById("code").autocapitalize="none";
+  document.getElementById("lg-lead").textContent="Connectez-vous avec votre e-mail (ou votre numéro de téléphone) et votre mot de passe, pour publier votre agenda, vos annonces et vos affiches.";
+  document.getElementById("lg-box").innerHTML='<p>Pas encore de compte ? <a href="/pro.html#pform" style="color:inherit;font-weight:700;text-decoration:underline">Créez-le en une minute</a>.</p>';
   var b=document.getElementById("back");b.href="/pro.html";b.textContent="← Commerçants et associations"}
  else{document.title="Écrire un article · Bondy TV Magazine";var b2=document.getElementById("back");b2.href="/habitants.html";b2.textContent="← Espace habitants"}})();
 

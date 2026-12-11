@@ -229,7 +229,7 @@ details .more { display: flex; flex-direction: column; gap: 12px; }
 .tform .fld { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
 .tform label { font-family: var(--display); text-transform: uppercase; letter-spacing: .1em; font-weight: 700; font-size: 15px; }
 .tform .opt { color: var(--muted); text-transform: none; letter-spacing: 0; font-weight: 500; font-family: var(--body); font-size: 14px; }
-.tform input[type="text"], .tform input[type="tel"], .tform input[type="url"], .tform select, .tform textarea { font: inherit; color: var(--fg); background: var(--surface); border: 1px solid var(--line); border-radius: 0; padding: 12px 14px; width: 100%; min-width: 0; }
+.tform input[type="text"], .tform input[type="email"], .tform input[type="password"], .tform input[type="tel"], .tform input[type="url"], .tform select, .tform textarea { font: inherit; color: var(--fg); background: var(--surface); border: 1px solid var(--line); border-radius: 0; padding: 12px 14px; width: 100%; min-width: 0; }
 .tform input[type="file"] { font: inherit; color: var(--fg); max-width: 100%; }
 .tform textarea { min-height: 130px; resize: vertical; }
 .tform .check { display: flex; gap: 10px; align-items: flex-start; font-family: var(--body); text-transform: none; letter-spacing: 0; font-weight: 500; font-size: 15px; }
@@ -534,25 +534,18 @@ html body .bt-fab{opacity:.92}
   <section class="temoigner" id="temoigner">
     <h1 class="t-big" id="temoigner-titre"></h1>
     <p class="intro" id="temoigner-intro"></p>
-    <div class="hs-inv" style="--bgi:url(/images/atlas-table.jpg)"><div><h2>Faites-vous connaître</h2><p>Commerçants, associations : demandez votre espace, puis publiez vos annonces, vos événements, vos affiches.</p></div><a class="hs-btn" href="#pform">Demander mon espace</a></div>
+    <div class="hs-inv" style="--bgi:url(/images/atlas-table.jpg)"><div><h2>Faites-vous connaître</h2><p>Commerçants, associations : créez votre compte, puis publiez vos annonces, vos événements, vos affiches.</p></div><a class="hs-btn" href="#pform">Créer mon compte</a></div>
     <form class="tform" id="pform" novalidate>
-      <h2 class="t-sub" style="margin:0 0 4px">Demander mon accès</h2>
-      <p class="hint">Remplissez ce formulaire. Nous vérifions votre demande, puis nous vous envoyons votre identifiant et votre code par téléphone.</p>
+      <h2 class="t-sub" style="margin:0 0 4px">Créer mon compte</h2>
+      <p class="hint">Gratuit pour les associations. Votre compte est créé tout de suite.</p>
       <p aria-hidden="true" class="hp"><label>Ne pas remplir <input autocomplete="off" id="p-bot" tabindex="-1" type="checkbox"/></label></p>
       <div class="fld"><label for="p-profil">Vous êtes</label>
         <select id="p-profil"><option value="association">Une association (gratuit)</option><option value="commerce">Un commerçant ou une entreprise (sur arrangement)</option></select></div>
       <div class="fld"><label for="p-structure" id="p-structure-l">Nom de l'association</label><input autocomplete="organization" id="p-structure" required type="text"/></div>
-      <div class="row2">
-        <div class="fld"><label for="p-nom">Prénom et nom du responsable</label><input autocomplete="name" id="p-nom" required type="text"/></div>
-        <div class="fld"><label for="p-tel">Numéro de téléphone (obligatoire)</label><input autocomplete="tel" id="p-tel" inputmode="tel" placeholder="06 12 34 56 78" required type="tel"/></div>
-      </div>
-      <div class="fld"><label for="p-email">Adresse e-mail (pour recevoir votre code)</label><input autocomplete="email" id="p-email" inputmode="email" placeholder="contact@exemple.fr" required type="email"/></div>
-      <div class="fld"><label for="p-adresse" id="p-adresse-l">Adresse de l'association</label><input autocomplete="street-address" id="p-adresse" placeholder="Numéro, rue, ville" required type="text"/></div>
-      <div class="fld"><label for="p-piece">Copie de la pièce d'identité du responsable</label><input accept=".pdf,.jpg,.jpeg,.png,image/jpeg,image/png,application/pdf" id="p-piece" required type="file"/></div>
-      <div class="fld"><label for="p-justif" id="p-justif-l">Statuts ou récépissé de déclaration de l'association</label><input accept=".pdf,.jpg,.jpeg,.png,image/jpeg,image/png,application/pdf" id="p-justif" required type="file"/></div>
-      <p class="hint">Ces documents servent uniquement à vérifier votre identité et votre structure. Ils ne sont jamais publiés et sont supprimés dès que votre demande est traitée. Formats : PDF, JPG ou PNG, 5 Mo au maximum chacun.</p>
-      <label class="check" for="p-ok"><input id="p-ok" required type="checkbox"/><span>J'accepte d'être contacté par téléphone pour recevoir mon accès.</span></label>
-      <button class="send" id="p-send" type="submit">Envoyer ma demande</button>
+      <div class="fld"><label for="p-email">Adresse e-mail</label><input autocomplete="email" id="p-email" inputmode="email" placeholder="contact@exemple.fr" required type="email"/></div>
+      <div class="fld"><label for="p-tel">Numéro de téléphone</label><input autocomplete="tel" id="p-tel" inputmode="tel" placeholder="06 12 34 56 78" required type="tel"/></div>
+      <div class="fld"><label for="p-mdp">Mot de passe (8 caractères minimum)</label><input autocomplete="new-password" id="p-mdp" minlength="8" required type="password"/></div>
+      <button class="send" id="p-send" type="submit">Créer mon compte</button>
       <p aria-live="polite" class="status" id="p-status" role="status"></p>
     </form>
     <div id="pubtri"></div>
@@ -706,42 +699,32 @@ html body .bt-fab{opacity:.92}
     $("temoigner-titre").innerHTML = "Commerçants et <em>associations</em>";
     $("temoigner-intro").textContent = "Faites connaître votre activité à tous les Bondynois : demandez votre espace, publiez vos annonces, vos événements, vos affiches.";
     var ts = $("t-side");
-    ts.innerHTML = "<h3>Associations : gratuit</h3><p style=\"margin:0 0 14px;font-size:17px;line-height:1.55\">Jusqu’à <strong>2 annonces par mois</strong>, avec votre affiche en image.</p><h3>Commerçants et entreprises</h3><p style=\"margin:0 0 14px;font-size:17px;line-height:1.55\">La publication <strong>n’est pas gratuite</strong> : un site doit être alimenté et durer, et cela a des frais. On s’arrange ensemble, selon votre situation. Les commerces qui démarrent à Bondy sont accompagnés : voir <a href=\"/publicite.html\">Votre pub</a>.</p><h3>Comment ça marche</h3><ol style=\"margin:0 0 14px;padding-left:22px;font-size:17px;line-height:1.55\"><li>Vous demandez votre accès.</li><li>Nous vérifions et nous vous appelons.</li><li>Vous recevez votre identifiant et votre code.</li><li>Vous publiez, nous relisons, c’est en ligne.</li></ol><p style=\"margin:0 0 10px;font-weight:700\">Vous avez déjà votre code ?</p><a class=\"btn-all\" style=\"background:var(--red);color:#fff\" href=\"/habitant.html?espace=pro\">Se connecter</a>";
+    ts.innerHTML = "<h3>Associations : gratuit</h3><p style=\"margin:0 0 14px;font-size:17px;line-height:1.55\">Jusqu’à <strong>2 annonces par mois</strong>, avec votre affiche en image.</p><h3>Commerçants et entreprises</h3><p style=\"margin:0 0 14px;font-size:17px;line-height:1.55\">La publication <strong>n’est pas gratuite</strong> : un site doit être alimenté et durer, et cela a des frais. On s’arrange ensemble, selon votre situation. Les commerces qui démarrent à Bondy sont accompagnés : voir <a href=\"/publicite.html\">Votre pub</a>.</p><h3>Comment ça marche</h3><ol style=\"margin:0 0 14px;padding-left:22px;font-size:17px;line-height:1.55\"><li>Vous créez votre compte.</li><li>Vous publiez votre agenda, vos annonces, vos affiches.</li><li>Nous relisons, puis c’est en ligne.</li></ol><p style=\"margin:0 0 10px;font-weight:700\">Vous avez déjà un compte ?</p><a class=\"btn-all\" style=\"background:var(--red);color:#fff\" href=\"/habitant.html?espace=pro\">Se connecter</a>";
     ts.hidden = false;
     (function () {
       var sel = $("p-profil");
       function lab() {
         var c = sel.value === "commerce";
         $("p-structure-l").textContent = c ? "Nom de votre commerce ou entreprise" : "Nom de l’association";
-        $("p-adresse-l").textContent = c ? "Adresse du commerce ou de l’entreprise" : "Adresse de l’association";
-        $("p-justif-l").textContent = c ? "Extrait Kbis ou document avec votre numéro SIRET" : "Statuts ou récépissé de déclaration de l’association";
       }
       sel.addEventListener("change", lab); lab();
       var f = $("pform"), st = $("p-status"), bt = $("p-send");
-      function say(m, e) { st.textContent = m; st.className = "status" + (e ? " err" : ""); }
-      var ER = { piece: "Ajoutez la copie de la pièce d’identité.", piece_taille: "Une pièce d’identité est trop lourde (5 Mo au maximum).", piece_type: "La pièce d’identité doit être un PDF, un JPG ou un PNG.", justif: "Ajoutez le justificatif demandé.", justif_taille: "Le justificatif est trop lourd (5 Mo au maximum).", justif_type: "Le justificatif doit être un PDF, un JPG ou un PNG.", structure: "Indiquez le nom de l’association ou du commerce.", adresse: "L’adresse est obligatoire.", nom: "Indiquez le prénom et le nom du responsable.", tel: "Indiquez un numéro de téléphone valide.", trop_de_tentatives: "Trop de demandes. Réessayez plus tard.", non_branche: "Le service n’est pas encore activé. Réessayez plus tard." };
+      function say(m, er) { st.textContent = m; st.className = "status" + (er ? " err" : ""); }
+      var ER = { nom: "Écrivez le nom.", email: "Écrivez une adresse e-mail valide.", tel: "Écrivez un numéro de téléphone valide.", mdp: "Le mot de passe doit avoir 8 caractères au moins.", existe: "Un compte existe déjà avec cet e-mail ou ce numéro. Connectez-vous.", trop_de_tentatives: "Trop d’essais. Réessayez plus tard." };
       f.addEventListener("submit", function (e) {
         e.preventDefault();
-        if (!$("p-ok").checked) { say("Cochez la case pour continuer.", true); return; }
-        var pf = $("p-piece").files[0], jf = $("p-justif").files[0];
-        if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test($("p-email").value.trim())) { say("Écrivez une adresse e-mail valide.", true); return; }
-        if (!pf) { say(ER.piece, true); return; }
-        if (!jf) { say(ER.justif, true); return; }
-        if (pf.size > 5 * 1024 * 1024 || jf.size > 5 * 1024 * 1024) { say("Un fichier est trop lourd (5 Mo au maximum).", true); return; }
-        bt.disabled = true; say("Envoi en cours...", false);
-        var fd = new FormData();
-        fd.append("profil", sel.value); fd.append("structure", $("p-structure").value); fd.append("nom", $("p-nom").value); fd.append("tel", $("p-tel").value); fd.append("adresse", $("p-adresse").value); fd.append("email", $("p-email").value.trim()); fd.append("piece", pf); fd.append("justif", jf);
-        if ($("p-bot").checked) fd.append("botcheck", "1");
-        var body = { nom: $("p-nom").value, structure: $("p-structure").value, profil: sel.value, tel: $("p-tel").value };
-        fetch("/api/habitants", { method: "POST", body: fd })
-          .then(function (r) { return r.json(); })
+        bt.disabled = true; say("Création du compte…", false);
+        var body = { profil: sel.value, structure: $("p-structure").value, email: $("p-email").value, tel: $("p-tel").value, mdp: $("p-mdp").value };
+        if ($("p-bot").checked) body.botcheck = "1";
+        fetch("/api/inscription", { method: "POST", headers: { "Content-Type": "application/json" }, credentials: "same-origin", body: JSON.stringify(body) })
+          .then(function (r) { return r.json().catch(function () { return {}; }); })
           .then(function (j) {
-            if (!j.ok) { say(ER[j.error] || "L’envoi n’a pas marché. Réessayez.", true); return; }
-            f.reset(); lab(); say("Merci ! Votre demande est envoyée. Nous vous contactons par téléphone.", false);
-            try { var m = new FormData(); m.append("access_key", "a10cef59-fca0-479e-81ab-13a661ab12b5"); m.append("subject", "Demande d'accès pro : " + body.profil + " : " + body.structure); m.append("from_name", "Bondy TV Magazine"); m.append("nom", body.nom); m.append("structure", body.structure); m.append("telephone", body.tel); fetch("https://api.web3forms.com/submit", { method: "POST", body: m }); } catch (x) {}
+            if (!j.ok) { bt.disabled = false; say(ER[j.error] || "La création n’a pas marché. Réessayez.", true); return; }
+            try { var m = new FormData(); m.append("access_key", "a10cef59-fca0-479e-81ab-13a661ab12b5"); m.append("subject", "Nouveau compte " + body.profil + " : " + body.structure); m.append("message", "Compte créé sur bondytv.com\nNom : " + body.structure + "\nE-mail : " + body.email + "\nTéléphone : " + body.tel); fetch("https://api.web3forms.com/submit", { method: "POST", body: m }).catch(function () {}); } catch (x) {}
+            say("C’est fait ! Ouverture de votre espace…", false);
+            location.href = "/habitant.html?espace=pro";
           })
-          .catch(function () { say("L’envoi n’a pas marché. Réessayez.", true); })
-          .then(function () { bt.disabled = false; });
+          .catch(function () { bt.disabled = false; say("La création n’a pas marché. Réessayez.", true); });
       });
     })();
     var box = $("pubtri");

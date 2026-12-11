@@ -1,5 +1,6 @@
 // Espace de l'élu : connexion par code, voir ses tribunes, en envoyer une.
 import { sha as sha0, normEmail } from "../_lib/vote.js";
+import { mdpHash } from "./inscription.js";
 import { json, sha, clean, cleanLine, MAX_TITRE, MAX_TEXTE, MAX_IMAGE, estPro, normTel, typeFichier, parMois, ANNONCES_PAR_MOIS, codeHash, same, newToken, setCookie, session, cookieToken, sameOrigin, limit, listPrefix, validLink, SESSION_TTL } from "../_lib/tribune.js";
 
 const RUBRIQUES_ARTICLE = ["Balades et culture", "Vie locale", "Dossier", "Commerce", "Portrait", "Actu", "Sport", "Pratique", "Bondy en image", "Moment fort", "Publicité", "Vie politique"];
@@ -31,14 +32,15 @@ export async function onRequestPost({ request, env }) {
   if (b.action === "connexion") {
     if (!(await limit(env, request, "login", 10, 3600))) return json({ error: "trop_de_tentatives" }, 429);
     let id = String(b.id || "").toLowerCase().trim();
-    if (/^[+\d][\d\s.\-+]{8,}$/.test(id)) id = "tel-" + id.replace(/\D/g, "").slice(-9); // connexion par numéro de téléphone
+    if (/^[+\d][\d\s.\-+]{8,}$/.test(id)) { const d9 = id.replace(/\D/g, "").slice(-9); id = (await env.VOTES.get("tp:" + d9)) || "tel-" + d9; } // connexion par numéro de téléphone
     if (id.includes("@")) id = (await env.VOTES.get("te:" + (await sha0(env, "mail:" + normEmail(id))))) || ""; // connexion par e-mail
     const acc = id ? await env.VOTES.get("ta:" + id, "json") : null;
     // même durée de calcul que le compte existe ou non
     const h = await codeHash(env, id || "-", b.code);
     const lock = id ? parseInt((await env.VOTES.get("tl:" + id)) || "0", 10) : 0;
     if (lock >= 5) return json({ error: "verrouille" }, 429);
-    if (!acc || !acc.actif || !same(acc.ch, h)) {
+    const okMdp = acc && acc.ph ? same(acc.ph, await mdpHash(env, id, b.code)) : !!(acc && same(acc.ch, h));
+    if (!acc || !acc.actif || !okMdp) {
       if (acc) await env.VOTES.put("tl:" + id, String(lock + 1), { expirationTtl: 900 });
       return json({ error: "identifiants" }, 401);
     }
