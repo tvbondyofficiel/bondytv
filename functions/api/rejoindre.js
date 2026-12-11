@@ -46,6 +46,9 @@ export async function onRequestPost({ request, env }) {
         text: "Bonjour " + prenom + ",\n\nMerci, votre inscription est bien enregistrée : vous faites maintenant partie de la communauté Bondy TV Magazine, le magazine des Bondynois.\n\nVivre ensemble, mieux : ici, la parole est à vous. Vous recevrez le magazine et les nouveautés de Bondy TV.\n\nPour nous écrire ou vous désinscrire à tout moment : tvbondy@gmail.com\n\nÀ très bientôt,\nL'équipe de Bondy TV Magazine\nhttps://www.bondytv.com" });
       await sendMail(env, { to: "tvbondy@gmail.com", name: "Bondy TV", subject: "Nouvelle inscription : " + prenom,
         text: "Une nouvelle personne a rejoint la communauté Bondy TV.\n\nPrénom : " + prenom + "\nE-mail : " + email + "\n\nElle est déjà ajoutée à la liste « Communauté Bondy TV » dans Brevo." });
+      if (f.get("public") && env.VOTES) {
+        try { const ts = Date.now(); await env.VOTES.put("cm:" + ts + "-" + Math.random().toString(36).slice(2, 7), JSON.stringify({ prenom, ts })); } catch (e) {}
+      }
       return json({ ok: true });
     }
     return json({ error: "brevo" }, 502);
