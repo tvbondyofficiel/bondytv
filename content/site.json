@@ -1407,10 +1407,11 @@
     ]
   },
   "pub_cote": {
-    "actif": false,
+    "actif": true,
     "etiquette": "À la une",
-    "titre1": "AS",
-    "titre2": "Bondy",
+    "titre1": "Athlètes",
+    "titre2": "à l'honneur",
+    "texte": "Ils font honneur à notre ville. Bondynois, nous sommes fiers d'eux.",
     "image": "",
     "date": "",
     "fin": ""
