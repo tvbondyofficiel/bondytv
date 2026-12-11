@@ -1,5 +1,6 @@
 // Offres et besoins : « Je cherche un carreleur », « Je propose mes services »… Publication automatique si le détecteur ne voit rien d'anormal (sinon validation par Mohammed), classée selon le type de compte (Habitant, Association, Auto-entrepreneur, Entreprise). Bondy TV peut retirer une annonce.
 import { analyser } from "../_lib/alerte.js";
+import { sendMail } from "../_lib/mail.js";
 import { json, session, sameOrigin, cleanLine, clean, listPrefix, newToken, modAllowed, abrege } from "../_lib/tribune.js";
 
 const ROLES = ["habitant", "association", "commerce"];
@@ -65,5 +66,8 @@ export async function onRequestPost({ request, env }) {
   const alertes = analyser([titre, texte, metier, quartier], recentes);
   const rec = { id, type, titre, texte, metier, quartier, auteur: nomDe(me), auteurType: typeDe(me), auteurId: me.id, ts: Date.now(), statut: alertes.length ? "attente" : "publie", alertes };
   await env.VOTES.put("bs:" + id, JSON.stringify(rec), { expirationTtl: 60 * 60 * 24 * JOURS });
+  if (alertes.length) {
+    try { await sendMail(env, { to: "tvbondy@gmail.com", name: "Bondy TV", subject: "⚠ Annonce à valider : " + titre.slice(0, 60), text: "Une annonce a été bloquée par le détecteur et attend ta validation.\n\nAuteur : " + rec.auteur + " (" + rec.auteurType + ")\nTitre : " + titre + "\n\n" + texte + "\n\nRaisons de l'alerte :\n- " + alertes.join("\n- ") + "\n\nPour la publier ou la supprimer : https://bondytv.com/tribune-admin.html (section Offres et besoins)." }); } catch (e) {}
+  }
   return json({ ok: true, publie: !alertes.length });
 }
