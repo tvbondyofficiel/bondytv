@@ -72,7 +72,7 @@ button:disabled{opacity:.6;cursor:wait}
 <p id="mt" class="msg" role="status" aria-live="polite"></p>
 </form>
 <section id="ag-box" hidden style="margin:0 0 30px"><h2>Mon agenda</h2>
-<div class="box"><p>Ajoutez vos événements : ils apparaissent tout de suite dans l'agenda du site, signés du nom de votre association, et disparaissent après leur date.</p></div>
+<div class="box"><p>Ajoutez vos événements : Bondy TV les relit, puis ils apparaissent dans l'agenda du site, signés du nom de votre association, et disparaissent après leur date.</p></div>
 <form id="ag-f" novalidate>
 <label for="ag-t">Titre de l'événement</label><input id="ag-t" maxlength="120" required>
 <label for="ag-d">Date</label><input id="ag-d" type="date" required>
@@ -157,10 +157,10 @@ function e(t){return String(t==null?"":t).replace(/[&<>"]/g,function(c){return{"
 var ERR={titre:"Écrivez un titre.",date:"Choisissez une date.",heure:"Heure incorrecte.",lien:"Le lien doit commencer par https://",trop:"Trop d'événements : supprimez les anciens.",non_connecte:"Reconnectez-vous."};
 function fd(d){return new Date(d+"T12:00:00").toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long",year:"numeric"})}
 function list(){fetch("/api/agenda?moi=1",{credentials:"same-origin"}).then(function(r){return r.json()}).then(function(j){var a=j.evenements||[];
- $("ag-list").innerHTML=a.length?a.map(function(x){return '<div class="t"><h3>'+e(x.titre)+'</h3><p class="m">'+e(fd(x.date))+(x.heure?' à '+e(x.heure.replace(":","h")):'')+(x.lieu?' · '+e(x.lieu):'')+'</p><p><button type="button" class="l" data-del="'+e(x.id)+'">Supprimer</button></p></div>'}).join(""):'<p class="m">Aucun événement pour le moment.</p>'})}
+ $("ag-list").innerHTML=a.length?a.map(function(x){return '<div class="t"><span class="tag">'+(x.statut==="publie"?"Publié":"En attente de relecture")+'</span><h3>'+e(x.titre)+'</h3><p class="m">'+e(fd(x.date))+(x.heure?' à '+e(x.heure.replace(":","h")):'')+(x.lieu?' · '+e(x.lieu):'')+'</p><p><button type="button" class="l" data-del="'+e(x.id)+'">Supprimer</button></p></div>'}).join(""):'<p class="m">Aucun événement pour le moment.</p>'})}
 function post(b){return fetch("/api/agenda",{method:"POST",credentials:"same-origin",headers:{"Content-Type":"application/json"},body:JSON.stringify(b)}).then(function(r){return r.json().catch(function(){return{error:"x"}})})}
 $("ag-f").addEventListener("submit",function(ev){ev.preventDefault();var m=$("ag-m");m.textContent="Envoi…";m.className="msg";
- post({action:"ajouter",titre:$("ag-t").value,date:$("ag-d").value,heure:$("ag-h").value,lieu:$("ag-l").value,texte:$("ag-x").value,lien:$("ag-u").value}).then(function(j){if(j.ok){$("ag-f").reset();m.textContent="C'est ajouté à l'agenda du site.";m.className="msg ok";list()}else{m.textContent=ERR[j.error]||"L'ajout n'a pas marché.";m.className="msg err"}})});
+ post({action:"ajouter",titre:$("ag-t").value,date:$("ag-d").value,heure:$("ag-h").value,lieu:$("ag-l").value,texte:$("ag-x").value,lien:$("ag-u").value}).then(function(j){if(j.ok){$("ag-f").reset();m.textContent="Merci ! Votre événement est envoyé. Nous le relisons avant de le publier.";m.className="msg ok";list()}else{m.textContent=ERR[j.error]||"L'ajout n'a pas marché.";m.className="msg err"}})});
 $("ag-list").addEventListener("click",function(ev){var id=ev.target.getAttribute&&ev.target.getAttribute("data-del");if(id)post({action:"supprimer",id:id}).then(list)});
 fetch("/api/tribune-elu",{credentials:"same-origin"}).then(function(r){return r.json()}).then(function(d){if(d.connecte&&d.role==="association"){$("ag-box").hidden=false;list()}}).catch(function(){});
 document.addEventListener("click",function(ev){if(ev.target&&ev.target.id==="go"){setTimeout(function(){fetch("/api/tribune-elu",{credentials:"same-origin"}).then(function(r){return r.json()}).then(function(d){if(d.connecte&&d.role==="association"){$("ag-box").hidden=false;list()}})},1500)}});

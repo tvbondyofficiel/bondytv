@@ -31,6 +31,7 @@ export async function onRequestPost({ request, env }) {
   if (b.action === "connexion") {
     if (!(await limit(env, request, "login", 10, 3600))) return json({ error: "trop_de_tentatives" }, 429);
     let id = String(b.id || "").toLowerCase().trim();
+    if (/^[+\d][\d\s.\-+]{8,}$/.test(id)) id = "tel-" + id.replace(/\D/g, "").slice(-9); // connexion par numéro de téléphone
     if (id.includes("@")) id = (await env.VOTES.get("te:" + (await sha0(env, "mail:" + normEmail(id))))) || ""; // connexion par e-mail
     const acc = id ? await env.VOTES.get("ta:" + id, "json") : null;
     // même durée de calcul que le compte existe ou non

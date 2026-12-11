@@ -54,14 +54,15 @@ html body .bt-fab{opacity:.92}
 <div class="bar"><button class="g" id="mk">Créer le compte</button></div>
 <div id="new"></div></div>
 <div id="asso-bloc" style="margin-top:34px"><h2>Créer un compte association</h2>
-<p class="m">L'association pourra publier son agenda sur le site et envoyer ses annonces (que vous relisez).</p>
-<div class="grid"><div><label>Nom de l'association<input id="an" placeholder="AS Bondy Judo"></label></div></div>
+<p class="m">Juste le numéro de téléphone. L'association se connecte avec ce numéro et le code. Tout ce qu'elle publie est relu par vous.</p>
+<div class="grid"><div><label>Numéro de téléphone<input id="at" type="tel" inputmode="tel" placeholder="06 12 34 56 78"></label></div><div><label>Nom de l'association (facultatif)<input id="an" placeholder="AS Bondy Judo"></label></div></div>
 <div class="bar"><button class="g" id="amk">Créer le compte association</button></div>
 <div id="anew"></div></div>
 </section>
 <section class="pane" data-p="txt"><h2>Textes et annonces</h2>
 <div class="bar"><select id="flt" style="max-width:240px"><option value="all" selected>Toutes</option><option value="att">À relire</option><option value="pub">Publiées</option></select></div>
-<div id="tl"></div></section>
+<div id="tl"></div>
+<h2 style="margin-top:34px">Événements d'agenda</h2><div id="agl"></div></section>
 <section class="pane" data-p="cpt"><h2>Comptes</h2>
 <div id="cl"></div></section>
 </div>
@@ -81,7 +82,7 @@ function tabs(){if(!TAB){var f=["dem","txt","msg"].filter(function(k){return cnt
 $("tabs").addEventListener("click",function(ev){var b=ev.target.closest(".tab");if(!b)return;TAB=b.dataset.t;tabs();window.scrollTo(0,0)});
 function st(t){return t.statut==="publie"?"pub":t.statut==="attente"?"att":"x"}
 var LBL={attente:"À relire",publie:"Publiée",refuse:"Refusée",retire:"Retirée"};
-function draw(){var f=$("flt").value;
+function draw(){drawAg();var f=$("flt").value;
  $("tl").innerHTML=data.tribunes.filter(function(t){return f==="all"||st(t)===f}).map(function(t,i){
   return '<div class="c '+st(t)+'"><div class="top"><span>'+(t.role==="association"?'[Association] '+e(t.structure)+' · '+e(t.nom):t.role==="commerce"?'[Commerçant] '+e(t.structure)+' · '+e(t.nom):(t.type==="annonce"?'[Annonce] ':t.role==="habitant"?'[Habitant] ':t.role==="redacteur"?'[Rédacteur] ':'[Élu] ')+e(t.nom)+(t.role==="habitant"?'':' · '+e(t.fonction)+(t.groupe?' · '+e(t.groupe):'')))+'</span><span class="tag">'+e(LBL[t.statut]||t.statut)+'</span></div><p class="m">'+new Date(t.ts).toLocaleString("fr-FR")+'</p><h3 style="margin:6px 0">'+e(t.titre)+'</h3>'+(t.categorie?'<p class="m"><b>'+e({donner:"À donner",vendre:"À vendre",cherche:"Je cherche",service:"Service"}[t.categorie]||t.categorie)+'</b>'+(t.rubrique?' · '+e(t.rubrique):'')+(t.prix?' · '+e(t.prix):'')+' · '+e(t.quartier||'')+' · '+e(t.tel||'')+'</p>':'')+'<textarea rows="7" data-t="'+e(t.cle)+'">'+e(t.texte)+'</textarea>'+(t.lien?'<p><a href="'+e(t.lien)+'" target="_blank" rel="noopener">'+e(t.lien)+'</a></p>':'')+
   '<div class="act">'+(t.image?'<button class="l" data-a="img" data-k="'+e(t.cle)+'">Voir l\'image jointe</button>':'')+'<button class="g" data-a="publier" data-k="'+e(t.cle)+'">Publier</button><button class="r" data-a="refuser" data-k="'+e(t.cle)+'">Refuser</button>'+(t.statut==="publie"?'<button class="l" data-a="retirer" data-k="'+e(t.cle)+'">Retirer du site</button>':'')+'<button class="l" data-a="supprimer_tribune" data-k="'+e(t.cle)+'">Supprimer</button></div></div>'}).join("")||'<p class="m">Rien à afficher.</p>';
@@ -91,6 +92,9 @@ function draw(){var f=$("flt").value;
 var DEST={"Logement":["logement","/logement.html","Parlons de votre logement"],"L'essentiel":["essentiel","/essentiel.html","Le fil de la ville"],"Un témoignage":["temoignage","/temoigner.html","Bondy raconte"]};
 function pren(n){var p=String(n||"").trim().split(/\s+/);return p.length>1?p[0]+" "+p[p.length-1].charAt(0).toUpperCase()+".":p[0]||""}
 var PG={logement:"Votre logement",essentiel:"L'essentiel",temoigner:"Bondy raconte"};
+function drawAg(){fetch("/api/agenda?admin=1",{headers:{"Authorization":"Bearer "+tok()}}).then(function(r){return r.json()}).then(function(j){var L=j.evenements||[];function E(t){return String(t==null?"":t).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+ $("agl").innerHTML=L.length?L.map(function(x){var att=x.statut!=="publie";return '<div class="c '+(att?"att":"pub")+'"><div class="top"><span>'+(att?"À valider":"Publié")+' · '+E(x.asso)+'</span></div><p><strong>'+E(x.titre)+'</strong><br>'+E(x.date)+(x.heure?" à "+E(x.heure):"")+(x.lieu?" · "+E(x.lieu):"")+'</p>'+(x.texte?'<p>'+E(x.texte)+'</p>':'')+'<div class="bar">'+(att?'<button class="g" data-ag="valider" data-k="'+E(x.cle)+'">Valider</button>':'')+'<button class="l" data-ag="retirer" data-k="'+E(x.cle)+'">'+(att?"Refuser":"Retirer")+'</button></div></div>'}).join(""):'<p class="m">Aucun événement.</p>'}).catch(function(){})}
+document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest("[data-ag]");if(!b)return;fetch("/api/agenda",{method:"POST",headers:{"Authorization":"Bearer "+tok(),"Content-Type":"application/json"},body:JSON.stringify({action:b.getAttribute("data-ag"),cle:b.getAttribute("data-k")})}).then(function(){drawAg()})});
 function drawMsg(){var L=data.messages||[];
  $("ms").innerHTML=L.length?L.map(function(m){var D=DEST[m.type],pub=m.statut==="publie";
   return '<div class="c '+(pub?"pub":"att")+'"><div class="top"><span>'+e(m.nom)+' · <a href="tel:'+e(m.tel)+'">'+e(m.tel)+'</a></span><span class="tag">'+e(m.type)+(pub?' · Publié':'')+'</span></div><p class="m"><b>Reçu depuis la page : '+e(PG[m.page]||"non précisée")+'</b></p><p class="m">'+e(m.adresse)+' · '+new Date(m.ts).toLocaleString("fr-FR")+'</p><p style="white-space:pre-wrap">'+e(m.message)+'</p>'+(m.lien?'<p><a href="'+e(m.lien)+'" target="_blank" rel="noopener">'+e(m.lien)+'</a></p>':'')+
@@ -111,7 +115,7 @@ function showCode(id,code,nom,role){var red=role==="redacteur";var msg="Bonjour 
 $("go").onclick=function(){try{sessionStorage.setItem("mod",$("pw").value)}catch(x){}load()};
 $("pw").addEventListener("keydown",function(ev){if(ev.key==="Enter")$("go").click()});
 $("flt").onchange=draw;
-$("amk").onclick=function(){var nom=$("an").value.trim();api({action:"creer",nom:nom,structure:nom,role:"association"}).then(function(j){if(j.ok){var m="Bonjour, voici l'accès de "+nom+" à l'espace associations de Bondy TV Magazine.\nAdresse : "+location.origin+"/habitant.html?espace=pro\nIdentifiant : "+j.id+"\nCode : "+j.code+"\nGardez ce code pour vous. Vous y publiez votre agenda et vos annonces.";$("anew").innerHTML='<div class="box" style="margin-top:14px"><p style="white-space:pre-wrap;margin:0 0 10px">'+m.replace(/</g,"&lt;")+'</p></div>';$("an").value="";load()}else alert(j.error==="existe"?"Un compte avec ce nom existe déjà.":j.error==="nom"?"Écrivez le nom de l'association.":"Erreur : "+(j.error||j.status))})};
+$("amk").onclick=function(){var tel=$("at").value.trim(),nom=$("an").value.trim();api({action:"creer",role:"association",tel:tel,structure:nom}).then(function(j){if(j.ok){var m="Bonjour, voici votre accès à l'espace associations de Bondy TV Magazine.\nAdresse : "+location.origin+"/habitant.html?espace=pro\nIdentifiant : votre numéro de téléphone ("+tel+")\nCode : "+j.code+"\nGardez ce code pour vous. Vous y mettez votre agenda et vos annonces, nous les relisons avant de les publier.";$("anew").innerHTML='<div class="box" style="margin-top:14px"><p style="white-space:pre-wrap;margin:0">'+m.replace(/</g,"&lt;")+'</p></div>';$("at").value=$("an").value="";load()}else alert(j.error==="existe"?"Un compte avec ce numéro existe déjà.":j.error==="tel"?"Écrivez le numéro de téléphone.":"Erreur : "+(j.error||j.status))})};
 $("mk").onclick=function(){var nom=$("n").value.trim();api({action:"creer",nom:nom,fonction:$("f").value,groupe:$("g").value,role:$("red").checked?"redacteur":""}).then(function(j){if(j.ok){showCode(j.id,j.code,nom,j.role);$("n").value=$("f").value=$("g").value="";load()}else alert(j.error==="existe"?"Un compte avec ce nom existe déjà.":j.error==="nom"?"Écrivez le prénom et le nom.":"Erreur : "+(j.error||j.status))})};
 $("tl").addEventListener("click",function(ev){var b=ev.target.closest("button");if(!b)return;var a=b.dataset.a,k=b.dataset.k,body={action:a,cle:k};
  if(a==="img"){fetch("/api/tribune-admin?img="+encodeURIComponent(k),{headers:{"Authorization":"Bearer "+tok()}}).then(function(r){if(!r.ok)throw 0;return r.blob()}).then(function(bl){window.open(URL.createObjectURL(bl),"_blank")}).catch(function(){alert("Impossible d'ouvrir l'image.")});return}
