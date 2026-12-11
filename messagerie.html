@@ -106,6 +106,77 @@ a{color:inherit}button{font:inherit;cursor:pointer}
 .vide-d .big svg{width:44px;height:44px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .vide-d h2{margin:0 0 6px;font:800 28px/1 "Barlow Condensed",Arial Narrow,sans-serif;text-transform:uppercase;color:#12141c}
 @media(max-width:820px){#app{border-radius:0}#left{flex:1}#right{display:none;flex:1}#app.chat #left{display:none}#app.chat #right{display:flex}.back{display:block}.b{max-width:84%}.new{padding:16px}.msgs{padding:14px 12px 6px}}
+
+/* ===== Version épurée ===== */
+html body{background:#ece3cb}
+.bar{background:transparent;color:#12141c;padding:12px 24px}
+.bar img{box-shadow:none;background:transparent;padding:0}
+.bar a{color:#8a6d2f}
+#app{margin:0 auto 24px;border-radius:22px;max-width:1360px;box-shadow:0 6px 24px rgba(18,20,28,.10);flex:0 0 auto;height:calc(100vh - 96px);min-height:520px}
+#left{flex:0 0 360px;border-right:1px solid #eee4cc}
+#right{background:#faf6ea;background-image:none}
+.hd{background:#fff;padding:16px 16px 0}
+.me{margin-bottom:12px}
+.me h1{font-size:28px}
+.fab{background:#fff;color:#12141c;border:1.5px solid #12141c;box-shadow:none;width:42px;height:42px}
+.seg{background:transparent;padding:0;margin:0 0 10px;gap:16px}
+.seg button{flex:none;min-height:0;padding:0 0 6px;border-radius:0;font-size:16px;color:#777;border-bottom:3px solid transparent}
+.seg button[aria-pressed="true"]{background:transparent;color:#12141c;box-shadow:none;border-bottom-color:#b8975a}
+.search{background:#f7f1de;min-height:42px;font-size:15px}
+.chips{gap:16px;margin:12px 0 0;padding:0;flex-wrap:wrap}
+.chips button{background:transparent;border-radius:0;padding:0 0 6px;min-height:0;font-size:16px;color:#777;border-bottom:3px solid transparent}
+.chips button[aria-pressed="true"]{background:transparent;color:#12141c;border-bottom-color:#b8975a}
+.list{padding:0;border-top:1px solid #eee4cc}
+.row{border-radius:0;padding:12px 16px;border-bottom:1px solid #f3ecd8}
+.row.on{background:#f7f1de}.row:hover{background:#faf5e6}
+.av{background:#12141c;color:#b8975a;box-shadow:none;flex-basis:50px;height:50px}
+.rt b{font-size:16px}
+.rt .ty{display:block;font-size:13px;color:#8a6d2f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rt small{font-size:14px}
+.nl{background:#b8975a}
+.go{background:#fff;color:#12141c;border:1.5px solid #12141c}.go:hover{background:#12141c;color:#fff}
+.opt{background:#fff}
+.top{box-shadow:none;border-bottom:1px solid #eee4cc;padding:14px 24px}
+.top .t b{font-size:18px}.top .sub{font-size:14px;color:#555a69}
+.top .sub .st{color:#b8975a}
+.ann{margin:14px 20px 0;background:#fff;border:1px solid #eee4cc;border-radius:14px;padding:12px 16px;display:flex;align-items:center;gap:12px;flex:none}
+.ann[hidden]{display:none}
+.ann div{flex:1;min-width:0}.ann small{display:block;font-size:12px;color:#8a6d2f;font-weight:700}.ann b{display:block;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ann a{font-weight:700;font-size:14px;color:#8a6d2f;text-decoration:none;flex:none}
+.jour{background:transparent;box-shadow:none;color:#777;font-weight:500;padding:0;font-size:12px;text-transform:none}
+.b{box-shadow:none;border-radius:16px}
+.b.first.in{border-top-left-radius:16px}.b.last.in{border-bottom-left-radius:4px}.b.last.out{border-bottom-right-radius:4px}.b.first.out{border-top-right-radius:16px}
+.g.moi .b i{color:#aaa}.tk.lu{color:#6fd6a0}
+.qr{flex:none;display:flex;gap:8px;padding:8px 20px 0;overflow-x:auto;scrollbar-width:none}
+.qr::-webkit-scrollbar{display:none}
+.qr button{flex:none;background:#f3ead2;border:0;border-radius:999px;padding:7px 14px;font-size:14px;font-weight:600}
+.qa{flex:none;display:flex;gap:10px;padding:8px 20px 6px}
+.qa button{flex:1;background:#fff;color:#12141c;border:1.5px solid #12141c;border-radius:999px;min-height:42px;font-weight:700;font-size:15px}
+.qa button:hover{background:#12141c;color:#fff}
+.composer{background:#fff;border-top:1px solid #eee4cc;padding:12px 20px 16px;align-items:center}
+.box{background:#f7f1de;box-shadow:none;border-radius:999px;padding:4px 8px 4px 6px}
+.send{background:#12141c;color:#b8975a;box-shadow:none;flex-basis:46px;height:46px}
+.btn{background:#fff;border:1.5px solid #12141c}
+.btn:hover{background:#12141c;color:#fff}
+.card{box-shadow:none;border:1px solid #eee4cc}
+#info{flex:0 0 290px;border-left:1px solid #eee4cc;background:#fff;overflow-y:auto;padding:24px 22px;display:none;flex-direction:column;gap:12px;align-items:flex-start}
+#app.chat #info.on{display:flex}
+#info .av{flex-basis:76px;height:76px;font-size:34px}
+#info h3{margin:0;font-weight:700;font-size:20px;line-height:1.2}
+#info .mu{font-size:14px;color:#777}
+#info .note{display:flex;align-items:baseline;gap:8px}#info .note b{font:800 38px/1 "Barlow Condensed",Arial Narrow,sans-serif}#info .note span{color:#b8975a;letter-spacing:2px}
+#info hr{border:0;border-top:1px solid #eee4cc;align-self:stretch;margin:2px 0}
+#info .bt{align-self:stretch;text-align:center;text-decoration:none;background:#fff;color:#12141c;border:1.5px solid #12141c;border-radius:999px;min-height:42px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px}
+#info .bt:hover{background:#12141c;color:#fff}
+#info .lk{display:flex;gap:16px;font-size:14px;color:#777}#info .lk button{border:0;background:none;padding:0;color:#777;text-decoration:underline}
+.av{background:#12141c!important;color:#b8975a!important}
+.av.s{flex-basis:32px;width:32px;height:32px;font-size:14px}
+.row .av{width:50px}
+#info .av{width:76px;flex:none}
+.chips{gap:14px}.chips button{font-size:15px}
+.seg button{font-size:15px}
+@media(max-width:1180px){#app.chat #info.on{display:none}}
+@media(max-width:820px){#app{height:calc(100vh - 70px);border-radius:0;margin-bottom:0}#left{flex:1}}
 </style>
 </head>
 <body>
@@ -123,13 +194,14 @@ a{color:inherit}button{font:inherit;cursor:pointer}
 <div class="me"><h1>Messages</h1><button type="button" class="fab" id="nouv" aria-label="Nouveau message"><svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></button></div>
 <div class="seg"><button type="button" id="t-conv" aria-pressed="true">Conversations</button><button type="button" id="t-annu" aria-pressed="false">Annuaire</button></div>
 <label for="q" style="position:absolute;left:-9999px">Rechercher</label>
-<input class="search" id="q" type="search" placeholder="Rechercher un nom, un métier…" autocomplete="off">
+<input class="search" id="q" type="search" placeholder="Chercher une conversation" autocomplete="off">
 <div class="chips" id="chips"></div>
 </div>
 <div class="list" id="list"></div>
 <label class="opt" id="opt"><input type="checkbox" id="annu-on"><span>Je veux apparaître dans l'annuaire pour que les Bondynois puissent m'écrire. Mon numéro et mon e-mail restent cachés.</span></label>
 </section>
 <section class="col" id="right" aria-label="Conversation"></section>
+<aside id="info" aria-label="Fiche de la personne"></aside>
 </div>
 
 <script>
@@ -137,7 +209,8 @@ a{color:inherit}button{font:inherit;cursor:pointer}
 var $=function(i){return document.getElementById(i)};
 function e(t){return String(t==null?"":t).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 var ST={tab:"conv",filtre:"Tous",q:"",conv:[],gens:[],motifs:[],moi:null,cur:null,dest:null,motif:""};
-var TYPES=["Tous","Association","Commerce","Auto-entrepreneur","Habitant"],LAB={"Tous":"Tous","Association":"Associations","Commerce":"Commerces","Auto-entrepreneur":"Auto-entrepreneurs","Habitant":"Habitants"};
+var TYPES=["Tous","Non lus","Association","Pro"],LAB={"Tous":"Tout","Non lus":"Non lus","Association":"Associations","Pro":"Pros"};
+function okF(type,nl){var f=ST.filtre;return f==="Tous"||(f==="Non lus"&&(ST.tab==="annu"||nl>0))||(f==="Association"&&type==="Association")||(f==="Pro"&&(type==="Commerce"||type==="Auto-entrepreneur"))}
 var CL={"Association":"a","Commerce":"c","Auto-entrepreneur":"e","Habitant":""};
 var COL=["#12141c","#8a6d2f","#006233","#5b4a2a","#2c3040","#7a5c1f"];
 var EMO=["😀","😂","😊","😍","🙏","👍","👏","🎉","❤️","🔥","😉","😅","🤝","💪","👌","🙌","😢","😮","🤔","😎","✅","📅","📍","📞"];
@@ -150,31 +223,45 @@ function pill(t){return'<span class="pill '+(CL[t]||"")+'">'+e(t)+'</span>'}
 function heure(ts){var d=new Date(ts),n=new Date();if(d.toDateString()===n.toDateString())return d.toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"});var y=new Date(n);y.setDate(n.getDate()-1);if(d.toDateString()===y.toDateString())return"Hier";return d.toLocaleDateString("fr-FR",{day:"numeric",month:"short"})}
 function jour(ts){var d=new Date(ts),n=new Date(),y=new Date(n);y.setDate(n.getDate()-1);if(d.toDateString()===n.toDateString())return"Aujourd'hui";if(d.toDateString()===y.toDateString())return"Hier";return d.toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"})}
 function vide(){$("right").innerHTML='<div class="vide-d"><div class="big"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div><h2>Vos messages</h2><p>Choisissez une conversation, ou trouvez dans l\'annuaire une association, un commerce, un artisan ou un voisin.</p></div>'}
-function chips(){$("chips").innerHTML=TYPES.map(function(t){return'<button type="button" data-t="'+t+'" aria-pressed="'+(ST.filtre===t)+'">'+LAB[t]+'</button>'}).join("")}
+function chips(){$("chips").innerHTML=TYPES.filter(function(t){return ST.tab==="conv"||t!=="Non lus"}).map(function(t){return'<button type="button" data-t="'+t+'" aria-pressed="'+(ST.filtre===t)+'">'+LAB[t]+'</button>'}).join("")}
 function drawList(){var h="",q=ST.q.toLowerCase();
- if(ST.tab==="conv"){var a=ST.conv.filter(function(c){return(ST.filtre==="Tous"||c.type===ST.filtre)&&(!q||c.nom.toLowerCase().indexOf(q)>=0)});
-  h=a.length?a.map(function(c){return'<button type="button" class="row'+(ST.cur&&ST.cur.id===c.id?" on":"")+(c.nl?" unread":"")+'" data-c="'+e(c.id)+'">'+av(c.nom,"",c.id)+'<span class="rt"><b>'+e(c.nom)+'</b><small>'+e(c.apercu)+'</small>'+pill(c.type)+'</span><span class="meta">'+e(heure(c.ts))+(c.nl?'<br><span class="nl">'+c.nl+'</span>':'')+'</span></button>'}).join(""):'<p class="vide">Aucune conversation pour le moment.<br>Ouvrez l\'annuaire pour écrire à quelqu\'un.</p>'}
- else{var g=ST.gens.filter(function(x){return ST.filtre==="Tous"||x.type===ST.filtre});
-  h=g.length?g.map(function(x){return'<div class="row">'+av(x.nom,"",x.id)+'<span class="rt"><b><a href="/profil.html?'+(x.handle?'h='+encodeURIComponent(x.handle):'id='+encodeURIComponent(x.id))+'" style="text-decoration:none">'+e(x.nom)+'</a></b>'+(x.metier?'<small>'+e(x.metier)+'</small>':'')+pill(x.type)+'</span><button type="button" class="go" data-w="'+e(x.id)+'">Écrire</button></div>'}).join(""):'<p class="vide">Personne ne correspond à votre recherche.</p>'}
+ if(ST.tab==="conv"){var a=ST.conv.filter(function(c){return okF(c.type,c.nl)&&(!q||c.nom.toLowerCase().indexOf(q)>=0)});
+  h=a.length?a.map(function(c){return'<button type="button" class="row'+(ST.cur&&ST.cur.id===c.id?" on":"")+(c.nl?" unread":"")+'" data-c="'+e(c.id)+'">'+av(c.nom,"",c.id)+'<span class="rt"><b>'+e(c.nom)+'</b><span class="ty">'+e(c.type)+'</span><small>'+e(c.apercu)+'</small></span><span class="meta">'+e(heure(c.ts))+(c.nl?'<br><span class="nl">'+c.nl+'</span>':'')+'</span></button>'}).join(""):'<p class="vide">Aucune conversation pour le moment.<br>Ouvrez l\'annuaire pour écrire à quelqu\'un.</p>'}
+ else{var g=ST.gens.filter(function(x){return okF(x.type,0)});
+  h=g.length?g.map(function(x){return'<div class="row">'+av(x.nom,"",x.id)+'<span class="rt"><b><a href="/profil.html?'+(x.handle?'h='+encodeURIComponent(x.handle):'id='+encodeURIComponent(x.id))+'" style="text-decoration:none">'+e(x.nom)+'</a></b>'+'<span class="ty">'+e(x.type)+'</span>'+(x.metier?'<small>'+e(x.metier)+'</small>':'')+'</span><button type="button" class="go" data-w="'+e(x.id)+'">Écrire</button></div>'}).join(""):'<p class="vide">Personne ne correspond à votre recherche.</p>'}
  $("list").innerHTML=h;$("t-conv").setAttribute("aria-pressed",ST.tab==="conv");$("t-annu").setAttribute("aria-pressed",ST.tab==="annu");
  chips()}
 function loadConv(){return api("/api/messages").then(function(j){if(!j.connecte){$("app").hidden=true;$("conn").hidden=false;return}$("conn").hidden=true;$("app").hidden=false;ST.moi=j.moi;ST.conv=j.conversations||[];$("annu-on").checked=!!j.moi.annuaire;drawList();if(!ST.cur&&!ST.dest&&!$("right").innerHTML)vide()})}
 function loadAnnu(){return api("/api/messages?annuaire=1&q="+encodeURIComponent(ST.q)).then(function(j){if(!j.connecte)return;ST.gens=j.gens||[];ST.motifs=j.motifs||[];ST.moi=j.moi;drawList()})}
-function goBack(){$("app").classList.remove("chat");ST.cur=null;ST.dest=null;vide();drawList();loadConv()}
+function goBack(){$("app").classList.remove("chat");$("info").classList.remove("on");ST.cur=null;ST.dest=null;vide();drawList();loadConv()}
+var MOIS=["janvier","février","mars","avril","mai","juin","juillet","août","septembre","octobre","novembre","décembre"];
+function infoPanel(a,pl,bloque,doBlock,doSign){var I=$("info");
+ function draw(P,S,N){var pro=a.type!=="Habitant",h=av(a.nom,"",a.id)+'<div><h3>'+e(a.nom)+'</h3>'+(a.handle?'<div class="mu">@'+e(a.handle)+'</div>':'')+'</div><div class="mu" style="color:#555a69">'+e(a.type)+(a.metier?' · '+e(a.metier):'')+'</div>';
+  if(S&&S.nb)h+='<div class="note"><b>'+String(S.moyenne).replace(".",",")+'</b><span>'+"★★★★★".slice(0,Math.round(S.moyenne))+"☆☆☆☆☆".slice(0,5-Math.round(S.moyenne))+'</span></div><div class="mu" style="margin-top:-6px">'+S.nb+' avis de Bondynois</div>';
+  var dp=P&&P.depuis?new Date(P.depuis):null;
+  h+='<hr>'+(dp?'<div class="mu" style="color:#555a69">Membre depuis '+MOIS[dp.getMonth()]+' '+dp.getFullYear()+'</div>':'')+'<a class="bt" href="'+pl+'">Voir le profil</a>'+(pro?'<a class="bt" href="'+pl+(pl.indexOf("?")>0?"&":"?")+'t=avis">Donner une note</a>':'')+'<div class="lk"><button type="button" id="i-bl">'+(bloque?"Débloquer":"Bloquer")+'</button><button type="button" id="i-sg">Signaler</button></div>';
+  I.innerHTML=h;I.classList.add("on");$("i-bl").onclick=doBlock;$("i-sg").onclick=doSign;
+  if(S&&S.nb&&$("sub"))$("sub").innerHTML=e(a.type)+(a.metier?' · '+e(a.metier):'')+' · <span class="st">★</span> '+String(S.moyenne).replace(".",",");
+  var an=N&&N[0];if(an&&$("ann")){$("ann").hidden=false;$("ann").innerHTML='<div><small>'+e(an.type)+'</small><b>'+e(an.titre)+'</b></div><a href="/besoins.html">Voir l\'annonce</a>'}}
+ draw(null,null,null);
+ api("/api/profil?id="+encodeURIComponent(a.id)).then(function(r){if(r&&r.profil&&ST.cur&&ST.cur.id===a.id)draw(r.profil,r.stats,r.annonces)})}
 function openChat(id){$("app").classList.add("chat");api("/api/messages?avec="+encodeURIComponent(id)).then(function(j){if(!j.avec){$("right").innerHTML='<div class="vide-d"><h2>Introuvable</h2><p>Cette conversation n\'existe plus.</p></div>';return}
- ST.cur=j.avec;var h='<div class="top"><button type="button" class="back" id="bk" aria-label="Retour">‹</button>'+av(j.avec.nom,"",j.avec.id)+'<div class="t"><b><a href="/profil.html?'+(j.avec.handle?'h='+encodeURIComponent(j.avec.handle):'id='+encodeURIComponent(j.avec.id))+'" style="text-decoration:none">'+e(j.avec.nom)+'</a></b>'+pill(j.avec.type)+(j.avec.metier?' <span class="pill">'+e(j.avec.metier)+'</span>':'')+'</div><button type="button" class="ic" id="dots" aria-label="Plus d\'options"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="12" cy="19" r="1.2"/></svg></button></div><div class="msgs" id="msgs">';
+ ST.cur=j.avec;var pl='/profil.html?'+(j.avec.handle?'h='+encodeURIComponent(j.avec.handle):'id='+encodeURIComponent(j.avec.id));var h='<div class="top"><button type="button" class="back" id="bk" aria-label="Retour">‹</button>'+av(j.avec.nom,"",j.avec.id)+'<div class="t"><b><a href="'+pl+'" style="text-decoration:none">'+e(j.avec.nom)+'</a></b><div class="sub" id="sub">'+e(j.avec.type)+(j.avec.metier?' · '+e(j.avec.metier):'')+'</div></div><button type="button" class="ic" id="dots" aria-label="Plus d\'options"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="12" cy="19" r="1.2"/></svg></button></div><div class="ann" id="ann" hidden></div><div class="msgs" id="msgs">';
  var L=j.messages,lastJ="";
  L.forEach(function(m,k){var dj=jour(m.ts);if(dj!==lastJ){lastJ=dj;h+='<div class="jour">'+e(dj)+'</div>'}
   var pr=L[k-1],nx=L[k+1],first=!pr||pr.moi!==m.moi||jour(pr.ts)!==dj,last=!nx||nx.moi!==m.moi||jour(nx.ts)!==dj;
   var hr=new Date(m.ts).toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"});
   var tick=m.moi?'<span class="tk'+(j.lu&&k===L.length-1?" lu":"")+'">✓✓</span>':"";
   h+='<div class="g'+(m.moi?" moi":"")+'">'+(!m.moi?(last?av(j.avec.nom,"s",j.avec.id):'<span class="sp"></span>'):"")+'<div class="b '+(m.moi?"out":"in")+(first?" first":"")+(last?" last":"")+'">'+(m.motif?'<em>'+e(m.motif)+'</em><br>':'')+e(m.texte)+'<i>'+hr+tick+'</i></div></div>'});
- h+='</div>'+(j.bloque?'<p class="vide">Vous avez bloqué cette personne.</p>':'<form class="composer" id="sf"><div class="emo" id="emo" hidden>'+EMO.map(function(x){return'<button type="button" data-e="'+x+'">'+x+'</button>'}).join("")+'</div><div class="box"><button type="button" class="ic" id="eb" aria-label="Emojis"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01"/></svg></button><label for="sm" style="position:absolute;left:-9999px">Votre message</label><textarea id="sm" rows="1" maxlength="1000" placeholder="Écrivez votre message…"></textarea></div><button type="submit" class="send" aria-label="Envoyer"><svg viewBox="0 0 24 24"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/></svg></button></form>')+'<p class="msg" id="rm" role="status" style="padding:0 22px"></p>';
+ h+='</div>'+(j.bloque?'<p class="vide">Vous avez bloqué cette personne.</p>':'<div class="qr" id="qr">'+["Quel est votre tarif ?","Êtes-vous disponible cette semaine ?","Merci !"].map(function(x){return'<button type="button" data-q="'+e(x)+'">'+e(x)+'</button>'}).join("")+'</div><div class="qa" id="qa"><button type="button" data-q="Bonjour, pourriez-vous me faire un devis ? Voici ce dont j\'ai besoin : ">Demander un devis</button><button type="button" data-q="Bonjour, je peux vous aider. Voici ce que je propose : ">Proposer mon aide</button></div><form class="composer" id="sf"><div class="emo" id="emo" hidden>'+EMO.map(function(x){return'<button type="button" data-e="'+x+'">'+x+'</button>'}).join("")+'</div><div class="box"><button type="button" class="ic" id="eb" aria-label="Emojis"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01"/></svg></button><label for="sm" style="position:absolute;left:-9999px">Votre message</label><textarea id="sm" rows="1" maxlength="1000" placeholder="Écrivez votre message"></textarea></div><button type="submit" class="send" aria-label="Envoyer"><svg viewBox="0 0 24 24"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/></svg></button></form>')+'<p class="msg" id="rm" role="status" style="padding:0 22px"></p>';
  $("right").innerHTML=h;var mm=$("msgs");mm.scrollTop=mm.scrollHeight;drawList();
  $("bk").onclick=goBack;
- $("dots").onclick=function(ev){ev.stopPropagation();var old=$("menu");if(old){old.remove();return}var d=document.createElement("div");d.className="menu";d.id="menu";d.innerHTML='<button type="button" id="bl">'+(j.bloque?"Débloquer cette personne":"Bloquer cette personne")+'</button><button type="button" class="rd" id="sg">Signaler à Bondy TV</button>';$("right").appendChild(d);
-  $("bl").onclick=function(){api("/api/messages",{action:"bloquer",id:j.avec.id,debloquer:j.bloque}).then(function(){openChat(j.avec.id)})};
-  $("sg").onclick=function(){d.remove();var r=window.prompt("Pourquoi signalez-vous cette personne ? (facultatif)","");if(r===null)return;api("/api/messages",{action:"signaler",id:j.avec.id,raison:r}).then(function(x){$("rm").textContent=x.ok?"Merci. Bondy TV a été prévenu. Cette personne est bloquée pour vous.":"Le signalement n'est pas parti.";$("rm").className="msg "+(x.ok?"ok":"err")})}};
+ function doBlock(){api("/api/messages",{action:"bloquer",id:j.avec.id,debloquer:j.bloque}).then(function(){openChat(j.avec.id)})}
+ function doSign(){var r=window.prompt("Pourquoi signalez-vous cette personne ? (facultatif)","");if(r===null)return;api("/api/messages",{action:"signaler",id:j.avec.id,raison:r}).then(function(x){$("rm").textContent=x.ok?"Merci. Bondy TV a été prévenu. Cette personne est bloquée pour vous.":"Le signalement n'est pas parti.";$("rm").className="msg "+(x.ok?"ok":"err")})}
+ $("dots").onclick=function(ev){ev.stopPropagation();var old=$("menu");if(old){old.remove();return}var d=document.createElement("div");d.className="menu";d.id="menu";d.innerHTML='<button type="button" id="bl">'+(j.bloque?"Débloquer cette personne":"Bloquer cette personne")+'</button><button type="button" class="rd" id="sg">Signaler à Bondy TV</button>';$("right").appendChild(d);$("bl").onclick=doBlock;$("sg").onclick=function(){d.remove();doSign()}};
+ infoPanel(j.avec,pl,j.bloque,doBlock,doSign);
+ function qk(ev){var b=ev.target.closest("button[data-q]");var ta=$("sm");if(!b||!ta)return;ta.value=b.getAttribute("data-q");ta.focus();ta.setSelectionRange(ta.value.length,ta.value.length);ta.dispatchEvent(new Event("input"))}
+ if($("qr"))$("qr").onclick=qk;if($("qa"))$("qa").onclick=qk;
  var sf=$("sf");if(sf){var ta=$("sm");
   function grow(){ta.style.height="auto";ta.style.height=Math.min(ta.scrollHeight,130)+"px"}
   ta.addEventListener("input",grow);

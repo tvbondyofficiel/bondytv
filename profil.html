@@ -72,7 +72,7 @@ input:focus,textarea:focus{border-color:var(--gold)}
 var $=function(i){return document.getElementById(i)};
 function e(t){return String(t==null?"":t).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function api(u,b){return fetch(u,b?{method:"POST",credentials:"same-origin",headers:{"Content-Type":"application/json"},body:JSON.stringify(b)}:{credentials:"same-origin"}).then(function(r){return r.json().catch(function(){return{error:"x"}})})}
-var P=null,TAB="about",NOTES={};
+var P=null,TAB=(/[?&]t=avis/.test(location.search)?"avis":"about"),NOTES={};
 var ER={non_connecte:"Connectez-vous pour continuer.",notes:"Donnez une note à chaque critère.",texte:"Écrivez un commentaire (10 caractères au moins).",deja:"Vous avez déjà donné votre avis.",echange:"Vous pouvez noter une personne après avoir échangé avec elle par messagerie.",handle:"Identifiant : 3 à 30 lettres, chiffres ou tirets.",pris:"Cet identifiant est déjà pris.",image:"Image refusée. Essayez une autre photo."};
 function stars(n){var r=Math.round(n),s="";for(var i=1;i<=5;i++)s+=i<=r?"★":"☆";return s}
 function fr(n){return String(n).replace(".",",")}
