@@ -26,8 +26,8 @@
   --fg: #f4f2ee;
   --muted: #a6aab8;
   --red: #b8975a;
-  --green: #2fb36d;
-  --on-green: #04140b;
+  --green: #b8975a;
+  --on-green: #12141c;
   --on-red: #12141c;
   --line: rgba(255,255,255,.16);
   --dot: rgba(255,255,255,.22);
@@ -354,10 +354,10 @@ body::before { background: linear-gradient(90deg, #d9c9a0 0 50%, var(--green) 50
 @media (prefers-reduced-motion: reduce) { .pubpop, .pubpop .box { transition: none; } .pubpop .bar2 i { animation: none; } }
 
 /* bloc contact : beige doux, vert en accent */
-.cta { background: var(--beige); color: var(--on-beige); border-left: 10px solid #006233; }
-.copy { color: #12141c; border-color: #006233; background: transparent; }
-.copy:hover { background: #006233; color: #ffffff; }
-.copy:focus-visible, .c-row a:focus-visible { outline-color: #006233; }
+.cta { background: var(--beige); color: var(--on-beige); border-left: 10px solid #12141c; }
+.copy { color: #12141c; border-color: #12141c; background: transparent; }
+.copy:hover { background: #12141c; color: #ffffff; }
+.copy:focus-visible, .c-row a:focus-visible { outline-color: #12141c; }
 .c-row a.wa { color: #12141c; }
 .cta .c-row a:not(.wa), .cta a:not(.wa) { color: var(--on-beige); }
 .cta .c-row a:not(.wa):hover { color: #12141c; }
@@ -571,7 +571,7 @@ details .more,.more.has-ph .tx{gap:8px}
 .ar-grid>.art:has(details[open]) .more .tx{column-count:2;column-gap:44px;column-rule:1px solid rgba(18,20,28,.14);text-align:justify;hyphens:auto;-webkit-hyphens:auto;font:400 17px/1.55 Georgia,"Iowan Old Style","Times New Roman",serif;display:block}
 .ar-grid>.art:has(details[open]) .more .tx p{max-width:none;margin:0 0 10px;line-height:1.55}
 .ar-grid>.art:has(details[open]) .more .tx>p:not(.inter):first-of-type::first-letter{float:left;font:700 3.6em/.82 var(--display);padding:4px 8px 0 0;color:#b8975a}
-.ar-grid>.art:has(details[open]) .more .tx p.inter{font:700 13px/1.2 var(--display);text-transform:uppercase;letter-spacing:.14em;color:#1f5a3a;margin:14px 0 6px;text-align:left;break-after:avoid;column-span:none}
+.ar-grid>.art:has(details[open]) .more .tx p.inter{font:700 13px/1.2 var(--display);text-transform:uppercase;letter-spacing:.14em;color:#12141c;margin:14px 0 6px;text-align:left;break-after:avoid;column-span:none}
 .ar-grid>.art:has(details[open]) .more .tx p.inter>strong{font-weight:700}
 .ar-grid>.art:has(details[open]) .more .tx ul{margin:0 0 10px;padding-left:18px;gap:3px;max-width:none;text-align:left}
 .ar-grid>.art:has(details[open]) .more .tx li{break-inside:avoid;line-height:1.5}
@@ -584,7 +584,7 @@ details .more,.more.has-ph .tx{gap:8px}
 .ar-grid>.art:has(details[open]) .more:not(.has-side):not(.has-ph){column-count:2;column-gap:44px;column-rule:1px solid rgba(18,20,28,.14);text-align:justify;hyphens:auto;-webkit-hyphens:auto;font:400 17px/1.55 Georgia,"Iowan Old Style","Times New Roman",serif;display:block}
 .ar-grid>.art:has(details[open]) .more:not(.has-side):not(.has-ph)>p{max-width:none;margin:0 0 10px;line-height:1.55}
 .ar-grid>.art:has(details[open]) .more:not(.has-side):not(.has-ph)>p:not(.inter):not(.credit):not(.note):first-of-type::first-letter{float:left;font:700 3.6em/.82 var(--display);padding:4px 8px 0 0;color:#b8975a}
-.ar-grid>.art:has(details[open]) .more:not(.has-side):not(.has-ph)>p.inter{font:700 13px/1.2 var(--display);text-transform:uppercase;letter-spacing:.14em;color:#1f5a3a;margin:14px 0 6px;text-align:left;break-after:avoid}
+.ar-grid>.art:has(details[open]) .more:not(.has-side):not(.has-ph)>p.inter{font:700 13px/1.2 var(--display);text-transform:uppercase;letter-spacing:.14em;color:#12141c;margin:14px 0 6px;text-align:left;break-after:avoid}
 .ar-grid>.art:has(details[open]) .more:not(.has-side):not(.has-ph)>ul{margin:0 0 10px;padding-left:18px;max-width:none;text-align:left}
 @media(max-width:860px){.ar-grid>.art:has(details[open]) .more:not(.has-side):not(.has-ph){column-count:1;text-align:left}}
 /* Photos de l'article : petites, encadrées, côte à côte */
@@ -611,7 +611,7 @@ details .more,.more.has-ph .tx{gap:8px}
 .ar-grid>.art:has(details[open]) .vis.has-icon,.ar-grid>.art:has(details[open]) .vis.has-ill{aspect-ratio:auto!important;height:170px}
 .ar-grid>.art .tag{line-height:1.3;padding:6px 12px;border-radius:16px}
 .ar-grid>.art .tag.t0{background:#12141c;color:#fff!important}
-.ar-grid>.art .tag.t1{background:#1f5a3a;color:#fff!important}
+.ar-grid>.art .tag.t1{background:#12141c;color:#fff!important}
 .ar-grid>.art .tag.t2{background:#d4202a;color:#fff!important}
 .ar-grid>.art .tag.t3{background:#b8975a;color:#12141c!important}
 

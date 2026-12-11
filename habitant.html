@@ -4,7 +4,7 @@
 <link rel="icon" type="image/png" href="/icons/icon-192.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap">
 <style>
-:root{--bg:#f6f4f1;--fg:#12141c;--muted:#555a69;--green:#006233;--red:#b8975a;--beige:#e8dcc0;--gold:#b8975a;--line:rgba(18,20,28,.18)}
+:root{--bg:#f6f4f1;--fg:#12141c;--muted:#555a69;--green:#12141c;--red:#b8975a;--beige:#e8dcc0;--gold:#b8975a;--line:rgba(18,20,28,.18)}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.55 Barlow,Arial,sans-serif}
 body::before{content:"";display:block;height:6px;background:linear-gradient(90deg,#d9c9a0 0 50%,var(--green) 50% 100%)}
@@ -47,7 +47,7 @@ button:disabled{opacity:.6;cursor:wait}
 <label for="id">Identifiant</label><input id="id" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="prenom-nom" required>
 <label for="code">Code d'accès</label><input id="code" name="password" type="password" autocomplete="current-password" autocapitalize="characters" spellcheck="false" placeholder="XXXXX-XXXXX" required>
 <div class="row"><button id="go" type="submit">Se connecter</button><button id="getcode" type="button" class="l" hidden>Recevoir mon code par e-mail</button></div>
-<p style="margin:14px 0 0"><a href="#" id="oubli" hidden style="font-weight:700;color:#006233">Mot de passe oublié ?</a></p>
+<p style="margin:14px 0 0"><a href="#" id="oubli" hidden style="font-weight:700;color:#12141c">Mot de passe oublié ?</a></p>
 <p id="ml" class="msg" role="status" aria-live="polite"></p>
 </form>
 <div id="hs-box" hidden><h2 style="margin:34px 0 8px">Pas encore de compte ?</h2>
@@ -67,7 +67,7 @@ button:disabled{opacity:.6;cursor:wait}
 <div id="space" hidden>
 <h1 id="hello">Bonjour</h1>
 <p class="lead" id="who"></p>
-<p><a href="/messagerie.html" style="font-weight:700;color:#006233">Ma messagerie</a> · <a href="/profil.html" style="font-weight:700;color:#006233">Mon profil</a></p>
+<p><a href="/messagerie.html" style="font-weight:700;color:#12141c">Ma messagerie</a> · <a href="/profil.html" style="font-weight:700;color:#12141c">Mon profil</a></p>
 <div class="box"><p>Votre texte est relu par Bondy TV avant d'être publié. Il doit respecter la loi et les personnes. Vous pouvez en demander le retrait à tout moment.</p></div>
 <div id="choix"><h2>Que voulez-vous publier ?</h2>
 <div class="row" style="margin-top:0"><button type="button" class="l" id="mt-texte" aria-pressed="true">Un texte</button><button type="button" class="l" id="mt-ann" aria-pressed="false">Une petite annonce</button></div></div>
@@ -251,13 +251,13 @@ html body .dk button.dk-b.ln{background:#fff;color:#12141c;border-color:#12141c}
 .dk-cnt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:14px}
 .dk-cnt div{border-radius:14px;padding:12px;font:700 12px/1.2 "Barlow Condensed",Arial Narrow,sans-serif;letter-spacing:.08em;text-transform:uppercase}
 .dk-cnt b{display:block;font:800 38px/1 "Barlow Condensed",Arial Narrow,sans-serif;color:var(--fg)}
-.dk-cnt .c1{background:#f3ead2;color:#8a6d2f}.dk-cnt .c2{background:#e1f0e8;color:#006233}.dk-cnt .c3{background:#eceef2;color:#555a69}
+.dk-cnt .c1{background:#f3ead2;color:#8a6d2f}.dk-cnt .c2{background:#e1f0e8;color:#12141c}.dk-cnt .c3{background:#eceef2;color:#555a69}
 .dk-it{display:flex;gap:10px;align-items:center;justify-content:space-between;border:1px solid #e3dcc6;border-radius:12px;padding:10px 14px;margin-bottom:8px}
 .dk-it>span:first-child{min-width:0}.dk-it small{display:block;color:var(--muted);font-size:14px}
 .dk-it .st{flex:none;border-radius:999px;padding:5px 12px;font-weight:700;font-size:13px;background:#f3ead2;color:#8a6d2f}
-.dk-it .st.ok{background:#e1f0e8;color:#006233}.dk-it .st.no{background:#eceef2;color:#555a69}
+.dk-it .st.ok{background:#e1f0e8;color:#12141c}.dk-it .st.no{background:#eceef2;color:#555a69}
 .dk-it button{padding:6px 10px;font-size:13px;margin-top:4px}
-.dk-wa{display:inline-flex;align-items:center;background:#25d366;color:#fff;text-decoration:none;border-radius:12px;padding:0 22px;min-height:48px;font-weight:800}
+.dk-wa{display:inline-flex;align-items:center;background:#b8975a;color:#fff;text-decoration:none;border-radius:12px;padding:0 22px;min-height:48px;font-weight:800}
 @media(max-width:900px){.dk{grid-template-columns:minmax(0,1fr)}.dk-side{position:static;border-radius:18px;padding:10px}.dk-side nav{flex-direction:row;overflow-x:auto}.dk-side nav a{white-space:nowrap;padding:10px 12px}.dk-grid{grid-template-columns:minmax(0,1fr)}}
 </style>
 <script id="dk-js">

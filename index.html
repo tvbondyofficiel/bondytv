@@ -26,8 +26,8 @@
   --fg: #f4f2ee;
   --muted: #a6aab8;
   --red: #b8975a;
-  --green: #2fb36d;
-  --on-green: #04140b;
+  --green: #b8975a;
+  --on-green: #12141c;
   --on-red: #12141c;
   --line: rgba(255,255,255,.16);
   --dot: rgba(255,255,255,.22);
@@ -340,10 +340,10 @@ body::before { background: linear-gradient(90deg, #d9c9a0 0 50%, var(--green) 50
 @media (prefers-reduced-motion: reduce) { .pubpop, .pubpop .box { transition: none; } .pubpop .bar2 i { animation: none; } }
 
 /* bloc contact : beige doux, vert en accent */
-.cta { background: var(--beige); color: var(--on-beige); border-left: 10px solid #006233; }
-.copy { color: #12141c; border-color: #006233; background: transparent; }
-.copy:hover { background: #006233; color: #ffffff; }
-.copy:focus-visible, .c-row a:focus-visible { outline-color: #006233; }
+.cta { background: var(--beige); color: var(--on-beige); border-left: 10px solid #12141c; }
+.copy { color: #12141c; border-color: #12141c; background: transparent; }
+.copy:hover { background: #12141c; color: #ffffff; }
+.copy:focus-visible, .c-row a:focus-visible { outline-color: #12141c; }
 .c-row a.wa { color: #12141c; }
 .cta .c-row a:not(.wa), .cta a:not(.wa) { color: var(--on-beige); }
 .cta .c-row a:not(.wa):hover { color: #12141c; }
@@ -490,7 +490,7 @@ h1 em, .ed-head h1 em, .pubpage .ici h1 em, .bi-head h1 em, .ph-head h1 em { col
 @media (min-width:900px){.bar nav a,.bar nav .dd>summary{font-size:12.5px;letter-spacing:.03em}}
 .fbtn { display: flex; flex-wrap: wrap; gap: 10px 12px; align-items: center; }
 .btn-acc { display: inline-block; font: 700 16px/1 var(--display); text-transform: uppercase; letter-spacing: .12em; color: var(--fg); background: transparent; border: 2px solid var(--fg); padding: 14px 22px; text-decoration: none; }
-.btn-acc.elu { background: #006233; border-color: #006233; color: #fff; }
+.btn-acc.elu { background: #12141c; border-color: #12141c; color: #fff; }
 .btn-acc.hab { background: var(--red); border-color: var(--red); color: #fff; }
 .cbar .fbtn { flex: 1 1 auto; }
 .qrbox { flex: none; }
@@ -1149,7 +1149,7 @@ fetch("/content/site.json",{cache:"no-store"}).then(function(r){return r.json()}
  var a=d&&d.audio_demarche;if(!a||!a.fichier||a.actif===false)return;
  var host=document.getElementById("diaporama");if(!host||!host.parentNode)return;
  var st=document.createElement("style");
- st.textContent=".vd{max-width:760px;margin:14px auto 6px;padding:0 16px}.vd-b{display:flex;align-items:center;gap:14px;width:100%;min-height:64px;padding:10px 18px;border:0;cursor:pointer;background:#f3ead6;border-left:6px solid #006233;text-align:left;font:700 18px/1.2 var(--display,inherit);color:#12141c;text-transform:uppercase;letter-spacing:.04em}.vd-i{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#006233;color:#fff;font-size:18px}.vd-s{display:block;font:500 13px/1.3 var(--body,inherit);text-transform:none;letter-spacing:0;color:#555a69;margin-top:2px}";
+ st.textContent=".vd{max-width:760px;margin:14px auto 6px;padding:0 16px}.vd-b{display:flex;align-items:center;gap:14px;width:100%;min-height:64px;padding:10px 18px;border:0;cursor:pointer;background:#f3ead6;border-left:6px solid #12141c;text-align:left;font:700 18px/1.2 var(--display,inherit);color:#12141c;text-transform:uppercase;letter-spacing:.04em}.vd-i{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#12141c;color:#fff;font-size:18px}.vd-s{display:block;font:500 13px/1.3 var(--body,inherit);text-transform:none;letter-spacing:0;color:#555a69;margin-top:2px}";
  document.head.appendChild(st);
  var w=document.createElement("section");w.className="vd";w.setAttribute("aria-label","Audio de présentation");
  w.innerHTML='<button type="button" class="vd-b"><span class="vd-i">\u25b6</span><span><span class="vd-t"></span><span class="vd-s">Appuyez pour \u00e9couter. Appuyez encore pour arr\u00eater.</span></span></button>';
@@ -1163,7 +1163,7 @@ fetch("/content/site.json",{cache:"no-store"}).then(function(r){return r.json()}
  au.onplay=function(){set(true)};au.onpause=function(){set(false)};au.onended=function(){set(false);au.currentTime=0;if(a.type==="video")au.style.display="none"};
 }).catch(function(){});})();</script>
 <script>(function(){function f(){var g=document.querySelector(".found-g");if(!g)return;var n=[].filter.call(g.querySelectorAll(".fc"),function(e){return e.offsetParent!==null}).length;g.classList.toggle("g4",n===4)}addEventListener("load",f);setTimeout(f,400);setTimeout(f,1500);addEventListener("resize",f)})();</script>
-<style id="wa-fab">.wa-fab{position:fixed;left:max(14px,env(safe-area-inset-left,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:60;display:flex;align-items:center;gap:10px;padding:11px 18px 11px 14px;background:#25d366;color:#fff;border-radius:999px;text-decoration:none;font:700 15px/1.15 system-ui,sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.28)}
+<style id="wa-fab">.wa-fab{position:fixed;left:max(14px,env(safe-area-inset-left,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:60;display:flex;align-items:center;gap:10px;padding:11px 18px 11px 14px;background:#b8975a;color:#fff;border-radius:999px;text-decoration:none;font:700 15px/1.15 system-ui,sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.28)}
 .wa-fab svg{width:28px;height:28px;flex:none}.wa-fab small{display:block;font-weight:500;font-size:12px;opacity:.95}
 @media(max-width:480px){.wa-fab{padding:10px 14px 10px 12px;font-size:14px}}</style>
 <a class="wa-fab" href="https://wa.me/33749554391" target="_blank" rel="noopener" aria-label="Écrire à Bondy TV sur WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.04 2a9.9 9.9 0 0 0-8.5 14.96L2 22l5.2-1.5A9.9 9.9 0 1 0 12.04 2Zm0 18.1a8.2 8.2 0 0 1-4.2-1.15l-.3-.18-3.08.9.9-3-.2-.31a8.2 8.2 0 1 1 6.88 3.74Zm4.5-6.13c-.25-.12-1.46-.72-1.69-.8-.23-.08-.39-.12-.56.13-.16.25-.64.8-.78.97-.14.16-.29.18-.54.06a6.7 6.7 0 0 1-3.3-2.88c-.25-.43.25-.4.71-1.32.08-.16.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.41-.56-.42h-.47c-.16 0-.43.06-.65.31-.23.25-.86.84-.86 2.05s.88 2.38 1 2.55c.12.16 1.73 2.64 4.2 3.7 1.55.67 2.15.73 2.93.61.47-.07 1.46-.6 1.66-1.17.2-.57.2-1.07.14-1.17-.06-.1-.23-.16-.48-.28Z"/></svg><span>Écrivez-moi sur WhatsApp<small>07 49 55 43 91</small></span></a>
