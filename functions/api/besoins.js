@@ -1,12 +1,12 @@
-// Offres et besoins : « Je cherche un carreleur », « Je propose mes services »… Publication après relecture de Bondy TV.
+// Offres et besoins : « Je cherche un carreleur », « Je propose mes services »… Publication immédiate, classée selon le type de compte (Habitant, Association, Auto-entrepreneur, Entreprise). Bondy TV peut retirer une annonce.
 import { json, session, sameOrigin, cleanLine, clean, listPrefix, newToken, modAllowed, abrege } from "../_lib/tribune.js";
 
 const ROLES = ["habitant", "association", "commerce"];
 const TYPES = ["Je cherche", "Je propose"];
 const MAX_ACTIFS = 5, JOURS = 60;
 const nomDe = (a) => (a.role === "habitant" ? abrege(a.nom) : a.structure || a.nom);
-const typeDe = (a) => (a.role === "habitant" ? "Habitant" : a.role === "association" ? "Association" : a.type === "autoentrepreneur" ? "Auto-entrepreneur" : "Commerce");
-const pub = (b) => ({ cle: b.cle, id: b.id, type: b.type, titre: b.titre, texte: b.texte, metier: b.metier || "", quartier: b.quartier || "", auteur: b.auteur, auteurType: b.auteurType, auteurId: b.auteurId, ts: b.ts, statut: b.statut || "attente" });
+const typeDe = (a) => (a.role === "habitant" ? "Habitant" : a.role === "association" ? "Association" : a.type === "autoentrepreneur" ? "Auto-entrepreneur" : "Entreprise");
+const pub = (b) => ({ cle: b.cle, id: b.id, type: b.type, titre: b.titre, texte: b.texte, metier: b.metier || "", quartier: b.quartier || "", auteur: b.auteur, auteurType: b.auteurType === "Commerce" ? "Entreprise" : b.auteurType, auteurId: b.auteurId, ts: b.ts, statut: b.statut || "attente" });
 
 export async function onRequestGet({ request, env }) {
   if (!env.VOTES) return json({ besoins: [] }, 200, { "Cache-Control": "public, max-age=60" });
@@ -60,7 +60,7 @@ export async function onRequestPost({ request, env }) {
   const mes = (await listPrefix(env, "bs:")).filter((b) => b.auteurId === me.id && b.statut !== "retire");
   if (mes.length >= MAX_ACTIFS) return json({ error: "trop" }, 429);
   const id = Date.now() + "-" + newToken().slice(0, 6);
-  const rec = { id, type, titre, texte, metier, quartier, auteur: nomDe(me), auteurType: typeDe(me), auteurId: me.id, ts: Date.now(), statut: "attente" };
+  const rec = { id, type, titre, texte, metier, quartier, auteur: nomDe(me), auteurType: typeDe(me), auteurId: me.id, ts: Date.now(), statut: "publie" };
   await env.VOTES.put("bs:" + id, JSON.stringify(rec), { expirationTtl: 60 * 60 * 24 * JOURS });
   return json({ ok: true });
 }
