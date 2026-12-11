@@ -42,8 +42,10 @@ export async function onRequestGet({ request, env }) {
     const res = await env.VOTES.get("mi:" + me.id + ":" + avec, "json");
     if (res && res.nl) { res.nl = 0; await env.VOTES.put("mi:" + me.id + ":" + avec, JSON.stringify(res), { expirationTtl: TTL }); }
     const autre = await env.VOTES.get("ta:" + avec, "json");
+    const chez = await env.VOTES.get("mi:" + avec + ":" + me.id, "json");
+    const lu = !!chez && !chez.nl;
     const jeBloque = !!(await env.VOTES.get("bl:" + me.id + ":" + avec));
-    return json({ connecte: true, avec: autre && autre.actif ? fiche(autre) : (res ? { id: avec, nom: res.nom, type: res.type, metier: "" } : null), messages: msgs, bloque: jeBloque }, 200, H);
+    return json({ connecte: true, avec: autre && autre.actif ? fiche(autre) : (res ? { id: avec, nom: res.nom, type: res.type, metier: "" } : null), messages: msgs, bloque: jeBloque, lu }, 200, H);
   }
   const liste = (await listPrefix(env, "mi:" + me.id + ":")).map((x) => ({ id: x.cle.split(":")[2], nom: x.nom, type: x.type, apercu: x.apercu, ts: x.ts, nl: x.nl || 0 })).sort((a, b) => b.ts - a.ts);
   return json({ connecte: true, moi: { id: me.id, nom: nomDe(me), annuaire: !!me.annuaire }, conversations: liste, nonlus: liste.reduce((n, c) => n + c.nl, 0) }, 200, H);
