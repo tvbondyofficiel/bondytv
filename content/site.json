@@ -482,6 +482,11 @@
         "image": "/images/pub-as-bondy-judo.jpg",
         "image_description": "Flyer de l'AS Bondy Judo : cotisations, adresse, contact",
         "lien": "https://bondyjudo.fr"
+      },
+      {
+        "nom": "Maison Atlas",
+        "image": "/images/pub-maison-atlas.jpg",
+        "image_description": "Flyer Maison Atlas : petit déjeuner oriental, Couscous Party le vendredi, 9 rond-point du Verger, Bondy"
       }
     ]
   },
