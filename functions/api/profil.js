@@ -22,7 +22,7 @@ async function stats(env, id, type) {
   return { moyenne, nb: avis.length, detail, repartition, avis: avis.slice(0, 50).map((x) => ({ auteur: x.auteur, auteurType: x.auteurType, notes: x.notes, texte: x.texte, ts: x.ts })) };
 }
 
-function fiche(a) { return { id: a.id, handle: a.handle || "", nom: nomDe(a), type: typeDe(a), metier: a.metier || "", bio: a.bio || "", photo: a.photoTs ? "/api/profil?photo=" + a.id + "&v=" + a.photoTs : "", depuis: a.created || 0 }; }
+function fiche(a) { return { id: a.id, handle: a.handle || "", nom: nomDe(a), type: typeDe(a), metier: a.metier || "", bio: a.bio || "", photo: a.photoTs ? "/api/profil?photo=" + a.id + "&v=" + a.photoTs : "", depuis: a.created || 0, postit: Object.assign({ fait: "", nonfait: "", possible: "" }, a.postit || {}) }; }
 
 export async function onRequestGet({ request, env }) {
   if (!env.VOTES) return json({ error: "non_branche" }, 503);
@@ -103,6 +103,7 @@ export async function onRequestPost({ request, env }) {
   if (b.action === "modifier") {
     const bio = clean(b.bio, 500);
     me.bio = bio;
+    if (b.postit && typeof b.postit === "object") me.postit = { fait: clean(b.postit.fait, 220), nonfait: clean(b.postit.nonfait, 220), possible: clean(b.postit.possible, 220) };
     if (me.type === "autoentrepreneur") { const m = cleanLine(b.metier, 60); if (m.length >= 2) me.metier = m; }
     const h = String(b.handle || "").toLowerCase().trim();
     if (h && h !== me.handle) {

@@ -175,6 +175,7 @@ html body{background:#ece3cb}
 #info .av{width:76px;flex:none}
 .chips{gap:14px}.chips button{font-size:15px}
 .seg button{font-size:15px}
+#info .mpit{align-self:stretch;padding:10px 12px;font-size:14px;line-height:1.4;box-shadow:0 3px 8px rgba(18,20,28,.14);white-space:pre-wrap;overflow-wrap:anywhere}#info .mpit b{display:block;font:800 15px/1 "Barlow Condensed",Arial Narrow,sans-serif;text-transform:uppercase;letter-spacing:.04em;color:#8a6d2f;margin-bottom:4px}#info .mpit.p0{background:#f6e9b8;transform:rotate(-1deg)}#info .mpit.p1{background:#ece4d0;transform:rotate(.8deg)}#info .mpit.p2{background:#fbf3d6;transform:rotate(-.5deg)}
 @media(max-width:1180px){#app.chat #info.on{display:none}}
 @media(max-width:820px){#app{height:calc(100vh - 70px);border-radius:0;margin-bottom:0}#left{flex:1}}
 </style>
@@ -235,11 +236,12 @@ function loadConv(){return api("/api/messages").then(function(j){if(!j.connecte)
 function loadAnnu(){return api("/api/messages?annuaire=1&q="+encodeURIComponent(ST.q)).then(function(j){if(!j.connecte)return;ST.gens=j.gens||[];ST.motifs=j.motifs||[];ST.moi=j.moi;drawList()})}
 function goBack(){$("app").classList.remove("chat");$("info").classList.remove("on");ST.cur=null;ST.dest=null;vide();drawList();loadConv()}
 var MOIS=["janvier","février","mars","avril","mai","juin","juillet","août","septembre","octobre","novembre","décembre"];
+function pit(P){var q=P&&P.postit;if(!q)return"";var T=[["Ce que je fais",q.fait],["Ce que je ne fais pas",q.nonfait],["Ce que je peux faire",q.possible]].filter(function(t){return t[1]});return T.map(function(t,i){return'<div class="mpit p'+i+'"><b>'+t[0]+'</b>'+e(t[1])+'</div>'}).join("")}
 function infoPanel(a,pl,bloque,doBlock,doSign){var I=$("info");
  function draw(P,S,N){var pro=a.type!=="Habitant",h=av(a.nom,"",a.id)+'<div><h3>'+e(a.nom)+'</h3>'+(a.handle?'<div class="mu">@'+e(a.handle)+'</div>':'')+'</div><div class="mu" style="color:#555a69">'+e(a.type)+(a.metier?' · '+e(a.metier):'')+'</div>';
   if(S&&S.nb)h+='<div class="note"><b>'+String(S.moyenne).replace(".",",")+'</b><span>'+"★★★★★".slice(0,Math.round(S.moyenne))+"☆☆☆☆☆".slice(0,5-Math.round(S.moyenne))+'</span></div><div class="mu" style="margin-top:-6px">'+S.nb+' avis de Bondynois</div>';
   var dp=P&&P.depuis?new Date(P.depuis):null;
-  h+='<hr>'+(dp?'<div class="mu" style="color:#555a69">Membre depuis '+MOIS[dp.getMonth()]+' '+dp.getFullYear()+'</div>':'')+'<a class="bt" href="'+pl+'">Voir le profil</a>'+(pro?'<a class="bt" href="'+pl+(pl.indexOf("?")>0?"&":"?")+'t=avis">Donner une note</a>':'')+'<div class="lk"><button type="button" id="i-bl">'+(bloque?"Débloquer":"Bloquer")+'</button><button type="button" id="i-sg">Signaler</button></div>';
+  h+='<hr>'+pit(P)+(dp?'<div class="mu" style="color:#555a69">Membre depuis '+MOIS[dp.getMonth()]+' '+dp.getFullYear()+'</div>':'')+'<a class="bt" href="'+pl+'">Voir le profil</a>'+(pro?'<a class="bt" href="'+pl+(pl.indexOf("?")>0?"&":"?")+'t=avis">Donner une note</a>':'')+'<div class="lk"><button type="button" id="i-bl">'+(bloque?"Débloquer":"Bloquer")+'</button><button type="button" id="i-sg">Signaler</button></div>';
   I.innerHTML=h;I.classList.add("on");$("i-bl").onclick=doBlock;$("i-sg").onclick=doSign;
   if(S&&S.nb&&$("sub"))$("sub").innerHTML=e(a.type)+(a.metier?' · '+e(a.metier):'')+' · <span class="st">★</span> '+String(S.moyenne).replace(".",",");
   var an=N&&N[0];if(an&&$("ann")){$("ann").hidden=false;$("ann").innerHTML='<div><small>'+e(an.type)+'</small><b>'+e(an.titre)+'</b></div><a href="/besoins.html">Voir l\'annonce</a>'}}
