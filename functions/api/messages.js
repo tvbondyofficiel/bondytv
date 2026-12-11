@@ -1,5 +1,6 @@
 // Messagerie entre inscrits (habitants, associations, commerces, auto-entrepreneurs).
 // Clés KV : mm:<conv>:<ts>-<rand> message · mi:<moi>:<autre> résumé de conversation · bl:<moi>:<autre> blocage · sg:<ts>-<rand> signalement · mn:<moi>:<jour> nouveaux contacts du jour
+import { ensureHandle } from "../_lib/profil.js";
 import { json, session, sameOrigin, clean, cleanLine, abrege, listPrefix, newToken, modAllowed } from "../_lib/tribune.js";
 
 const ROLES = ["habitant", "association", "commerce"];
@@ -10,7 +11,7 @@ const TTL = 60 * 60 * 24 * 400;
 
 function typeDe(a) { return a.role === "habitant" ? "Habitant" : a.role === "association" ? "Association" : a.type === "autoentrepreneur" ? "Auto-entrepreneur" : "Commerce"; }
 function nomDe(a) { return a.role === "habitant" ? abrege(a.nom) : (a.structure || a.nom); }
-const fiche = (a) => ({ id: a.id, nom: nomDe(a), type: typeDe(a), metier: a.metier || "" });
+const fiche = (a) => ({ id: a.id, handle: a.handle || "", nom: nomDe(a), type: typeDe(a), metier: a.metier || "" });
 
 export async function onRequestGet({ request, env }) {
   if (!env.VOTES) return json({ error: "non_branche" }, 503);
@@ -27,6 +28,7 @@ export async function onRequestGet({ request, env }) {
     const q = cleanLine(url.searchParams.get("q") || "", 60).toLowerCase();
     const bloques = new Set((await listPrefix(env, "bl:" + me.id + ":")).map((x) => x.cle.split(":")[2]));
     let all = (await listPrefix(env, "ta:")).filter((a) => a.actif && a.id !== me.id && ROLES.includes(a.role) && a.annuaire && !bloques.has(a.id));
+    await Promise.all(all.filter((a) => !a.handle).slice(0, 60).map((a) => ensureHandle(env, a)));
     const f = all.map(fiche);
     const res = f.filter((x) => !q || (x.nom + " " + x.metier + " " + x.type).toLowerCase().includes(q))
       .sort((a, b) => a.nom.localeCompare(b.nom, "fr")).slice(0, 200);
@@ -42,6 +44,7 @@ export async function onRequestGet({ request, env }) {
     const res = await env.VOTES.get("mi:" + me.id + ":" + avec, "json");
     if (res && res.nl) { res.nl = 0; await env.VOTES.put("mi:" + me.id + ":" + avec, JSON.stringify(res), { expirationTtl: TTL }); }
     const autre = await env.VOTES.get("ta:" + avec, "json");
+    if (autre && autre.actif && !autre.handle) await ensureHandle(env, autre);
     const chez = await env.VOTES.get("mi:" + avec + ":" + me.id, "json");
     const lu = !!chez && !chez.nl;
     const jeBloque = !!(await env.VOTES.get("bl:" + me.id + ":" + avec));

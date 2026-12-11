@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Profil · Bondy TV Magazine</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/images/logo.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap">
+<style>
+:root{--fg:#12141c;--muted:#555a69;--gold:#b8975a;--gold-t:#8a6d2f;--beige:#f3ead2;--line:#e3dcc6;--green:#006233}
+*{box-sizing:border-box}
+body{margin:0;background:#ece3cb;color:var(--fg);font:17px/1.45 Barlow,Arial,sans-serif;min-height:100vh}
+a{color:inherit}button{font:inherit;cursor:pointer}
+.cover{height:230px;background:linear-gradient(120deg,#12141c 0%,#2a2417 55%,#8a6d2f 100%);position:relative}
+.nav{display:flex;justify-content:space-between;align-items:center;padding:16px 28px}
+.nav img{height:36px;display:block;background:#fff;border-radius:8px;padding:3px 8px}
+.nav a{color:#d8c08a;text-decoration:none;font-weight:600;font-size:15px}
+.wrap{max-width:1100px;margin:-86px auto 0;padding:0 20px 50px;position:relative}
+.head{display:flex;flex-wrap:wrap;gap:22px;align-items:flex-end}
+.ph{position:relative;flex:0 0 172px}
+.pic{width:172px;height:172px;border-radius:50%;background:#12141c;border:6px solid #ece3cb;overflow:hidden;display:flex;align-items:center;justify-content:center;color:var(--gold);font:800 64px "Barlow Condensed",Arial Narrow,sans-serif;position:relative}
+.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cam{position:absolute;right:6px;bottom:10px;width:46px;height:46px;border-radius:50%;border:3px solid #ece3cb;background:var(--gold);color:#12141c;display:flex;align-items:center;justify-content:center}
+.cam svg,.btn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.id{flex:1 1 340px;min-width:0;padding-bottom:10px}
+.id h1{margin:0;font:800 clamp(34px,6vw,54px)/1 "Barlow Condensed",Arial Narrow,sans-serif;text-transform:uppercase;color:#fff;overflow-wrap:anywhere}
+.badge{display:inline-block;background:#12141c;color:var(--gold);border-radius:999px;padding:5px 14px;font-weight:800;font-size:12px;letter-spacing:.1em;text-transform:uppercase;vertical-align:middle}
+.sub{margin-top:8px;display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;color:var(--fg)}
+.sub b{color:var(--gold-t);font-size:19px}
+.acts{display:flex;gap:10px;flex-wrap:wrap;padding-bottom:12px}
+.btn{background:var(--gold);color:#12141c;border:0;border-radius:999px;padding:0 26px;min-height:50px;font:800 17px "Barlow Condensed",Arial Narrow,sans-serif;letter-spacing:.08em;text-transform:uppercase;display:inline-flex;align-items:center;gap:10px;text-decoration:none}
+.btn.l{background:#fff;border:2px solid #12141c}.btn.d{background:#12141c;color:#fff}
+.btn:disabled{opacity:.6;cursor:wait}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:22px}
+.k{background:#fff;border-radius:20px;padding:18px 22px}
+.k.n{background:#12141c;color:#fff;display:flex;align-items:center;gap:16px}
+.k .big{font:800 46px/1 "Barlow Condensed",Arial Narrow,sans-serif}
+.k.n .big{font-size:58px;color:var(--gold)}
+.stars{color:var(--gold);letter-spacing:2px;font-size:22px}
+.k small{color:var(--muted);font-size:15px;display:block}.k.n small{color:#d8c08a}
+.tabs{display:flex;gap:6px;margin-top:26px;background:var(--beige);border-radius:999px;padding:5px;width:max-content;max-width:100%;overflow-x:auto}
+.tabs button{border:0;border-radius:999px;padding:0 22px;min-height:44px;font-weight:700;font-size:16px;background:transparent;color:var(--fg);white-space:nowrap}
+.tabs button[aria-pressed="true"]{background:#12141c;color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px;margin-top:18px}
+.card{background:#fff;border-radius:22px;padding:24px;box-shadow:0 2px 10px rgba(18,20,28,.06);min-width:0}
+.card.d{background:#12141c;color:#fff}.card.d h2{color:var(--gold)}
+.card h2{margin:0 0 10px;font:800 30px/1 "Barlow Condensed",Arial Narrow,sans-serif;text-transform:uppercase}
+.card p{margin:0}
+.pill{display:inline-block;background:var(--beige);border-radius:999px;padding:6px 14px;font-weight:700;font-size:14px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid #f0e9d6}
+.st{display:flex;gap:2px}.st button{border:0;background:transparent;font-size:30px;line-height:1;padding:0 2px;color:#e3dcc6}.st button.on{color:var(--gold)}
+label{display:block;margin:14px 0 6px;font-weight:700;font-size:13px;letter-spacing:.12em;text-transform:uppercase}
+input[type=text],textarea{font:inherit;font-size:16px;padding:11px 14px;border:2px solid var(--line);border-radius:14px;background:#fff;width:100%;outline:0}
+input:focus,textarea:focus{border-color:var(--gold)}
+.bar{display:flex;align-items:center;gap:10px;font-size:14px;margin-bottom:5px}.bar .t{flex:1;height:10px;border-radius:999px;background:var(--beige);overflow:hidden}.bar .t i{display:block;height:100%;background:var(--gold)}
+.av{border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin-bottom:10px}
+.av .h{display:flex;justify-content:space-between;gap:8px}
+.mut{color:var(--muted);font-size:14px}
+.msg{min-height:1.4em;margin:10px 0 0;font-weight:600}.msg.err{color:#b3261e}.msg.ok{color:var(--green)}
+.ed{margin-top:18px}
+.ed[hidden]{display:none}
+.vide{padding:60px 20px;text-align:center}
+@media(max-width:640px){.cover{height:190px}.wrap{margin-top:-76px}.pic,.ph{width:140px;height:140px;flex-basis:140px}}
+</style>
+</head>
+<body>
+<div class="cover"><div class="nav"><a href="/"><img src="/images/logo.png" alt="Bondy TV" width="57" height="38"></a><a href="/messagerie.html">← Messagerie</a></div></div>
+<div class="wrap" id="w"><div class="vide" style="color:#fff">Chargement…</div></div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+function e(t){return String(t==null?"":t).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function api(u,b){return fetch(u,b?{method:"POST",credentials:"same-origin",headers:{"Content-Type":"application/json"},body:JSON.stringify(b)}:{credentials:"same-origin"}).then(function(r){return r.json().catch(function(){return{error:"x"}})})}
+var P=null,TAB="about",NOTES={};
+var ER={non_connecte:"Connectez-vous pour continuer.",notes:"Donnez une note à chaque critère.",texte:"Écrivez un commentaire (10 caractères au moins).",deja:"Vous avez déjà donné votre avis.",echange:"Vous pouvez noter une personne après avoir échangé avec elle par messagerie.",handle:"Identifiant : 3 à 30 lettres, chiffres ou tirets.",pris:"Cet identifiant est déjà pris.",image:"Image refusée. Essayez une autre photo."};
+function stars(n){var r=Math.round(n),s="";for(var i=1;i<=5;i++)s+=i<=r?"★":"☆";return s}
+function fr(n){return String(n).replace(".",",")}
+var QS=new URLSearchParams(location.search);
+function load(){var q=QS.get("h")?"h="+encodeURIComponent(QS.get("h")):QS.get("id")?"id="+encodeURIComponent(QS.get("id")):"";
+ var go=function(q2){api("/api/profil?"+q2).then(function(j){if(j.error){$("w").innerHTML='<div class="vide" style="color:#12141c"><h1 style="font:800 40px \'Barlow Condensed\',sans-serif;text-transform:uppercase">Profil introuvable</h1><p>Cette personne n\'est pas dans l\'annuaire.</p><p><a class="btn" href="/messagerie.html">Retour à la messagerie</a></p></div>';return}P=j;TAB=TAB||"about";draw()})};
+ if(q)go(q);else api("/api/profil?moi=1").then(function(j){if(!j.connecte){$("w").innerHTML='<div class="vide" style="color:#12141c"><h1 style="font:800 40px \'Barlow Condensed\',sans-serif;text-transform:uppercase">Mon profil</h1><p>Connectez-vous pour voir votre profil.</p><p><a class="btn" href="/habitant.html?espace=pro">Se connecter</a></p></div>';return}go("id="+encodeURIComponent(j.profil.id))})}
+function draw(){var f=P.profil,s=P.stats,mine=P.moi;
+ var h='<div class="head"><div class="ph"><div class="pic">'+e((f.nom||"?").charAt(0).toUpperCase())+(f.photo?'<img src="'+e(f.photo)+'" alt="" onerror="this.remove()">':'')+'</div>'+(mine?'<button type="button" class="cam" id="cam" aria-label="Changer ma photo ou mon logo"><svg viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></button><input type="file" id="pf" accept="image/jpeg,image/png" hidden>':'')+'</div>'
+ +'<div class="id"><h1>'+e(f.nom)+' <span class="badge">'+e(f.type)+'</span></h1><div class="sub"><b>@'+e(f.handle)+'</b>'+(f.metier?'<span>'+e(f.metier)+' · Bondy</span>':'<span>Bondy</span>')+(f.depuis?'<span class="mut">Membre depuis '+e(new Date(f.depuis).toLocaleDateString("fr-FR",{month:"long",year:"numeric"}))+'</span>':'')+'</div></div>'
+ +'<div class="acts">'+(mine?'<button type="button" class="btn d" id="edb">Modifier mon profil</button>':'<a class="btn" href="/messagerie.html?a='+e(f.id)+'"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Écrire</a>'+(P.criteres.length?'<button type="button" class="btn l" id="gon">★ Donner une note</button>':''))+'</div></div>';
+ if(mine)h+='<div class="card ed" id="ed" hidden><h2>Mon profil</h2><label for="e-h">Mon identifiant</label><input id="e-h" type="text" maxlength="30" value="'+e(f.handle)+'">'+(f.type==="Auto-entrepreneur"?'<label for="e-m">Mon métier</label><input id="e-m" type="text" maxlength="60" value="'+e(f.metier)+'">':'')+'<label for="e-b">Ma présentation (500 caractères)</label><textarea id="e-b" rows="4" maxlength="500">'+e(f.bio)+'</textarea><div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap"><button type="button" class="btn" id="e-ok">Enregistrer</button><button type="button" class="btn l" id="e-no">Fermer</button></div><p class="msg" id="e-m2" role="status"></p></div>';
+ if(P.criteres.length)h+='<div class="kpis"><div class="k n"><div class="big">'+(s.nb?fr(s.moyenne):"–")+'</div><div><div class="stars">'+(s.nb?stars(s.moyenne):"☆☆☆☆☆")+'</div><small>Note moyenne</small></div></div><div class="k"><div class="big">'+s.nb+'</div><small>Avis de Bondynois</small></div></div>';
+ h+='<div class="tabs" role="tablist"><button type="button" data-t="about" aria-pressed="'+(TAB==="about")+'">À propos</button><button type="button" data-t="offres" aria-pressed="'+(TAB==="offres")+'">Annonces ('+P.annonces.length+')</button>'+(P.criteres.length?'<button type="button" data-t="avis" aria-pressed="'+(TAB==="avis")+'">Avis ('+s.nb+')</button>':'')+'</div>';
+ if(TAB==="about")h+='<div class="grid"><section class="card"><h2>Présentation</h2><p>'+(f.bio?e(f.bio).replace(/\n/g,"<br>"):'<span class="mut">'+(mine?"Ajoutez votre présentation avec « Modifier mon profil ».":"Pas encore de présentation.")+'</span>')+'</p>'+(f.metier?'<p style="margin-top:14px"><span class="pill">'+e(f.metier)+'</span></p>':'')+'</section><section class="card d"><h2>Contact</h2><p style="color:#e8e2d0;margin-bottom:14px">Le numéro et l\'e-mail ne sont jamais affichés. Pour joindre cette personne, utilisez la messagerie Bondy TV.</p>'+(mine?'':'<a class="btn" href="/messagerie.html?a='+e(f.id)+'">Écrire un message</a>')+'</section></div>';
+ if(TAB==="offres")h+='<div class="card" style="margin-top:18px"><h2>Annonces</h2>'+(P.annonces.length?P.annonces.map(function(a){return'<div class="av"><div class="h"><b>'+e(a.titre)+'</b><span class="pill">'+e(a.type)+'</span></div><p style="margin-top:4px">'+e(a.texte)+'</p>'+(a.metier?'<div class="mut" style="margin-top:4px">'+e(a.metier)+'</div>':'')+'</div>'}).join(""):'<p class="mut">Aucune annonce publiée. <a href="/besoins.html">Voir toutes les offres et besoins</a></p>')+'</div>';
+ if(TAB==="avis"){h+='<div class="grid"><section class="card"><h2>Donner mon avis</h2>';
+  var d=P.droit;
+  if(d.peut){h+='<p class="mut" style="margin-bottom:8px">Un seul avis par personne, relu par Bondy TV avant publication.</p>'+P.criteres.map(function(c){var n=NOTES[c]||0,x="";for(var i=1;i<=5;i++)x+='<button type="button" data-c="'+e(c)+'" data-n="'+i+'" class="'+(i<=n?"on":"")+'" aria-label="'+i+' étoile'+(i>1?"s":"")+'">★</button>';return'<div class="row"><b>'+e(c)+'</b><span class="st">'+x+'</span></div>'}).join("")+'<label for="a-t">Votre commentaire</label><textarea id="a-t" rows="3" maxlength="600" placeholder="Décrivez le travail réalisé, avec des faits."></textarea><div style="margin-top:12px"><button type="button" class="btn" id="a-ok">Envoyer mon avis</button></div><p class="msg" id="a-m" role="status"></p>'}
+  else h+='<p>'+({connexion:'<a href="/habitant.html?espace=pro">Connectez-vous</a> pour donner votre avis.',soi:"Vous ne pouvez pas vous noter vous-même.",deja:"Merci, vous avez déjà donné votre avis.",echange:"Vous pouvez noter cette personne après avoir échangé avec elle par messagerie (elle doit avoir répondu).",type:"Les habitants ne sont pas notés."}[d.raison]||"")+'</p>'+(d.raison==="echange"?'<p style="margin-top:12px"><a class="btn" href="/messagerie.html?a='+e(f.id)+'">Écrire un message</a></p>':'');
+  h+='</section><section class="card"><h2>Les avis</h2>'+(s.nb?s.repartition.map(function(r){return'<div class="bar"><span style="width:34px">'+r.n+' ★</span><span class="t"><i style="width:'+Math.round(r.c/s.nb*100)+'%"></i></span><span style="width:24px;text-align:right" class="mut">'+r.c+'</span></div>'}).join("")+'<div style="margin:12px 0">'+s.detail.map(function(x){return'<div class="row"><span>'+e(x.critere)+'</span><b>'+(x.note?fr(x.note)+' / 5':'–')+'</b></div>'}).join("")+'</div>'+s.avis.map(function(a){var v=Object.keys(a.notes||{}).map(function(k){return a.notes[k]}),m=v.length?v.reduce(function(x,y){return x+y},0)/v.length:0;return'<div class="av"><div class="h"><b>'+e(a.auteur)+'</b><span class="stars" style="font-size:18px">'+stars(m)+'</span></div><p style="margin-top:4px">'+e(a.texte)+'</p><div class="mut" style="margin-top:4px">'+e(a.auteurType)+' · '+new Date(a.ts).toLocaleDateString("fr-FR",{month:"long",year:"numeric"})+'</div></div>'}).join(""):'<p class="mut">Pas encore d\'avis.</p>')+'</section></div>'}
+ $("w").innerHTML=h;document.title=f.nom+" · Profil · Bondy TV Magazine";bind()}
+function bind(){
+ [].forEach.call(document.querySelectorAll(".tabs button"),function(b){b.onclick=function(){TAB=b.getAttribute("data-t");draw()}});
+ var g=$("gon");if(g)g.onclick=function(){TAB="avis";draw();window.scrollTo(0,document.body.scrollHeight/3)};
+ var eb=$("edb");if(eb)eb.onclick=function(){$("ed").hidden=false;$("e-b").focus()};
+ var no=$("e-no");if(no)no.onclick=function(){$("ed").hidden=true};
+ var ok=$("e-ok");if(ok)ok.onclick=function(){var m=$("e-m2");api("/api/profil",{action:"modifier",handle:$("e-h").value,bio:$("e-b").value,metier:$("e-m")?$("e-m").value:""}).then(function(j){if(j.ok){m.textContent="Profil enregistré.";m.className="msg ok";setTimeout(function(){QS=new URLSearchParams("h="+encodeURIComponent(j.handle));history.replaceState(null,"","?h="+j.handle);load()},500)}else{m.textContent=ER[j.error]||"L'enregistrement n'a pas marché.";m.className="msg err"}})};
+ var cam=$("cam");if(cam)cam.onclick=function(){$("pf").click()};
+ var pf=$("pf");if(pf)pf.onchange=function(){var fl=this.files[0];if(!fl)return;var u=URL.createObjectURL(fl),im=new Image();im.onload=function(){var S=360,c=document.createElement("canvas");c.width=c.height=S;var x=c.getContext("2d"),k=Math.max(S/im.naturalWidth,S/im.naturalHeight),w=im.naturalWidth*k,h=im.naturalHeight*k;x.fillStyle="#fff";x.fillRect(0,0,S,S);x.drawImage(im,(S-w)/2,(S-h)/2,w,h);URL.revokeObjectURL(u);
+  api("/api/profil",{action:"photo",data:c.toDataURL("image/jpeg",.85)}).then(function(j){if(j.ok)load();else alert(ER[j.error]||"La photo n'a pas été enregistrée.")})};im.onerror=function(){alert(ER.image)};im.src=u};
+ [].forEach.call(document.querySelectorAll(".st button"),function(b){b.onclick=function(){NOTES[b.getAttribute("data-c")]=+b.getAttribute("data-n");var t=$("a-t")?$("a-t").value:"";draw();if($("a-t"))$("a-t").value=t}});
+ var ao=$("a-ok");if(ao)ao.onclick=function(){var m=$("a-m");ao.disabled=true;api("/api/profil",{action:"avis",cible:P.profil.id,notes:NOTES,texte:$("a-t").value}).then(function(j){ao.disabled=false;if(j.ok){NOTES={};P.droit={peut:false,raison:"deja"};draw();$("w").insertAdjacentHTML("afterbegin","");alert("Merci ! Votre avis est envoyé. Bondy TV le relit avant de le publier.")}else{m.textContent=ER[j.error]||"L'envoi n'a pas marché.";m.className="msg err"}})}}
+load();
+})();
+</script>
+</body>
+</html>
