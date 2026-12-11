@@ -71,6 +71,18 @@ button:disabled{opacity:.6;cursor:wait}
 <div class="row"><button id="send" type="submit">Envoyer mon texte</button><button id="out" type="button" class="l">Me déconnecter</button></div>
 <p id="mt" class="msg" role="status" aria-live="polite"></p>
 </form>
+<section id="ag-box" hidden style="margin:0 0 30px"><h2>Mon agenda</h2>
+<div class="box"><p>Ajoutez vos événements : ils apparaissent tout de suite dans l'agenda du site, signés du nom de votre association, et disparaissent après leur date.</p></div>
+<form id="ag-f" novalidate>
+<label for="ag-t">Titre de l'événement</label><input id="ag-t" maxlength="120" required>
+<label for="ag-d">Date</label><input id="ag-d" type="date" required>
+<label for="ag-h">Heure (facultatif)</label><input id="ag-h" type="time">
+<label for="ag-l">Lieu (facultatif)</label><input id="ag-l" maxlength="160" placeholder="Salle, adresse…">
+<label for="ag-x">Description (facultatif)</label><textarea id="ag-x" rows="3" maxlength="1000"></textarea>
+<label for="ag-u">Lien (facultatif : inscription, site…)</label><input id="ag-u" type="url" inputmode="url" placeholder="https://" maxlength="300">
+<div class="row"><button type="submit">Ajouter à l'agenda</button></div>
+<p id="ag-m" class="msg" role="status" aria-live="polite"></p></form>
+<div id="ag-list"></div></section>
 <h2>Mes publications</h2>
 <div id="mine"></div>
 </div>
@@ -139,4 +151,19 @@ $("mt-texte").addEventListener("click",function(){mode("texte")});$("mt-ann").ad
 $("texte").addEventListener("input",function(){$("cnt").textContent=$("texte").value.length+" / 5000 caractères"});
 load();
 })();
-</script></body></html>
+</script><script>
+(function(){var $=function(i){return document.getElementById(i)};
+function e(t){return String(t==null?"":t).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+var ERR={titre:"Écrivez un titre.",date:"Choisissez une date.",heure:"Heure incorrecte.",lien:"Le lien doit commencer par https://",trop:"Trop d'événements : supprimez les anciens.",non_connecte:"Reconnectez-vous."};
+function fd(d){return new Date(d+"T12:00:00").toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long",year:"numeric"})}
+function list(){fetch("/api/agenda?moi=1",{credentials:"same-origin"}).then(function(r){return r.json()}).then(function(j){var a=j.evenements||[];
+ $("ag-list").innerHTML=a.length?a.map(function(x){return '<div class="t"><h3>'+e(x.titre)+'</h3><p class="m">'+e(fd(x.date))+(x.heure?' à '+e(x.heure.replace(":","h")):'')+(x.lieu?' · '+e(x.lieu):'')+'</p><p><button type="button" class="l" data-del="'+e(x.id)+'">Supprimer</button></p></div>'}).join(""):'<p class="m">Aucun événement pour le moment.</p>'})}
+function post(b){return fetch("/api/agenda",{method:"POST",credentials:"same-origin",headers:{"Content-Type":"application/json"},body:JSON.stringify(b)}).then(function(r){return r.json().catch(function(){return{error:"x"}})})}
+$("ag-f").addEventListener("submit",function(ev){ev.preventDefault();var m=$("ag-m");m.textContent="Envoi…";m.className="msg";
+ post({action:"ajouter",titre:$("ag-t").value,date:$("ag-d").value,heure:$("ag-h").value,lieu:$("ag-l").value,texte:$("ag-x").value,lien:$("ag-u").value}).then(function(j){if(j.ok){$("ag-f").reset();m.textContent="C'est ajouté à l'agenda du site.";m.className="msg ok";list()}else{m.textContent=ERR[j.error]||"L'ajout n'a pas marché.";m.className="msg err"}})});
+$("ag-list").addEventListener("click",function(ev){var id=ev.target.getAttribute&&ev.target.getAttribute("data-del");if(id)post({action:"supprimer",id:id}).then(list)});
+fetch("/api/tribune-elu",{credentials:"same-origin"}).then(function(r){return r.json()}).then(function(d){if(d.connecte&&d.role==="association"){$("ag-box").hidden=false;list()}}).catch(function(){});
+document.addEventListener("click",function(ev){if(ev.target&&ev.target.id==="go"){setTimeout(function(){fetch("/api/tribune-elu",{credentials:"same-origin"}).then(function(r){return r.json()}).then(function(d){if(d.connecte&&d.role==="association"){$("ag-box").hidden=false;list()}})},1500)}});
+})();
+</script>
+</body></html>
