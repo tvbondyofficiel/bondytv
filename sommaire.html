@@ -38,13 +38,13 @@
 @media (prefers-color-scheme: light) {
   :root:not([data-theme="dark"]) {
     --bg: #f6f4f1; --surface: #ffffff; --fg: #12141c; --muted: #555a69;
-    --red: #b8975a; --green: #006233; --on-green: #ffffff; --line: rgba(18,20,28,.16); --dot: rgba(18,20,28,.2);
+    --red: #b8975a; --green: #b8975a; --on-green: #12141c; --line: rgba(18,20,28,.16); --dot: rgba(18,20,28,.2);
     color-scheme: light;
   }
 }
 :root[data-theme="light"] {
   --bg: #f6f4f1; --surface: #ffffff; --fg: #12141c; --muted: #555a69;
-  --red: #b8975a; --green: #006233; --on-green: #ffffff; --line: rgba(18,20,28,.16); --dot: rgba(18,20,28,.2);
+  --red: #b8975a; --green: #b8975a; --on-green: #12141c; --line: rgba(18,20,28,.16); --dot: rgba(18,20,28,.2);
   color-scheme: light;
 }
 * { box-sizing: border-box; }
@@ -641,6 +641,17 @@ html body .bt-fab{opacity:.92}
 @media (max-width:699px){html body .bt-fab{width:46px!important;height:46px!important;padding:0!important;right:10px!important;bottom:calc(10px + env(safe-area-inset-bottom,0px))!important;justify-content:center}html body .bt-fab>*:not(svg):not(img){display:none!important}}
 </style>
 <style id="dd-mob">@media(max-width:899px){.bar nav .dd{position:static}.bar nav details.dd .dd-m{left:16px!important;right:16px!important;width:auto;max-width:none;min-width:0}.bar{position:relative}}</style>
+<style id="nav-tabs">
+html body .bar nav{gap:6px 15px!important;font-family:var(--body,Barlow,Arial,sans-serif)!important;text-transform:none!important;letter-spacing:0!important;font-weight:600!important;font-size:14px!important;align-items:center}
+html body .bar nav>a:not(.cpt),html body .bar nav .dd>summary{font-family:var(--body,Barlow,Arial,sans-serif)!important;font-size:14px!important;font-weight:600!important;letter-spacing:0!important;text-transform:none!important;color:#12141c!important;padding:8px 0!important;border-bottom:2px solid transparent!important;line-height:1.2}
+html body .bar nav>a:not(.cpt):hover,html body .bar nav .dd>summary:hover,html body .bar nav .dd[open]>summary{border-bottom-color:#b8975a!important}
+html body .bar nav>a[aria-current],html body .bar nav>a[aria-current="page"],html body .bar nav .dd.on>summary{border-bottom-color:#b8975a!important}
+html body .bar nav .dd-m a{font-family:var(--body,Barlow,Arial,sans-serif)!important;font-size:15px!important;font-weight:600!important;letter-spacing:0!important;text-transform:none!important;color:#12141c!important;padding:10px 16px!important}
+html body .bar nav .dd-m a:hover{background:#f3ead2}
+html body .bar nav .cpt>summary{padding:5px 14px!important;border:1.5px solid #12141c!important;border-radius:999px;font-size:14px!important}
+html body .bar nav .cpt>summary:hover{background:#12141c;color:#fff!important}
+@media(min-width:1360px){html body .bar nav{gap:6px 20px!important}html body .bar nav>a:not(.cpt),html body .bar nav .dd>summary{font-size:15px!important}}
+</style>
 </head>
 <body>
 <div class="wrap">
