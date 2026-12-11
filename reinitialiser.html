@@ -55,7 +55,7 @@ button:disabled{opacity:.6;cursor:wait}
 $("rf").addEventListener("submit",function(ev){ev.preventDefault();var m=$("rm");if(!t){m.textContent="Ce lien n'est pas valide. Refaites une demande depuis la page de connexion.";m.className="msg err";return}
  m.textContent="Enregistrement…";m.className="msg";$("rgo").disabled=true;
  fetch("/api/inscription",{method:"POST",credentials:"same-origin",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:"reset",t:t,mdp:$("mdp").value})}).then(function(r){return r.json().catch(function(){return{}})}).then(function(j){
-  if(j.ok){m.textContent="C'est fait. Ouverture de votre espace…";m.className="msg ok";setTimeout(function(){location.href="/habitant.html?espace=pro"},900)}
+  if(j.ok){m.textContent="C'est fait. Ouverture de votre espace…";m.className="msg ok";setTimeout(function(){location.href=j.role==="elu"?"/elu.html":"/habitant.html?espace=pro"},900)}
   else{$("rgo").disabled=false;m.textContent=j.error==="mdp"?"Le mot de passe doit avoir 8 caractères au moins.":j.error==="lien"?"Ce lien a expiré. Refaites une demande depuis la page de connexion.":"Ça n'a pas marché. Réessayez.";m.className="msg err"}}).catch(function(){$("rgo").disabled=false;m.textContent="Ça n'a pas marché. Réessayez.";m.className="msg err"})});
 })();
 </script>
