@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Bondy raconte : racontez votre histoire · Bondy TV</title>
+<title>Bondy raconte : histoires et paroles de citoyens · Bondy TV</title>
 <meta property="og:type" content="website"><meta property="og:site_name" content="Bondy TV Magazine"><meta property="og:locale" content="fr_FR"><meta property="og:title" content="Bondy raconte : racontez votre histoire · Bondy TV"><meta property="og:description" content="Bondy raconte : envoyez votre témoignage, votre vidéo, votre photo ou une idée de sujet à Bondy TV. Les histoires de Bondy (93) par ses habitants."><meta property="og:url" content="https://www.bondytv.com/temoigner.html"><meta property="og:image" content="https://www.bondytv.com/images/partage.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://www.bondytv.com/temoigner.html">
 <meta property="og:url" content="https://www.bondytv.com/temoigner.html">
@@ -224,6 +224,19 @@ details .more { display: flex; flex-direction: column; gap: 12px; }
 .temoigner .tform{grid-row:4}
 @media (max-width:900px){.temoigner .hs-inv,.temoigner .tform,.temoigner .t-side{grid-row:auto}}
 /* Bondy raconte : les messages d'abord, le formulaire à la fin et plus petit */
+#pubtri{grid-column:1/-1;margin:34px 0 0;max-width:960px;width:100%;margin-left:auto;margin-right:auto}
+#pubtri .tg{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+#pubtri .tc{display:flex;flex-direction:column;gap:12px;background:#fff;border:1px solid rgba(18,20,28,.12);border-top:6px solid #b8975a;border-radius:6px;padding:20px 22px 18px;box-shadow:0 8px 22px rgba(18,20,28,.07)}
+#pubtri .tc .pill{align-self:flex-start;padding:5px 11px;border-radius:999px;background:#12141c;color:#b8975a;font:700 12px/1 var(--display);text-transform:uppercase;letter-spacing:.12em}
+#pubtri .tc h3{margin:0;border-left:4px solid #b8975a;padding-left:12px;font:700 clamp(22px,2.2vw,28px)/1.05 var(--display);text-transform:uppercase}
+#pubtri .tc .corps{font-size:16px;line-height:1.5}#pubtri .tc .corps p{margin:0 0 8px}
+#pubtri .tc .more{align-self:flex-start;border:0;background:none;padding:0;color:#12141c;font:700 14px/1 var(--display);text-transform:uppercase;letter-spacing:.12em;cursor:pointer;text-decoration:underline;text-underline-offset:4px}
+#pubtri .tc .sg{display:flex;align-items:center;gap:12px;margin-top:auto;padding-top:14px;border-top:1px solid rgba(18,20,28,.12)}
+#pubtri .tc .av{display:grid;place-items:center;flex:none;width:40px;height:40px;border-radius:50%;background:#12141c;color:#b8975a;font:700 17px/1 var(--display)}
+#pubtri .tc .sg b{display:block;font-size:16px;line-height:1.2}#pubtri .tc .sg span span{font-size:14px;color:#5a5f6e}
+#pubtri .tc.ex{border-style:dashed;border-top-style:solid;background:#faf7ef}#pubtri .tc.ex .pill{background:#b8975a;color:#12141c}
+#pubtri .ex-note{margin:0;padding:10px 12px;border-left:4px solid #12141c;background:#fff;font-size:15px;line-height:1.4}
+.temoigner .hs-inv + .hs-inv{margin-top:20px}
 .temoigner #paroles-pub{grid-column:1/-1;grid-row:3;max-width:960px;width:100%;margin:10px auto 0}
 .temoigner .hs-inv{grid-row:4!important;grid-column:1/-1;width:100%;min-height:200px;margin:34px auto 40px!important}
 .temoigner .tform{grid-row:5!important;grid-column:1/-1;width:100%;max-width:640px;margin:0 auto;gap:10px;background:#fff;border:1px solid rgba(18,20,28,.12);border-top:6px solid #b8975a;border-radius:6px;box-shadow:0 8px 22px rgba(18,20,28,.07);padding:20px 24px 22px;box-sizing:border-box}
@@ -538,7 +551,6 @@ html body .bt-fab{opacity:.92}
       </div></details>
       <details class="dd on"><summary>Bondy s'exprime</summary><div class="dd-m">
         <a href="/tribune.html">Tribune</a>
-        <a href="/citoyens.html">Paroles de citoyen</a>
         <a href="/temoigner.html" aria-current="page">Participer</a>
       </div></details>
       <details class="dd"><summary>Services</summary><div class="dd-m">
@@ -553,6 +565,8 @@ html body .bt-fab{opacity:.92}
     <p class="intro" id="temoigner-intro"></p>
     <div class="hs-inv" style="--bgi:url(/images/sommaire-parc.jpg)"><div><h2>Racontez-nous votre histoire</h2><p>Un témoignage, une vidéo, une photo, une idée de sujet : dites-nous comment vous voyez le nouveau visage de Bondy.</p></div><a class="hs-btn" href="/ecrire.html">Écrivez-nous</a></div>
     <div id="paroles-pub"></div>
+    <div class="hs-inv" style="--bgi:url(/images/coeur-canal.jpg)"><div><h2>Vous habitez Bondy ? Parlez.</h2><p>Une idée, un coup de gueule, un coup de cœur : chaque habitant peut s'exprimer. Gratuit, et relu par Bondy TV avant publication.</p></div><a class="hs-btn" href="/habitant.html">Créer mon compte</a></div>
+    <div id="pubtri" hidden></div>
       </section>
   <footer id="pied"></footer>
 </div>
@@ -704,6 +718,23 @@ html body .bt-fab{opacity:.92}
     $("temoigner-intro").textContent = t.introduction || "";
     if (t.encart && t.encart.citation && document.getElementById("t-side")) { var sd = document.getElementById("t-side"); sd.innerHTML = "<blockquote>" + esc(t.encart.citation) + '</blockquote><p class="t-auteur">' + esc(t.encart.auteur || "") + "</p><p>" + esc(t.encart.texte || "") + "</p>"; sd.hidden = false; }
 
+    fetch("/api/habitants").then(function (r) { return r.json(); }).catch(function () { return {}; }).then(function (j) {
+      var L = (j && j.textes) || [], box = $("pubtri"), LONG = 150;
+      function sig(n, f) { return '<div class="sg"><span class="av">' + esc(String(n || "?").charAt(0)) + '</span><span><b>' + esc(n) + '</b><span>' + esc(f) + '</span></span></div>'; }
+      var cards = L.map(function (t) {
+        var txt = String(t.texte || ""), long = txt.length > LONG;
+        var short = long ? txt.slice(0, LONG).replace(/\s+\S*$/, "") + "…" : txt;
+        var full = txt.split(/\n{2,}/).map(function (p) { return "<p>" + esc(p).replace(/\n/g, "<br>") + "</p>"; }).join("");
+        var lk = /^https:\/\//i.test(t.lien || "") ? '<p><a href="' + esc(t.lien) + '" target="_blank" rel="noopener">Voir la vidéo</a></p>' : "";
+        return '<article class="tc"><span class="pill">Citoyen</span><h3>' + esc(t.titre) + '</h3><div class="corps" data-full="' + esc(full + lk) + '"><p>' + esc(short) + '</p></div>' + (long ? '<button type="button" class="more">Lire la suite</button>' : "") + sig(t.nom, "Habitant de Bondy") + '</article>';
+      });
+      if (!cards.length) [["Un habitant", "Habitant de Bondy", "Ici, un habitant de Bondy partage son idée, son avis ou son coup de cœur pour la ville."]].forEach(function (x) {
+        cards.push('<article class="tc ex"><span class="pill">Exemple</span><h3>Votre parole ici</h3><p class="ex-note"><b>Ceci est un exemple, pas un vrai texte.</b></p><div class="corps"><p>' + x[2] + '</p></div>' + sig("Prénom Nom", x[1]) + '</article>');
+      });
+      box.innerHTML = '<h2 class="t-sub" style="font-family:var(--display);text-transform:uppercase;font-size:clamp(28px,4vw,40px);margin:0 0 16px">Paroles de citoyens</h2><div class="tg">' + cards.join("") + '</div>';
+      box.hidden = false;
+      box.addEventListener("click", function (e) { var b = e.target.closest(".more"); if (!b) return; var c = b.parentNode.querySelector(".corps"); c.innerHTML = c.getAttribute("data-full"); b.remove(); });
+    });
     var p = d.proposer || {};
     $("proposer").innerHTML = "<h2>" + esc(p.titre) + "</h2><p>" + esc(p.texte) + '</p><div class="contact">' +
       '<div class="c-row"><a href="mailto:' + esc(p.email) + '">' + esc(p.email) + '</a><button type="button" class="copy" data-copy="' + esc(p.email) + '">Copier</button></div>' +
