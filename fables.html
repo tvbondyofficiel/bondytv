@@ -879,7 +879,7 @@ html body .bar nav .cpt>summary:hover{background:#12141c;color:#fff!important}
 
     var FB = d.fables_video || {};
     if (document.getElementById("vid")) {
-      document.getElementById("vid").innerHTML = '<div class="ph-head" id="fables"><h1>Les fables <em>du mois</em></h1></div><div class="hs-inv fv-ban" style="--bgi:url(/images/n2-fable.jpg)"><div><h2>Des histoires à méditer, chaque mois</h2></div></div><h2 class="hs-t">Le Castor et la Guitare</h2><div class="fv-list">' + (FB.items || []).map(function (x) { return '<figure class="fv"><video controls playsinline preload="metadata" src="' + esc(x.fichier) + '"></video>' + (x.titre ? '<figcaption>' + esc(x.titre) + '</figcaption>' : '') + '</figure>'; }).join("") + '</div>';
+      document.getElementById("vid").innerHTML = '<div class="ph-head" id="fables"><h1>Les fables <em>du mois</em></h1><p>Une histoire à regarder, une leçon à méditer.</p></div><div class="hs-inv fv-ban" style="--bgi:url(/images/n2-fable.jpg)"><div><h2>Des histoires à méditer, chaque mois</h2></div></div><h2 class="hs-t">Le Castor et la Guitare</h2><div class="fv-list">' + (FB.items || []).map(function (x) { return '<figure class="fv"><video controls playsinline preload="metadata" src="' + esc(x.fichier) + '"></video>' + (x.titre ? '<figcaption>' + esc(x.titre) + '</figcaption>' : '') + '</figure>'; }).join("") + '</div>';
     }
 
     if (document.getElementById("rep")) {
