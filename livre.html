@@ -831,5 +831,6 @@ h+='<div class="num-top livre" style="margin-bottom:26px" data-id="'+esc(b.id)+'
 box.innerHTML=h;
 box.querySelectorAll(".livre").forEach(function(el){var c=el.querySelector(".cpt");if(!c)return;fetch("/api/telecharger?compte=1&id="+encodeURIComponent(el.dataset.id)).then(function(r){return r.json()}).then(function(j){c.textContent=fmt(j.total)}).catch(function(){c.textContent="–"})})
 }).catch(function(){box.innerHTML='<p class="num-m">Le livre n’a pas pu se charger. Rechargez la page.</p>'})})();</script>
+<script src="/compte.js" defer></script>
 </body>
 </html>

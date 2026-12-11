@@ -1,0 +1,19 @@
+/* Espace de connexion du site : « Se connecter » ou, une fois connecté, le nom de la personne avec ses raccourcis. */
+(function () {
+  var nav = document.querySelector('nav[aria-label="Navigation du magazine"]');
+  if (!nav || nav.querySelector(".cpt")) return;
+  var st = document.createElement("style");
+  st.textContent = ".cpt>summary{border:1.5px solid #b8975a;border-radius:999px;padding:4px 10px!important;gap:6px;color:#12141c!important;background:#fff;display:inline-flex;align-items:center}.cpt>summary:hover{background:#f3ead2}.cpt .cp-av{width:24px;height:24px;border-radius:50%;background:#12141c;color:#b8975a;display:inline-flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;flex:none}.cpt .cp-n{max-width:72px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.cpt .cp-b{background:#b8975a;color:#12141c;border-radius:999px;font-size:12px;font-weight:800;padding:1px 7px;margin-left:6px}";
+  document.head.appendChild(st);
+  function esc(t) { return String(t == null ? "" : t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function put(html) { var d = document.createElement("details"); d.className = "dd cpt"; d.innerHTML = html; nav.appendChild(d); document.addEventListener("click", function (ev) { if (!d.contains(ev.target)) d.open = false; }); return d; }
+  function out() { put('<summary>Se connecter</summary><div class="dd-m"><a href="/habitant.html">Habitants</a><a href="/habitant.html?espace=pro">Associations, commerces, auto-entrepreneurs</a></div>'); }
+  fetch("/api/tribune-elu", { credentials: "same-origin" }).then(function (r) { return r.json(); }).then(function (j) {
+    if (!j || !j.connecte) return out();
+    var nom = j.structure || j.nom || "Mon compte", role = j.role || "", msg = role === "habitant" || role === "association" || role === "commerce";
+    var esp = role === "habitant" ? "/habitant.html" : "/habitant.html?espace=pro";
+    var d = put('<summary><span class="cp-av">' + esc((nom.trim().charAt(0) || "B").toUpperCase()) + '</span><span class="cp-n">' + esc(nom) + '</span></summary><div class="dd-m">' + (msg ? '<a href="/messagerie.html">Mes messages<span class="cp-b" id="cp-nl" hidden></span></a><a href="/profil.html">Mon profil</a>' : "") + '<a href="' + esp + '">Mon espace</a><a href="#" id="cp-out">Se déconnecter</a></div>');
+    d.querySelector("#cp-out").onclick = function (ev) { ev.preventDefault(); fetch("/api/tribune-elu", { method: "POST", credentials: "same-origin", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action: "deconnexion" }) }).then(function () { location.href = "/"; }); };
+    if (msg) fetch("/api/messages", { credentials: "same-origin" }).then(function (r) { return r.json(); }).then(function (m) { var n = m && m.nonlus || 0, el = d.querySelector("#cp-nl"); if (n && el) { el.hidden = false; el.textContent = n; } }).catch(function () {});
+  }).catch(out);
+})();

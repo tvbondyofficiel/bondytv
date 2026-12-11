@@ -829,5 +829,6 @@ h+='<h2 class="num-h">Tous les numéros</h2><div class="num-g">';
 L.forEach(function(x){h+='<div class="num-c"><img src="'+esc(x.couverture)+'" alt="Couverture '+esc(x.numero)+'" loading="lazy"><b>'+esc(x.numero)+'</b><span>'+esc(x.date)+' · '+esc(x.titre)+'</span><a href="'+esc(x.id?"/api/telecharger?id="+x.id:x.pdf)+'" download>Télécharger</a></div>'});
 h+='<div class="num-c num-soon"><b>Prochain numéro</b><span>Bientôt</span></div></div>';
 box.innerHTML=h}).catch(function(){box.innerHTML='<p class="num-m">Les numéros n’ont pas pu se charger. Rechargez la page.</p>'})})();</script>
+<script src="/compte.js" defer></script>
 </body>
 </html>
