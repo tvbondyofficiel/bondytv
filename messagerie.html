@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Messagerie · Bondy TV Magazine</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/images/logo.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap">
+<style>
+:root{--bg:#f6f4f1;--fg:#12141c;--muted:#555a69;--green:#006233;--gold:#b8975a;--gold-t:#8a6d2f;--beige:#f3ead2;--line:#e3dcc6}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:#ece3cb;color:var(--fg);font:17px/1.45 Barlow,Arial,sans-serif;display:flex;flex-direction:column}
+a{color:inherit}
+button{font:inherit;cursor:pointer}
+.bar{flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 18px;background:#12141c;color:#fff}
+.bar img{height:38px;display:block;background:#fff;border-radius:8px;padding:3px 8px}
+.bar a{color:#d8c08a;text-decoration:none;font:700 14px/1 "Barlow Condensed",Arial Narrow,sans-serif;letter-spacing:.12em;text-transform:uppercase}
+#app{flex:1;min-height:0;display:flex}
+#app[hidden]{display:none}
+.col{display:flex;flex-direction:column;min-width:0;min-height:0}
+#left{flex:0 0 380px;background:#fff;border-right:1px solid var(--line)}
+#right{flex:1;background:#efe6cf}
+.hd{padding:16px 16px 8px}
+.hd h1{margin:0 0 10px;font:800 34px/1 "Barlow Condensed",Arial Narrow,sans-serif;text-transform:uppercase}
+.seg{display:flex;gap:4px;background:var(--beige);border-radius:999px;padding:4px;margin-bottom:10px}
+.seg button{flex:1;border:0;border-radius:999px;min-height:38px;font-weight:700;font-size:15px;background:transparent;color:var(--fg)}
+.seg button[aria-pressed="true"]{background:#12141c;color:#fff}
+.search{width:100%;border:0;border-radius:999px;background:var(--beige);padding:0 16px;min-height:44px;font:inherit;font-size:16px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.chips button{border:0;border-radius:999px;padding:0 13px;min-height:34px;font-weight:700;font-size:14px;background:var(--beige);color:var(--fg)}
+.chips button[aria-pressed="true"]{background:#12141c;color:#fff}
+.list{flex:1;overflow-y:auto;padding:6px 8px 12px}
+.row{display:flex;gap:12px;align-items:center;width:100%;border:0;background:transparent;text-align:left;border-radius:14px;padding:11px 10px}
+.row:hover,.row.on{background:#faf5e6}
+.av{flex:0 0 50px;height:50px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:20px;background:var(--beige);color:var(--gold-t)}
+.on .av,.av.dark{background:#12141c;color:var(--gold)}
+.rt{min-width:0;flex:1}
+.rt b{display:block;font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rt small{display:block;color:var(--muted);font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ty{font:700 12px/1 Barlow,Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--gold-t)}
+.nl{flex:none;background:var(--gold);color:#12141c;border-radius:999px;font-weight:800;font-size:13px;padding:2px 9px}
+.go{flex:none;background:#12141c;color:#fff;border:0;border-radius:10px;padding:0 16px;min-height:40px;font-weight:700;font-size:14px}
+.vide{padding:24px 16px;color:var(--muted);text-align:center}
+.opt{padding:10px 16px;border-top:1px solid var(--line);font-size:14px;color:var(--muted);display:flex;gap:10px;align-items:flex-start}
+.opt input{margin-top:4px;width:18px;height:18px;flex:none}
+.top{flex:none;display:flex;align-items:center;gap:12px;padding:12px 18px;background:#fff;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.top .t{flex:1;min-width:0}.top .t b{display:block;font-size:19px}.top .t span{font-size:14px;color:var(--green);font-weight:600}
+.back{display:none;border:0;background:transparent;font-size:26px;padding:0 6px}
+.mini{background:#fff;border:2px solid #12141c;border-radius:10px;padding:0 14px;min-height:40px;font-weight:700;font-size:14px}
+.msgs{flex:1;overflow-y:auto;padding:18px 22px;display:flex;flex-direction:column;gap:8px}
+.b{max-width:72%;padding:9px 14px;border-radius:16px 16px 16px 4px;background:#fff;box-shadow:0 1px 2px rgba(18,20,28,.12);align-self:flex-start;overflow-wrap:anywhere;white-space:pre-wrap}
+.b.moi{background:#12141c;color:#fff;border-radius:16px 16px 4px 16px;align-self:flex-end}
+.b em{display:block;font-style:normal;font-weight:700;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--gold-t);margin-bottom:2px}
+.b.moi em{color:#d8c08a}
+.b i{display:block;text-align:right;font-style:normal;font-size:12px;margin-top:3px;color:var(--muted)}
+.b.moi i{color:#d8c08a}
+.jour{align-self:center;background:#fff;border-radius:999px;padding:4px 14px;font-size:13px;font-weight:700;color:var(--muted)}
+.send{flex:none;display:flex;gap:10px;align-items:center;padding:10px 16px;background:#fff;border-top:1px solid var(--line)}
+.send input{flex:1;min-width:0;border:0;border-radius:999px;background:var(--beige);padding:0 18px;min-height:48px;font:inherit;font-size:17px}
+.send button,.sendbtn{flex:0 0 48px;height:48px;border-radius:50%;border:0;background:var(--gold);color:#12141c;display:flex;align-items:center;justify-content:center}
+.send svg,.sendbtn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.new{padding:24px 28px;overflow-y:auto;flex:1}
+.new h2{margin:0 0 4px;font:800 30px/1 "Barlow Condensed",Arial Narrow,sans-serif;text-transform:uppercase}
+.mo{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+.mo button{border:2px solid #12141c;border-radius:999px;padding:0 16px;min-height:44px;font-weight:700;font-size:16px;background:#fff}
+.mo button[aria-pressed="true"]{background:#12141c;color:#fff}
+.new textarea{width:100%;border:2px solid #12141c;border-radius:14px;padding:12px 14px;font:inherit;font-size:17px;min-height:120px}
+.btn{background:var(--gold);color:#12141c;border:0;border-radius:12px;padding:0 24px;min-height:48px;font:800 16px "Barlow Condensed",Arial Narrow,sans-serif;letter-spacing:.1em;text-transform:uppercase}
+.btn.l{background:#fff;border:2px solid #12141c}
+.msg{min-height:1.4em;margin:10px 0 0;font-weight:600}.msg.err{color:#b3261e}.msg.ok{color:var(--green)}
+.conn{margin:auto;max-width:520px;padding:30px 20px;text-align:center}
+.conn h1{font:800 40px/1 "Barlow Condensed",Arial Narrow,sans-serif;text-transform:uppercase}
+.conn a.btn{display:inline-flex;align-items:center;text-decoration:none;margin:6px}
+.vide-d{margin:auto;color:var(--muted);text-align:center;padding:20px}
+@media(max-width:820px){#left{flex:1}#right{display:none;flex:1}#app.chat #left{display:none}#app.chat #right{display:flex}.back{display:block}.b{max-width:86%}}
+</style>
+</head>
+<body>
+<div class="bar"><a href="/"><img src="/images/logo.png" alt="Bondy TV" width="57" height="38"></a><a href="/habitant.html?espace=pro" id="esp">Mon espace</a></div>
+
+<div class="conn" id="conn" hidden>
+<h1>Messagerie</h1>
+<p>Connectez-vous pour écrire aux associations, commerces, auto-entrepreneurs et habitants de Bondy.</p>
+<p><a class="btn" href="/habitant.html?espace=pro">Associations, commerces, auto-entrepreneurs</a><a class="btn l" href="/habitant.html">Habitants</a></p>
+</div>
+
+<div id="app" hidden>
+<section class="col" id="left" aria-label="Conversations">
+<div class="hd">
+<h1>Messages</h1>
+<div class="seg"><button type="button" id="t-conv" aria-pressed="true">Conversations</button><button type="button" id="t-annu" aria-pressed="false">Annuaire</button></div>
+<label for="q" style="position:absolute;left:-9999px">Rechercher</label>
+<input class="search" id="q" type="search" placeholder="Rechercher un nom, un métier…" autocomplete="off">
+<div class="chips" id="chips"></div>
+</div>
+<div class="list" id="list"></div>
+<label class="opt" id="opt"><input type="checkbox" id="annu-on"><span>Je veux apparaître dans l'annuaire pour que les Bondynois puissent m'écrire. Mon numéro et mon e-mail restent cachés.</span></label>
+</section>
+<section class="col" id="right" aria-label="Conversation"><div class="vide-d" id="r-vide">Choisissez une conversation, ou trouvez quelqu'un dans l'annuaire.</div></section>
+</div>
+
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+function e(t){return String(t==null?"":t).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+var ST={tab:"conv",filtre:"Tous",q:"",conv:[],gens:[],motifs:[],moi:null,cur:null,dest:null,motif:""};
+var TYPES=["Tous","Association","Commerce","Auto-entrepreneur","Habitant"],LAB={"Tous":"Tous","Association":"Associations","Commerce":"Commerces","Auto-entrepreneur":"Auto-entrepreneurs","Habitant":"Habitants"};
+var ERR={non_connecte:"Votre session a expiré. Reconnectez-vous.",vide:"Écrivez votre message.",bloque:"Cette personne ne peut pas recevoir votre message.",tu_as_bloque:"Vous avez bloqué cette personne.",limite_jour:"Limite atteinte : 10 nouveaux contacts par jour. Réessayez demain.",trop_vite:"Vous écrivez trop vite. Patientez un peu.",destinataire:"Cette personne n'est plus joignable."};
+function api(u,b){return fetch(u,b?{method:"POST",credentials:"same-origin",headers:{"Content-Type":"application/json"},body:JSON.stringify(b)}:{credentials:"same-origin"}).then(function(r){return r.json().catch(function(){return{error:"x"}})})}
+function ini(n){return(String(n||"?").trim().charAt(0)||"?").toUpperCase()}
+function heure(ts){var d=new Date(ts),n=new Date();return d.toDateString()===n.toDateString()?d.toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"}):d.toLocaleDateString("fr-FR",{day:"numeric",month:"short"})}
+function chips(){$("chips").innerHTML=TYPES.map(function(t){return'<button type="button" data-t="'+t+'" aria-pressed="'+(ST.filtre===t)+'">'+LAB[t]+'</button>'}).join("")}
+function drawList(){var h="",q=ST.q.toLowerCase();
+ if(ST.tab==="conv"){var a=ST.conv.filter(function(c){return(ST.filtre==="Tous"||c.type===ST.filtre)&&(!q||c.nom.toLowerCase().indexOf(q)>=0)});
+  h=a.length?a.map(function(c){return'<button type="button" class="row'+(ST.cur&&ST.cur.id===c.id?" on":"")+'" data-c="'+e(c.id)+'"><span class="av">'+e(ini(c.nom))+'</span><span class="rt"><b>'+e(c.nom)+'</b><small>'+e(c.apercu)+'</small><span class="ty">'+e(c.type)+'</span></span><span style="text-align:right"><small style="font-size:13px">'+e(heure(c.ts))+'</small>'+(c.nl?'<br><span class="nl">'+c.nl+'</span>':'')+'</span></button>'}).join(""):'<p class="vide">Aucune conversation. Ouvrez l\'annuaire pour écrire à quelqu\'un.</p>'}
+ else{var g=ST.gens.filter(function(x){return ST.filtre==="Tous"||x.type===ST.filtre});
+  h=g.length?g.map(function(x){return'<div class="row"><span class="av">'+e(ini(x.nom))+'</span><span class="rt"><b>'+e(x.nom)+'</b><small>'+e(x.metier||"")+'</small><span class="ty">'+e(x.type)+'</span></span><button type="button" class="go" data-w="'+e(x.id)+'">Écrire</button></div>'}).join(""):'<p class="vide">Personne ne correspond à votre recherche.</p>'}
+ $("list").innerHTML=h;$("t-conv").setAttribute("aria-pressed",ST.tab==="conv");$("t-annu").setAttribute("aria-pressed",ST.tab==="annu");
+ chips()}
+function loadConv(){return api("/api/messages").then(function(j){if(!j.connecte){$("app").hidden=true;$("conn").hidden=false;return}$("conn").hidden=true;$("app").hidden=false;ST.moi=j.moi;ST.conv=j.conversations||[];$("annu-on").checked=!!j.moi.annuaire;drawList()})}
+function loadAnnu(){return api("/api/messages?annuaire=1&q="+encodeURIComponent(ST.q)).then(function(j){if(!j.connecte)return;ST.gens=j.gens||[];ST.motifs=j.motifs||[];ST.moi=j.moi;drawList()})}
+function openChat(id){$("app").classList.add("chat");api("/api/messages?avec="+encodeURIComponent(id)).then(function(j){if(!j.avec){$("right").innerHTML='<div class="vide-d">Conversation introuvable.</div>';return}
+ ST.cur=j.avec;var last="";var h='<div class="top"><button type="button" class="back" id="bk" aria-label="Retour">‹</button><span class="av dark" style="flex:0 0 46px;height:46px">'+e(ini(j.avec.nom))+'</span><div class="t"><b>'+e(j.avec.nom)+'</b><span>'+e(j.avec.type)+(j.avec.metier?" · "+e(j.avec.metier):"")+'</span></div><button type="button" class="mini" id="sg">Signaler</button><button type="button" class="mini" id="bl">'+(j.bloque?"Débloquer":"Bloquer")+'</button></div><div class="msgs" id="msgs">';
+ j.messages.forEach(function(m){var d=new Date(m.ts).toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"});if(d!==last){last=d;h+='<div class="jour">'+e(d)+'</div>'}h+='<div class="b'+(m.moi?" moi":"")+'">'+(m.motif?'<em>'+e(m.motif)+'</em>':'')+e(m.texte)+'<i>'+new Date(m.ts).toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"})+'</i></div>'});
+ h+='</div>'+(j.bloque?'<p class="vide">Vous avez bloqué cette personne.</p>':'<form class="send" id="sf"><label for="sm" style="position:absolute;left:-9999px">Votre message</label><input id="sm" maxlength="1000" placeholder="Écrivez votre message…" autocomplete="off"><button type="submit" aria-label="Envoyer"><svg viewBox="0 0 24 24"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/></svg></button></form>')+'<p class="msg" id="rm" role="status" style="padding:0 18px"></p>';
+ $("right").innerHTML=h;var m=$("msgs");m.scrollTop=m.scrollHeight;drawList();
+ $("bk").onclick=function(){$("app").classList.remove("chat");ST.cur=null;drawList();loadConv()};
+ $("bl").onclick=function(){var id2=j.avec.id,deb=j.bloque;api("/api/messages",{action:"bloquer",id:id2,debloquer:deb}).then(function(){openChat(id2)})};
+ $("sg").onclick=function(){var r=window.prompt("Pourquoi signalez-vous cette personne ? (facultatif)","");if(r===null)return;api("/api/messages",{action:"signaler",id:j.avec.id,raison:r}).then(function(x){$("rm").textContent=x.ok?"Merci. Bondy TV a été prévenu. Cette personne est bloquée pour vous.":"Le signalement n'est pas parti.";$("rm").className="msg "+(x.ok?"ok":"err")})};
+ var sf=$("sf");if(sf)sf.onsubmit=function(ev){ev.preventDefault();var v=$("sm").value.trim();if(!v)return;api("/api/messages",{action:"envoyer",id:j.avec.id,texte:v}).then(function(x){if(x.ok){openChat(j.avec.id);loadConv()}else{$("rm").textContent=ERR[x.error]||"L'envoi n'a pas marché.";$("rm").className="msg err"}})}})}
+function compose(id){var g=ST.gens.filter(function(x){return x.id===id})[0];if(!g)return;ST.dest=g;ST.motif="";$("app").classList.add("chat");
+ $("right").innerHTML='<div class="top"><button type="button" class="back" id="bk" aria-label="Retour">‹</button><span class="av dark" style="flex:0 0 46px;height:46px">'+e(ini(g.nom))+'</span><div class="t"><b>Nouveau message à '+e(g.nom)+'</b><span>'+e(g.type)+(g.metier?" · "+e(g.metier):"")+'</span></div></div><div class="new"><h2>Pourquoi écrivez-vous ?</h2><p style="margin:4px 0;color:#555a69">Choisissez un motif : la personne comprend tout de suite.</p><div class="mo" id="mo">'+ST.motifs.map(function(m){return'<button type="button" data-m="'+e(m)+'" aria-pressed="false">'+e(m)+'</button>'}).join("")+'</div><label for="pm" style="font-weight:700;font-size:13px;letter-spacing:.12em;text-transform:uppercase">Votre message</label><textarea id="pm" maxlength="1000"></textarea><p style="font-size:14px;color:#555a69;margin:8px 0">Votre numéro et votre e-mail restent cachés. Limite : 10 nouveaux contacts par jour.</p><div style="display:flex;gap:10px"><button type="button" class="btn" id="pgo">Envoyer</button><button type="button" class="btn l" id="pno">Annuler</button></div><p class="msg" id="pmsg" role="status"></p></div>';
+ $("bk").onclick=$("pno").onclick=function(){$("app").classList.remove("chat");$("right").innerHTML='<div class="vide-d">Choisissez une conversation, ou trouvez quelqu\'un dans l\'annuaire.</div>'};
+ $("mo").onclick=function(ev){var b=ev.target.closest("button[data-m]");if(!b)return;ST.motif=ST.motif===b.getAttribute("data-m")?"":b.getAttribute("data-m");[].forEach.call($("mo").children,function(x){x.setAttribute("aria-pressed",x.getAttribute("data-m")===ST.motif)})};
+ $("pgo").onclick=function(){var v=$("pm").value.trim();if(!v){$("pmsg").textContent=ERR.vide;$("pmsg").className="msg err";return}$("pgo").disabled=true;
+  api("/api/messages",{action:"envoyer",id:g.id,texte:v,motif:ST.motif}).then(function(x){$("pgo").disabled=false;if(x.ok){ST.tab="conv";ST.q="";$("q").value="";loadConv().then(function(){openChat(g.id)})}else{$("pmsg").textContent=ERR[x.error]||"L'envoi n'a pas marché.";$("pmsg").className="msg err"}})}}
+$("list").addEventListener("click",function(ev){var c=ev.target.closest("[data-c]");if(c){openChat(c.getAttribute("data-c"));return}var w=ev.target.closest("[data-w]");if(w)compose(w.getAttribute("data-w"))});
+$("chips").addEventListener("click",function(ev){var b=ev.target.closest("button[data-t]");if(!b)return;ST.filtre=b.getAttribute("data-t");drawList()});
+$("t-conv").onclick=function(){ST.tab="conv";drawList()};$("t-annu").onclick=function(){ST.tab="annu";loadAnnu()};
+var tm;$("q").addEventListener("input",function(){ST.q=this.value.trim();if(ST.tab==="annu"){clearTimeout(tm);tm=setTimeout(loadAnnu,250)}else drawList()});
+$("annu-on").onchange=function(){api("/api/messages",{action:"annuaire",on:this.checked})};
+loadConv();setInterval(function(){if(document.hidden||!ST.moi)return;api("/api/messages").then(function(j){if(j.connecte){ST.conv=j.conversations||[];if(ST.tab==="conv")drawList()}})},25000);
+})();
+</script>
+</body>
+</html>
