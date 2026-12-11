@@ -52,7 +52,13 @@ html body .bt-fab{opacity:.92}
 <div class="grid"><div><label>Prénom et nom<input id="n" placeholder="Prénom Nom"></label></div><div><label>Fonction<input id="f" placeholder="Rédacteur Bondy TV"></label></div><div style="display:none"><label>Groupe (facultatif)<input id="g" placeholder="Majorité, opposition…"></label></div></div>
 <label class="chk" style="display:none;gap:8px;align-items:center;margin:10px 0"><input type="checkbox" id="red" checked> Compte rédacteur (il écrit des articles, seul Mohammed publie)</label>
 <div class="bar"><button class="g" id="mk">Créer le compte</button></div>
-<div id="new"></div></div></section>
+<div id="new"></div></div>
+<div id="asso-bloc" style="margin-top:34px"><h2>Créer un compte association</h2>
+<p class="m">L'association pourra publier son agenda sur le site et envoyer ses annonces (que vous relisez).</p>
+<div class="grid"><div><label>Nom de l'association<input id="an" placeholder="AS Bondy Judo"></label></div></div>
+<div class="bar"><button class="g" id="amk">Créer le compte association</button></div>
+<div id="anew"></div></div>
+</section>
 <section class="pane" data-p="txt"><h2>Textes et annonces</h2>
 <div class="bar"><select id="flt" style="max-width:240px"><option value="all" selected>Toutes</option><option value="att">À relire</option><option value="pub">Publiées</option></select></div>
 <div id="tl"></div></section>
@@ -105,6 +111,7 @@ function showCode(id,code,nom,role){var red=role==="redacteur";var msg="Bonjour 
 $("go").onclick=function(){try{sessionStorage.setItem("mod",$("pw").value)}catch(x){}load()};
 $("pw").addEventListener("keydown",function(ev){if(ev.key==="Enter")$("go").click()});
 $("flt").onchange=draw;
+$("amk").onclick=function(){var nom=$("an").value.trim();api({action:"creer",nom:nom,structure:nom,role:"association"}).then(function(j){if(j.ok){var m="Bonjour, voici l'accès de "+nom+" à l'espace associations de Bondy TV Magazine.\nAdresse : "+location.origin+"/habitant.html?espace=pro\nIdentifiant : "+j.id+"\nCode : "+j.code+"\nGardez ce code pour vous. Vous y publiez votre agenda et vos annonces.";$("anew").innerHTML='<div class="box" style="margin-top:14px"><p style="white-space:pre-wrap;margin:0 0 10px">'+m.replace(/</g,"&lt;")+'</p></div>';$("an").value="";load()}else alert(j.error==="existe"?"Un compte avec ce nom existe déjà.":j.error==="nom"?"Écrivez le nom de l'association.":"Erreur : "+(j.error||j.status))})};
 $("mk").onclick=function(){var nom=$("n").value.trim();api({action:"creer",nom:nom,fonction:$("f").value,groupe:$("g").value,role:$("red").checked?"redacteur":""}).then(function(j){if(j.ok){showCode(j.id,j.code,nom,j.role);$("n").value=$("f").value=$("g").value="";load()}else alert(j.error==="existe"?"Un compte avec ce nom existe déjà.":j.error==="nom"?"Écrivez le prénom et le nom.":"Erreur : "+(j.error||j.status))})};
 $("tl").addEventListener("click",function(ev){var b=ev.target.closest("button");if(!b)return;var a=b.dataset.a,k=b.dataset.k,body={action:a,cle:k};
  if(a==="img"){fetch("/api/tribune-admin?img="+encodeURIComponent(k),{headers:{"Authorization":"Bearer "+tok()}}).then(function(r){if(!r.ok)throw 0;return r.blob()}).then(function(bl){window.open(URL.createObjectURL(bl),"_blank")}).catch(function(){alert("Impossible d'ouvrir l'image.")});return}

@@ -52,6 +52,11 @@ export async function onRequestPost({ request, env }) {
     if (!id) return json({ error: "nom" }, 400);
     if (await env.VOTES.get("ta:" + id)) return json({ error: "existe" }, 409);
     const code = newCode();
+    if (b.role === "association") {
+      const structure = cleanLine(b.structure, 100) || nom;
+      await env.VOTES.put("ta:" + id, JSON.stringify({ id, nom, fonction: "Association", groupe: "", role: "association", structure, tel: "", email: "", actif: true, created: Date.now(), ch: await codeHash(env, id, code) }));
+      return json({ ok: true, id, code, role: "association", structure });
+    }
     const red = b.role === "redacteur"; // rédacteur : il écrit des articles, seul Mohammed publie
     await env.VOTES.put("ta:" + id, JSON.stringify({ id, nom, fonction: red ? (fonction || "Rédacteur Bondy TV") : fonction, groupe, actif: true, created: Date.now(), ch: await codeHash(env, id, code), ...(red ? { role: "redacteur" } : {}) }));
     return json({ ok: true, id, code, role: red ? "redacteur" : "elu" });
