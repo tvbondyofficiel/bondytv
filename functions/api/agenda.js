@@ -20,12 +20,12 @@ export async function onRequestGet({ request, env }) {
     const mes = (await listPrefix(env, "ag:" + acc.id + ":")).sort((a, b) => (a.date + (a.heure || "")).localeCompare(b.date + (b.heure || "")));
     return json({ evenements: mes.map(pub) });
   }
-  const today = new Date().toISOString().slice(0, 10);
+  const debut = new Date().getUTCFullYear() + "-01-01";
   let all = await listPrefix(env, "ag:");
   const asso = url.searchParams.get("asso");
   if (asso) all = all.filter((e) => e.structure === asso);
-  all = all.filter((e) => e.statut === "publie" && e.date >= today).sort((a, b) => (a.date + (a.heure || "")).localeCompare(b.date + (b.heure || "")));
-  return json({ evenements: all.slice(0, 100).map(pub) }, 200, { "Cache-Control": "public, max-age=60" });
+  all = all.filter((e) => e.statut === "publie" && e.date >= debut).sort((a, b) => (a.date + (a.heure || "")).localeCompare(b.date + (b.heure || "")));
+  return json({ evenements: all.slice(0, 400).map(pub) }, 200, { "Cache-Control": "public, max-age=60" });
 }
 
 export async function onRequestPost({ request, env }) {
@@ -38,7 +38,7 @@ export async function onRequestPost({ request, env }) {
     if (!/^ag:[a-z0-9-]+:[a-z0-9]+$/i.test(cle)) return json({ error: "requete" }, 400);
     const ev = await env.VOTES.get(cle, "json");
     if (!ev) return json({ error: "introuvable" }, 404);
-    if (m.action === "valider") { ev.statut = "publie"; await env.VOTES.put(cle, JSON.stringify(ev), { expiration: Math.floor(Date.parse(ev.date + "T23:59:59Z") / 1000) + 60 * 86400 }); return json({ ok: true }); }
+    if (m.action === "valider") { ev.statut = "publie"; await env.VOTES.put(cle, JSON.stringify(ev), { expiration: Math.floor(Date.parse((+ev.date.slice(0, 4) + 1) + "-01-31T23:59:59Z") / 1000) }); return json({ ok: true }); }
     if (m.action === "retirer") { await env.VOTES.delete(cle); return json({ ok: true }); }
     return json({ error: "action" }, 400);
   }
@@ -60,7 +60,7 @@ export async function onRequestPost({ request, env }) {
     const id = Date.now().toString(36) + newToken().slice(0, 6);
     const rec = { id, asso: acc.id, structure: acc.structure || acc.nom, statut: "attente", titre, date, heure, lieu, texte, lien, ts: Date.now() };
     // supprimé automatiquement 60 jours après la date de l'événement
-    const exp = Math.floor(Date.parse(date + "T23:59:59Z") / 1000) + 60 * 86400;
+    const exp = Math.floor(Date.parse((+date.slice(0, 4) + 1) + "-01-31T23:59:59Z") / 1000);
     await env.VOTES.put("ag:" + acc.id + ":" + id, JSON.stringify(rec), { expiration: Math.max(exp, Math.floor(Date.now() / 1000) + 120) });
     return json({ ok: true, id });
   }
