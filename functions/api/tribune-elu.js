@@ -39,7 +39,7 @@ export async function onRequestPost({ request, env }) {
     const h = await codeHash(env, id || "-", b.code);
     const lock = id ? parseInt((await env.VOTES.get("tl:" + id)) || "0", 10) : 0;
     if (lock >= 5) return json({ error: "verrouille" }, 429);
-    const okMdp = acc && acc.ph ? same(acc.ph, await mdpHash(env, id, b.code)) : !!(acc && same(acc.ch, h));
+    const okMdp = !!(acc && ((acc.ph && same(acc.ph, await mdpHash(env, id, b.code))) || (acc.ch && same(acc.ch, h))));
     if (!acc || !acc.actif || !okMdp) {
       if (acc) await env.VOTES.put("tl:" + id, String(lock + 1), { expirationTtl: 900 });
       return json({ error: "identifiants" }, 401);

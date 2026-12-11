@@ -17,6 +17,37 @@ export async function onRequestPost({ request, env }) {
   let b;
   try { b = await request.json(); } catch (e) { return json({ error: "requete" }, 400); }
   if (b.botcheck) return json({ ok: true });
+  if (b.action === "oubli") {
+    if (!mailOK(env)) return json({ manuel: true });
+    if (!(await limit(env, request, "oubli", 5, 3600))) return json({ error: "trop_de_tentatives" }, 429);
+    const em = String(b.email || "").trim();
+    if (/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)) {
+      const id = await env.VOTES.get("te:" + (await sha0(env, "mail:" + normEmail(em))));
+      const acc = id ? await env.VOTES.get("ta:" + id, "json") : null;
+      if (acc && acc.actif && acc.email) {
+        const t = newToken();
+        await env.VOTES.put("rp:" + (await sha0(env, "rp:" + t)), id, { expirationTtl: 3600 });
+        const lien = new URL(request.url).origin + "/reinitialiser.html?t=" + t;
+        await sendMail(env, { to: acc.email, name: acc.nom, subject: "Nouveau mot de passe Bondy TV", text: "Bonjour,\n\nPour choisir un nouveau mot de passe, ouvrez ce lien (valable 1 heure) :\n" + lien + "\n\nSi vous n'avez rien demandé, ignorez ce message : votre mot de passe ne change pas.\n\nBondy TV Magazine" });
+      }
+    }
+    return json({ ok: true }); // même réponse que le compte existe ou non
+  }
+  if (b.action === "reset") {
+    if (!(await limit(env, request, "reset", 10, 3600))) return json({ error: "trop_de_tentatives" }, 429);
+    const mdp2 = String(b.mdp || "");
+    if (mdp2.length < 8 || mdp2.length > 100) return json({ error: "mdp" }, 400);
+    const k = "rp:" + (await sha0(env, "rp:" + String(b.t || "")));
+    const id = await env.VOTES.get(k);
+    const acc = id ? await env.VOTES.get("ta:" + id, "json") : null;
+    if (!acc || !acc.actif) return json({ error: "lien" }, 400);
+    acc.ph = await mdpHash(env, id, mdp2); acc.ch = ""; acc.cexp = 0;
+    await env.VOTES.put("ta:" + id, JSON.stringify(acc));
+    await env.VOTES.delete(k);
+    const token2 = newToken();
+    await env.VOTES.put("ts:" + token2, id, { expirationTtl: SESSION_TTL });
+    return json({ ok: true, role: acc.role }, 200, { "Set-Cookie": setCookie(token2, SESSION_TTL) });
+  }
   if (!(await limit(env, request, "inscr", 5, 3600))) return json({ error: "trop_de_tentatives" }, 429);
   const structure = cleanLine(b.structure, 100);
   const email = String(b.email || "").trim();

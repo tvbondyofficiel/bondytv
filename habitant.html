@@ -47,6 +47,7 @@ button:disabled{opacity:.6;cursor:wait}
 <label for="id">Identifiant</label><input id="id" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="prenom-nom" required>
 <label for="code">Code d'accès</label><input id="code" name="password" type="password" autocomplete="current-password" autocapitalize="characters" spellcheck="false" placeholder="XXXXX-XXXXX" required>
 <div class="row"><button id="go" type="submit">Se connecter</button><button id="getcode" type="button" class="l" hidden>Recevoir mon code par e-mail</button></div>
+<p style="margin:14px 0 0"><a href="#" id="oubli" hidden style="font-weight:700;color:#006233">Mot de passe oublié ?</a></p>
 <p id="ml" class="msg" role="status" aria-live="polite"></p>
 </form>
 <div class="box" id="lg-box"><p>Pas encore de code ? Faites votre demande sur la page <a href="/habitants.html">Écrire un article</a>. Nous vous rappelons pour vous donner votre accès.</p></div>
@@ -165,6 +166,18 @@ $("ag-f").addEventListener("submit",function(ev){ev.preventDefault();var m=$("ag
 $("ag-list").addEventListener("click",function(ev){var id=ev.target.getAttribute&&ev.target.getAttribute("data-del");if(id)post({action:"supprimer",id:id}).then(list)});
 fetch("/api/tribune-elu",{credentials:"same-origin"}).then(function(r){return r.json()}).then(function(d){if(d.connecte&&d.role==="association"){$("ag-box").hidden=false;list()}}).catch(function(){});
 document.addEventListener("click",function(ev){if(ev.target&&ev.target.id==="go"){setTimeout(function(){fetch("/api/tribune-elu",{credentials:"same-origin"}).then(function(r){return r.json()}).then(function(d){if(d.connecte&&d.role==="association"){$("ag-box").hidden=false;list()}})},1500)}});
+})();
+</script>
+<script>
+(function(){var $=function(i){return document.getElementById(i)};
+if(/(?:^|[?&])espace=pro(?:&|$)/.test(location.search))$("oubli").hidden=false;
+$("oubli").addEventListener("click",function(ev){ev.preventDefault();var m=$("ml"),em=$("id").value.trim();
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)){m.textContent="Écrivez d'abord votre adresse e-mail dans la case ci-dessus.";m.className="msg err";return}
+ m.textContent="Envoi…";m.className="msg";
+ fetch("/api/inscription",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:"oubli",email:em})}).then(function(r){return r.json().catch(function(){return{}})}).then(function(j){
+  if(j.manuel){m.textContent="Écrivez-nous sur WhatsApp au 07 49 55 43 91 : nous vous donnons un nouveau code.";m.className="msg err"}
+  else if(j.ok){m.textContent="Si un compte existe avec cet e-mail, un lien vient d'être envoyé. Regardez aussi vos courriers indésirables.";m.className="msg ok"}
+  else{m.textContent="Trop d'essais. Réessayez plus tard.";m.className="msg err"}}).catch(function(){m.textContent="L'envoi n'a pas marché. Réessayez.";m.className="msg err"})});
 })();
 </script>
 </body></html>
