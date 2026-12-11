@@ -699,6 +699,7 @@ html body .bt-fab{opacity:.92}
       </div></details>
       <a class="nav-home" href="/temoigner.html">Bondy raconte</a>
       <a class="nav-home" href="/besoins.html" aria-current="page">Offres et besoins</a>
+      <a class="nav-home" href="/annuaire.html">Annuaire</a>
       <details class="dd"><summary>Services</summary><div class="dd-m">
         <a href="/pro.html">Espace pro</a>
         <a href="/publicite.html">Votre pub</a>
@@ -873,7 +874,7 @@ html body .bt-fab{opacity:.92}
         var q = bsQ.toLowerCase(), L = bsAll.filter(function (x) { return (bsF === "Tous" || x.type === bsF) && (!q || (x.titre + " " + x.metier + " " + x.texte).toLowerCase().indexOf(q) >= 0); });
         document.getElementById("bs-l").innerHTML = L.length ? L.map(function (x) {
           var mot = x.type === "Je cherche" ? "Je propose mes services" : "Question";
-          return '<article class="ag"><div class="ag-d" style="background:' + (x.type === "Je cherche" ? "#12141c" : "#006233") + '"><b style="font-size:15px;line-height:1.1">' + esc(x.type) + '</b></div><div class="ag-c"><h3>' + esc(x.titre) + '</h3><p class="ag-m">' + (x.metier ? esc(x.metier) : "") + (x.metier && x.quartier ? " · " : "") + (x.quartier ? esc(x.quartier) : "") + '</p><p>' + esc(x.texte) + '</p><p class="ag-a">' + esc(x.auteur) + " · " + esc(x.auteurType) + '</p><p><a class="ag-b" href="/messagerie.html?a=' + esc(x.auteurId) + "&m=" + encodeURIComponent(mot) + '">Répondre par message</a></p></div></article>';
+          return '<article class="ag"><div class="ag-d" style="background:' + (x.type === "Je cherche" ? "#12141c" : "#006233") + '"><b style="font-size:15px;line-height:1.1">' + esc(x.type) + '</b></div><div class="ag-c"><h3>' + esc(x.titre) + '</h3><p class="ag-m">' + (x.metier ? esc(x.metier) : "") + (x.metier && x.quartier ? " · " : "") + (x.quartier ? esc(x.quartier) : "") + '</p><p>' + esc(x.texte) + '</p><p class="ag-a">' + esc(x.auteur) + " · " + esc(x.auteurType) + '</p><p><a class="ag-b" href="/messagerie.html?a=' + esc(x.auteurId) + "&m=" + encodeURIComponent(mot) + '">Répondre par message</a> <a class="ag-b" style="background:#fff;color:#12141c;border:2px solid #12141c" href="/profil.html?id=' + esc(x.auteurId) + '">Voir le profil</a></p></div></article>';
         }).join("") : '<p style="text-align:center">Aucune annonce pour le moment. Soyez le premier à publier.</p>';
       }
       function bsTop() {

@@ -40,6 +40,15 @@ export async function onRequestGet({ request, env }) {
     const tous = (await listPrefix(env, "av:")).sort((a, b) => b.ts - a.ts);
     return json({ avis: tous });
   }
+  if (url.searchParams.get("liste") === "1") {
+    const comptes = (await listPrefix(env, "ta:")).filter((a) => a.actif && ROLES.includes(a.role) && a.valide && (a.role !== "habitant" || a.annuaire));
+    await Promise.all(comptes.filter((a) => !a.handle).slice(0, 80).map((a) => ensureHandle(env, a)));
+    const avis = (await listPrefix(env, "av:")).filter((x) => x.statut === "publie");
+    const agg = {};
+    avis.forEach((x) => { const v = Object.values(x.notes || {}); if (!v.length) return; const g = (agg[x.cibleId] = agg[x.cibleId] || { t: 0, n: 0 }); g.t += v.reduce((a, b) => a + b, 0) / v.length; g.n++; });
+    const gens = comptes.map((a) => { const g = agg[a.id]; return Object.assign(fiche(a), { bio: (a.bio || "").slice(0, 140), moyenne: g ? Math.round((g.t / g.n) * 10) / 10 : 0, nb: g ? g.n : 0 }); }).sort((x, y) => (y.moyenne - x.moyenne) || x.nom.localeCompare(y.nom, "fr"));
+    return json({ gens }, 200, { "Cache-Control": "public, max-age=60" });
+  }
   const me = await session(request, env);
   const H = { "Cache-Control": "no-store" };
   if (url.searchParams.get("moi") === "1") {
@@ -52,7 +61,7 @@ export async function onRequestGet({ request, env }) {
   const id = url.searchParams.get("id") || "";
   if (h && okHandle(h)) { const i = await env.VOTES.get("ph:" + h); cible = i ? await env.VOTES.get("ta:" + i, "json") : null; }
   else if (/^u[a-f0-9]{10}$/.test(id)) cible = await env.VOTES.get("ta:" + id, "json");
-  if (!cible || !cible.actif || !ROLES.includes(cible.role) || (cible.role === "habitant" && !cible.annuaire && !(me && me.id === cible.id))) return json({ error: "introuvable" }, 404);
+  if (!cible || !cible.actif || !ROLES.includes(cible.role) || (!(me && me.id === cible.id) && (!cible.valide || (cible.role === "habitant" && !cible.annuaire)))) return json({ error: "introuvable" }, 404);
   await ensureHandle(env, cible);
   const f = fiche(cible), type = f.type, st = await stats(env, cible.id, type);
   const annonces = (await listPrefix(env, "bs:")).filter((b) => b.auteurId === cible.id && b.statut === "publie").sort((a, b) => b.ts - a.ts).map((b) => ({ type: b.type, titre: b.titre, texte: b.texte, metier: b.metier || "", ts: b.ts }));

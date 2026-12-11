@@ -27,7 +27,7 @@ export async function onRequestGet({ request, env }) {
   if (url.searchParams.get("annuaire") === "1") {
     const q = cleanLine(url.searchParams.get("q") || "", 60).toLowerCase();
     const bloques = new Set((await listPrefix(env, "bl:" + me.id + ":")).map((x) => x.cle.split(":")[2]));
-    let all = (await listPrefix(env, "ta:")).filter((a) => a.actif && a.id !== me.id && ROLES.includes(a.role) && a.annuaire && !bloques.has(a.id));
+    let all = (await listPrefix(env, "ta:")).filter((a) => a.actif && a.id !== me.id && ROLES.includes(a.role) && a.annuaire && a.valide && !bloques.has(a.id));
     await Promise.all(all.filter((a) => !a.handle).slice(0, 60).map((a) => ensureHandle(env, a)));
     const f = all.map(fiche);
     const res = f.filter((x) => !q || (x.nom + " " + x.metier + " " + x.type).toLowerCase().includes(q))

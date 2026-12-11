@@ -28,7 +28,7 @@ export async function onRequestGet({ request, env }) {
     if (!data) return json({ error: "introuvable" }, 404);
     return new Response(data, { status: 200, headers: { "Content-Type": meta.type, "X-Content-Type-Options": "nosniff", "Cache-Control": "no-store", "Content-Disposition": "inline" } });
   }
-  const comptes = (await listPrefix(env, "ta:")).map((a) => ({ id: a.id, nom: a.nom, fonction: a.fonction, groupe: a.groupe, actif: a.actif, created: a.created, role: a.role || "elu", tel: a.tel || "", structure: a.structure || "" }));
+  const comptes = (await listPrefix(env, "ta:")).map((a) => ({ id: a.id, nom: a.nom, fonction: a.fonction, groupe: a.groupe, actif: a.actif, created: a.created, role: a.role || "elu", tel: a.tel || "", structure: a.structure || "", valide: !!a.valide, annuaire: !!a.annuaire, type: a.type || "", metier: a.metier || "" }));
   const demandes = (await listPrefix(env, "hd:")).sort((a, b) => b.ts - a.ts);
   const tt = (await listPrefix(env, "tt:")).sort((a, b) => b.ts - a.ts);
   const tribunes = tt.filter((t) => t.type !== "article");
@@ -141,6 +141,14 @@ export async function onRequestPost({ request, env }) {
     if (a === "activer") acc.actif = true;
     await env.VOTES.put("ta:" + id, JSON.stringify(acc));
     return json({ ok: true, code });
+  }
+  if (a === "annuaire_valider" || a === "annuaire_retirer") {
+    const id = String(b.id || "");
+    const acc = await env.VOTES.get("ta:" + id, "json");
+    if (!acc) return json({ error: "introuvable" }, 404);
+    acc.valide = a === "annuaire_valider";
+    await env.VOTES.put("ta:" + id, JSON.stringify(acc));
+    return json({ ok: true });
   }
   if (a === "supprimer_compte") {
     const id = String(b.id || "");
