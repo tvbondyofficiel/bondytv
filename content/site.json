@@ -487,6 +487,12 @@
         "nom": "Maison Atlas",
         "image": "/images/pub-maison-atlas.jpg",
         "image_description": "Flyer Maison Atlas : petit déjeuner oriental, Couscous Party le vendredi, 9 rond-point du Verger, Bondy"
+      },
+      {
+        "nom": "Bondy TV",
+        "image": "/images/pub-bondy-tv-flyer.jpg",
+        "image_description": "Flyer Bondy TV : venez nous voir, nous sommes là pour vous",
+        "lien": "https://bondytv.com"
       }
     ]
   },
