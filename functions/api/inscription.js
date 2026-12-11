@@ -53,9 +53,10 @@ export async function onRequestPost({ request, env }) {
   const email = String(b.email || "").trim();
   const tel = normTel(b.tel);
   const mdp = String(b.mdp || "");
-  const role = b.profil === "commerce" ? "commerce" : b.profil === "elu" ? "elu" : "association";
+  const role = b.profil === "commerce" ? "commerce" : b.profil === "elu" ? "elu" : b.profil === "habitant" ? "habitant" : "association";
   const fonction = cleanLine(b.fonction, 120), groupe = cleanLine(b.groupe, 80);
   if (structure.length < 2) return json({ error: "nom" }, 400);
+  if (role === "habitant" && (structure.length < 3 || !b.bondy)) return json({ error: structure.length < 3 ? "nom" : "bondy" }, 400);
   if (role === "elu" && (structure.length < 3 || !fonction)) return json({ error: role === "elu" && structure.length >= 3 ? "fonction" : "nom" }, 400);
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email) || !normEmail(email)) return json({ error: "email" }, 400);
   if (!tel) return json({ error: "tel" }, 400);
@@ -64,14 +65,14 @@ export async function onRequestPost({ request, env }) {
   const kTel = "tp:" + tel.replace(/\D/g, "").slice(-9);
   if ((await env.VOTES.get(kMail)) || (await env.VOTES.get(kTel))) return json({ error: "existe" }, 409);
   const id = "u" + newToken().slice(0, 10);
-  const acc = { id, nom: structure, fonction: role === "elu" ? fonction : role === "association" ? "Association" : "Commerce", groupe: role === "elu" ? groupe : "", role, structure: role === "elu" ? "" : structure, tel, email, actif: true, created: Date.now(), ch: "", ph: await mdpHash(env, id, mdp), nouveau: true };
+  const acc = { id, nom: structure, fonction: role === "elu" ? fonction : role === "association" ? "Association" : role === "habitant" ? "Habitant de Bondy" : "Commerce", groupe: role === "elu" ? groupe : "", role, structure: role === "elu" || role === "habitant" ? "" : structure, tel, email, actif: true, created: Date.now(), ch: "", ph: await mdpHash(env, id, mdp), nouveau: true };
   await env.VOTES.put("ta:" + id, JSON.stringify(acc));
   await env.VOTES.put(kMail, id);
   await env.VOTES.put(kTel, id);
   const token = newToken();
   await env.VOTES.put("ts:" + token, id, { expirationTtl: SESSION_TTL });
   if (mailOK(env)) {
-    try { await sendMail(env, { to: "tvbondy@gmail.com", name: "Bondy TV", subject: "Nouveau compte " + (role === "elu" ? "élu" : role === "association" ? "association" : "commerce") + " : " + structure, text: "Un compte vient d'être créé sur bondytv.com.\n\nNom : " + structure + "\nType : " + role + (role === "elu" ? "\nFonction : " + fonction + (groupe ? "\nGroupe : " + groupe : "") : "") + "\nE-mail : " + email + "\nTéléphone : " + tel + "\n\nVous le retrouvez dans l'administration, onglet Comptes." }); } catch (e) {}
+    try { await sendMail(env, { to: "tvbondy@gmail.com", name: "Bondy TV", subject: "Nouveau compte " + (role === "elu" ? "élu" : role === "habitant" ? "citoyen" : role === "association" ? "association" : "commerce") + " : " + structure, text: "Un compte vient d'être créé sur bondytv.com.\n\nNom : " + structure + "\nType : " + role + (role === "elu" ? "\nFonction : " + fonction + (groupe ? "\nGroupe : " + groupe : "") : "") + "\nE-mail : " + email + "\nTéléphone : " + tel + "\n\nVous le retrouvez dans l'administration, onglet Comptes." }); } catch (e) {}
   }
   return json({ ok: true, id }, 200, { "Set-Cookie": setCookie(token, SESSION_TTL) });
 }
