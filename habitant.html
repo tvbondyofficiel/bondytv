@@ -324,7 +324,7 @@ function mine(){Promise.all([fetch("/api/tribune-elu",{credentials:"same-origin"
 function reload(){mine()}
 $("dk-mine").addEventListener("click",function(ev){var id=ev.target.getAttribute&&ev.target.getAttribute("data-del");if(id)apiAg({action:"supprimer",id:id}).then(mine)});
 function nonlus(){fetch("/api/messages",{credentials:"same-origin"}).then(function(r){return r.json()}).then(function(j){var n=j&&j.nonlus||0,el=$("dk-nl");if(el){el.hidden=!n;el.textContent=n}}).catch(function(){})}
-window.DASH=function(d){nonlus();ASSO=d.role==="association";document.body.classList.add("dash");$("dash").hidden=false;
+window.DASH=function(d){nonlus();var bk=document.getElementById("back");if(bk){bk.href="/profil.html";bk.textContent=d.structure||d.nom||"Mon espace"}ASSO=d.role==="association";document.body.classList.add("dash");$("dash").hidden=false;
  $("dk-nom").textContent=d.nom||"";$("dk-struct").textContent=d.structure||d.nom||"Mon espace";$("dk-av").textContent=((d.structure||d.nom||"B").trim().charAt(0)||"B").toUpperCase();
  $("dk-cal").hidden=!ASSO;$("dk-n-cal").hidden=!ASSO;$("dk-a-cal").hidden=!ASSO;
  draw();render(d.tribunes,[]);if(ASSO)mine()};
