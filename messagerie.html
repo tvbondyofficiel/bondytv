@@ -251,7 +251,7 @@ function infoPanel(a,pl,bloque,doBlock,doSign){var I=$("info");
  draw(null,null,null);
  api("/api/profil?id="+encodeURIComponent(a.id)).then(function(r){if(r&&r.profil&&ST.cur&&ST.cur.id===a.id)draw(r.profil,r.stats,r.annonces)})}
 function openChat(id){$("app").classList.add("chat");api("/api/messages?avec="+encodeURIComponent(id)).then(function(j){if(!j.avec){$("right").innerHTML='<div class="vide-d"><h2>Introuvable</h2><p>Cette conversation n\'existe plus.</p></div>';return}
- ST.cur=j.avec;var pl='/profil.html?'+(j.avec.handle?'h='+encodeURIComponent(j.avec.handle):'id='+encodeURIComponent(j.avec.id));var h='<div class="top"><button type="button" class="back" id="bk" aria-label="Retour">‹</button>'+av(j.avec.nom,"",j.avec.id)+'<div class="t"><b><a href="'+pl+'" style="text-decoration:none">'+e(j.avec.nom)+'</a></b><div class="sub" id="sub">'+e(j.avec.type)+(j.avec.metier?' · '+e(j.avec.metier):'')+(j.avec.verifie?' · <span class="vf" title="Vérifié par Bondy TV">✓ Vérifié</span>':'')+'</div></div><button type="button" class="ic" id="dots" aria-label="Plus d\'options"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="12" cy="19" r="1.2"/></svg></button></div><div class="ann" id="ann" hidden></div><div class="msgs" id="msgs">';
+ ST.cur=j.avec;var pl='/profil.html?'+(j.avec.handle?'h='+encodeURIComponent(j.avec.handle):'id='+encodeURIComponent(j.avec.id));var h='<div class="top"><button type="button" class="back" id="bk" aria-label="Retour">‹</button>'+av(j.avec.nom,"",j.avec.id)+'<div class="t"><b><a href="'+pl+'" style="text-decoration:none">'+e(j.avec.nom)+'</a></b><div class="sub" id="sub">'+e(j.avec.type)+(j.avec.metier?' · '+e(j.avec.metier):'')+(j.avec.verifie?' · <span class="vf" title="Vérifié par Bondy TV">✓ Vérifié</span>':'')+'</div></div><button type="button" class="ic cam" id="cam" aria-label="Appel vidéo" title="Appel vidéo"><svg viewBox="0 0 24 24"><rect x="2" y="6" width="13" height="12" rx="2"/><path d="M15 10l7-4v12l-7-4z"/></svg></button><button type="button" class="ic" id="dots" aria-label="Plus d\'options"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="12" cy="19" r="1.2"/></svg></button></div><div class="ann" id="ann" hidden></div><div class="msgs" id="msgs">';
  var L=j.messages,lastJ="";
  L.forEach(function(m,k){var dj=jour(m.ts);if(dj!==lastJ){lastJ=dj;h+='<div class="jour">'+e(dj)+'</div>'}
   var pr=L[k-1],nx=L[k+1],first=!pr||pr.moi!==m.moi||jour(pr.ts)!==dj,last=!nx||nx.moi!==m.moi||jour(nx.ts)!==dj;
@@ -265,6 +265,7 @@ function openChat(id){$("app").classList.add("chat");api("/api/messages?avec="+e
  function doSign(){var r=window.prompt("Pourquoi signalez-vous cette personne ? (facultatif)","");if(r===null)return;api("/api/messages",{action:"signaler",id:j.avec.id,raison:r}).then(function(x){$("rm").textContent=x.ok?"Merci. Bondy TV a été prévenu. Cette personne est bloquée pour vous.":"Le signalement n'est pas parti.";$("rm").className="msg "+(x.ok?"ok":"err")})}
  $("dots").onclick=function(ev){ev.stopPropagation();var old=$("menu");if(old){old.remove();return}var d=document.createElement("div");d.className="menu";d.id="menu";d.innerHTML='<button type="button" id="bl">'+(j.bloque?"Débloquer cette personne":"Bloquer cette personne")+'</button><button type="button" class="rd" id="sg">Signaler à Bondy TV</button>';$("right").appendChild(d);$("bl").onclick=doBlock;$("sg").onclick=function(){d.remove();doSign()}};
  infoPanel(j.avec,pl,j.bloque,doBlock,doSign);
+ $("cam").onclick=function(){if(window.BTAppel)BTAppel.appeler(j.avec,j.bloque)};
  function qk(ev){var b=ev.target.closest("button[data-q]");var ta=$("sm");if(!b||!ta)return;ta.value=b.getAttribute("data-q");ta.focus();ta.setSelectionRange(ta.value.length,ta.value.length);ta.dispatchEvent(new Event("input"))}
  if($("qr"))$("qr").onclick=qk;if($("qa"))$("qa").onclick=qk;
  var sf=$("sf");if(sf){var ta=$("sm");
@@ -294,6 +295,7 @@ loadConv().then(function(){var u=new URLSearchParams(location.search),a=u.get("a
 setInterval(function(){if(document.hidden||!ST.moi)return;api("/api/messages").then(function(j){if(j.connecte){ST.conv=j.conversations||[];if(ST.tab==="conv")drawList();if(ST.cur&&j.conversations.some(function(c){return c.id===ST.cur.id&&c.nl}))openChat(ST.cur.id)}})},20000);
 })();
 </script>
+<script src="/appel.js"></script>
 <script src="/espace-nav.js"></script>
 </body>
 </html>
