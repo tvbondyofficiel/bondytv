@@ -717,8 +717,8 @@ html body .bt-fab{opacity:.92}
   <h2 class="fbt">Se connecter ou créer son compte</h2>
   <p class="fbtn"><a class="btn-acc hab" href="/habitants.html">Habitants</a><a class="btn-all" href="/pro.html">Commerçants, associations et auto-entrepreneurs</a></p>
   <section class="getapp" id="getapp" hidden>
-    <div class="getapp-t"><b>Gardez Bondy TV dans votre poche</b><span>Le média sur l'écran de votre téléphone, comme une appli. Un seul geste, gratuit.</span></div>
-    <button type="button" class="getapp-b" id="instbtn">Installer Bondy TV</button>
+    <div class="getapp-t"><b>Installer l'appli Bondy TV</b><span>Sur votre ordinateur ou votre téléphone, comme une vraie application. Un seul geste, gratuit.</span></div>
+    <button type="button" class="getapp-b" id="instbtn">Installer l'appli</button>
     <div class="getapp-qr"><img src="/images/qr-bondytv-www.png" alt="QR code Bondy TV" width="84" height="84"><span>Sur ordinateur ? Flashez avec votre téléphone.</span></div>
     <p class="getapp-h" id="insthelp" hidden></p>
     <a class="getapp-a" href="/affiche.html">Afficher Bondy TV chez vous : l'affiche à imprimer</a>
@@ -976,7 +976,7 @@ html body .bt-fab{opacity:.92}
     var b = document.createElement("button");
     b.id = "install"; b.type = "button"; b.textContent = "Installer l'app";
     b.addEventListener("click", function () { deferred.prompt(); deferred.userChoice.finally(function () { b.remove(); deferred = null; }); });
-    nav.appendChild(b);
+    /* « Installer l'app » : désormais sur l'accueil */
   });
   if (/iPhone|iPad|iPod/.test(navigator.userAgent) && nav) {
     var SH = '<svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#12141c" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M8 7l4-4 4 4"/><path d="M6 11H5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-1"/></svg>';
@@ -997,7 +997,7 @@ html body .bt-fab{opacity:.92}
     var ib = document.createElement("button");
     ib.id = "install"; ib.type = "button"; ib.textContent = "Installer l'app";
     ib.addEventListener("click", function () { pop.hidden = false; document.body.style.overflow = "hidden"; });
-    nav.appendChild(ib);
+    
   }
 })();
 </script>

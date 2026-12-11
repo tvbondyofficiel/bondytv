@@ -844,7 +844,7 @@ function _r(){_h.hidden=!(_s.value==="Logement"||_s.value==="Ce qui doit changer
     var b = document.createElement("button");
     b.id = "install"; b.type = "button"; b.textContent = "Installer l'app";
     b.addEventListener("click", function () { deferred.prompt(); deferred.userChoice.finally(function () { b.remove(); deferred = null; }); });
-    nav.appendChild(b);
+    /* « Installer l'app » : désormais sur l'accueil */
   });
   if (/iPhone|iPad|iPod/.test(navigator.userAgent) && nav) {
     var SH = '<svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#12141c" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M8 7l4-4 4 4"/><path d="M6 11H5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-1"/></svg>';
@@ -865,7 +865,7 @@ function _r(){_h.hidden=!(_s.value==="Logement"||_s.value==="Ce qui doit changer
     var ib = document.createElement("button");
     ib.id = "install"; ib.type = "button"; ib.textContent = "Installer l'app";
     ib.addEventListener("click", function () { pop.hidden = false; document.body.style.overflow = "hidden"; });
-    nav.appendChild(ib);
+    
   }
 })();
 </script>
