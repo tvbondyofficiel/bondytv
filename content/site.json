@@ -856,6 +856,12 @@
     "bouton": "Voir la chaîne YouTube",
     "items": [
       {
+        "image": "https://i.ytimg.com/vi/tJmhDOgiIEc/hqdefault.jpg",
+        "titre": "",
+        "legende": "",
+        "lien": "https://www.youtube.com/watch?v=tJmhDOgiIEc"
+      },
+      {
         "image": "https://i.ytimg.com/vi/0mShsWxkZ7A/hqdefault.jpg",
         "titre": "",
         "legende": "",
