@@ -476,7 +476,14 @@
     "introduction": "Commerçants, artisans, associations : vous démarrez à Bondy et vous n'avez pas encore les moyens de vous faire connaître ? Bondy TV vous aide à démarrer. Prenez une case.",
     "tarif": "",
     "nombre_cases": 6,
-    "emplacements": []
+    "emplacements": [
+      {
+        "nom": "AS Bondy Judo",
+        "image": "/images/pub-as-bondy-judo.jpg",
+        "image_description": "Flyer de l'AS Bondy Judo : cotisations, adresse, contact",
+        "lien": "https://bondyjudo.fr"
+      }
+    ]
   },
   "en_images": {
     "titre": "Bondy en images",
