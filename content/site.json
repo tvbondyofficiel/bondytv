@@ -1408,11 +1408,11 @@
   },
   "pub_cote": {
     "actif": true,
-    "etiquette": "À la une",
+    "etiquette": "À la une · AS Bondy Judo",
     "titre1": "Athlètes",
     "titre2": "à l'honneur",
     "texte": "Ils font honneur à notre ville. Bondynois, nous sommes fiers d'eux.",
-    "image": "",
+    "image": "/images/athlete-honneur.jpg",
     "date": "",
     "fin": ""
   }
