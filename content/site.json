@@ -1408,15 +1408,15 @@
   },
   "pub_cote": {
     "actif": true,
-    "etiquette": "À la une",
+    "etiquette": "Prochain événement",
     "titre1": "Noël",
     "titre2": "à Bondy",
-    "texte": "Retrouvons-nous pour fêter Noël ensemble.",
+    "texte": "",
     "date": "2026-12-25",
     "fin": "",
     "arbre": true,
     "label": "",
-    "bouton": "Voir l'agenda",
+    "bouton": "",
     "lien": "/agenda.html"
   }
 }
