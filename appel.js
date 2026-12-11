@@ -14,6 +14,22 @@
   var st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
   var box = document.createElement("div"); box.id = "apl"; box.setAttribute("role", "dialog"); box.setAttribute("aria-live", "polite"); document.body.appendChild(box);
 
+
+  // Sonnerie (générée par le navigateur, aucun fichier)
+  var R = { ctx: null, t: null };
+  function bip(f1, f2, dur, vol) {
+    try {
+      var c = R.ctx || (R.ctx = new (window.AudioContext || window.webkitAudioContext)()); if (c.state === "suspended") c.resume();
+      var g = c.createGain(); g.gain.setValueAtTime(0, c.currentTime); g.gain.linearRampToValueAtTime(vol, c.currentTime + 0.03); g.gain.setValueAtTime(vol, c.currentTime + dur - 0.05); g.gain.linearRampToValueAtTime(0, c.currentTime + dur); g.connect(c.destination);
+      [f1, f2].forEach(function (f) { var o = c.createOscillator(); o.type = "sine"; o.frequency.value = f; o.connect(g); o.start(); o.stop(c.currentTime + dur); });
+    } catch (x) {}
+  }
+  function sonner(entrant) {
+    stopSon();
+    var jouer = function () { if (entrant) { bip(880, 1046, 0.35, 0.18); setTimeout(function () { bip(880, 1046, 0.35, 0.18); }, 450); } else bip(440, 480, 1.2, 0.08); };
+    jouer(); R.t = setInterval(jouer, entrant ? 2200 : 3200);
+  }
+  function stopSon() { clearInterval(R.t); R.t = null; }
   var S = { pc: null, local: null, autre: null, nom: "", timer: null, poll: null, t0: 0, occupe: false, offreRecue: null };
   function e(t) { return String(t == null ? "" : t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   function api(b) { return fetch("/api/appel", b ? { method: "POST", credentials: "same-origin", headers: { "Content-Type": "application/json" }, body: JSON.stringify(b) } : { credentials: "same-origin" }).then(function (r) { return r.json().catch(function () { return { error: "x" }; }); }); }
@@ -21,6 +37,7 @@
   var ERR = { regle: "Les appels sont possibles entre un habitant et une association, un commerce ou un auto-entrepreneur.", bloque: "Cette personne ne peut pas recevoir votre appel.", tu_as_bloque: "Vous avez bloqué cette personne.", pas_de_conversation: "Écrivez d'abord un message avant d'appeler.", trop_vite: "Trop d'appels. Réessayez dans une heure.", occupe: "Cette personne est déjà en appel.", non_connecte: "Votre session a expiré. Reconnectez-vous." };
 
   function fin(msg) {
+    stopSon();
     clearInterval(S.poll); clearInterval(S.timer); S.poll = S.timer = null;
     if (S.pc) { try { S.pc.close(); } catch (x) {} }
     if (S.local) S.local.getTracks().forEach(function (t) { t.stop(); });
@@ -82,7 +99,7 @@
       });
     }).then(function (x) {
       if (!x) return; if (x.error) { fin(ERR[x.error] || "L'appel n'a pas pu partir."); return; }
-      carte(a.nom, "Appel en cours…", '<button id="ann">Annuler</button>');
+      carte(a.nom, "Appel en cours…", '<button id="ann">Annuler</button>'); sonner(false);
       document.getElementById("ann").onclick = function () { api({ action: "raccrocher", id: a.id }); fin(""); };
       var n = 0; clearInterval(S.poll);
       S.poll = setInterval(function () {
@@ -90,7 +107,7 @@
         api().then(function (j) {
           var r = j.reponse; if (!r || r.de !== a.id) return;
           if (r.fin) { api({ action: "vu" }); fin(n < 3 ? "La personne n'est pas disponible." : "Appel refusé ou terminé."); return; }
-          if (r.reponse) { clearInterval(S.poll); api({ action: "vu" }); S.pc.setRemoteDescription(r.reponse).then(ecranLive).catch(function () { fin("La connexion n'a pas pu s'établir."); }); }
+          if (r.reponse) { stopSon(); clearInterval(S.poll); api({ action: "vu" }); S.pc.setRemoteDescription(r.reponse).then(ecranLive).catch(function () { fin("La connexion n'a pas pu s'établir."); }); }
         });
       }, 1500);
     }).catch(function (x) { fin(errMedia(x)); });
@@ -100,11 +117,11 @@
   function entrant(c) {
     if (S.occupe) { api({ action: "raccrocher", id: c.de }); return; }
     S.occupe = true; S.autre = c.de; S.nom = c.nom; S.offreRecue = c.offre;
-    carte(c.nom, "vous appelle en vidéo…", '<button id="aref">Refuser</button><button class="g" id="arep">Répondre</button>');
+    carte(c.nom, "vous appelle en vidéo…", '<button id="aref">Refuser</button><button class="g" id="arep">Répondre</button>'); sonner(true);
     var tmo = setTimeout(function () { if (S.occupe && !S.pc) fin(""); }, 50000);
     document.getElementById("aref").onclick = function () { clearTimeout(tmo); api({ action: "raccrocher", id: c.de }); fin(""); };
     document.getElementById("arep").onclick = function () {
-      clearTimeout(tmo); carte(c.nom, "Connexion…", "");
+      clearTimeout(tmo); stopSon(); carte(c.nom, "Connexion…", "");
       media().then(function (flux) {
         S.local = flux; var pc = nouveauPc();
         return pc.setRemoteDescription(S.offreRecue).then(function () { return pc.createAnswer(); }).then(function (r) { return pc.setLocalDescription(r); }).then(function () { return attendreIce(pc); }).then(function () {
