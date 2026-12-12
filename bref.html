@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bondy en bref · Bondy TV Magazine</title>
+<meta name="description" content="La ville de Bondy en vidéos courtes.">
+<link rel="canonical" href="https://www.bondytv.com/bref.html">
+<link rel="icon" href="/images/logo.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@800&family=Barlow:wght@500;700&display=swap">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f7f4ee;color:#12141c;font:500 16px/1.45 Barlow,Arial,sans-serif}
+main{max-width:980px;margin:0 auto;padding:20px 18px 60px;display:flex;flex-direction:column;gap:14px}
+nav{display:flex;gap:18px;font-weight:700;font-size:15px}
+nav a{color:#5f636e;text-decoration:none;padding-bottom:5px;border-bottom:3px solid transparent}
+nav a[aria-current]{color:#12141c;border-color:#b8975a}
+h1{margin:0;font:800 44px/1 "Barlow Condensed",Arial Narrow,sans-serif;text-transform:uppercase}h1 span{color:#8a6d2f}
+p{margin:0;color:#4d505a}
+#l{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(min-width:700px){#l{grid-template-columns:repeat(4,minmax(0,1fr))}}
+#l a{display:block;aspect-ratio:9/16;border-radius:14px;overflow:hidden;background:#ebe5d8}
+#l img{width:100%;height:100%;object-fit:cover;display:block}
+</style>
+<script src="/pages-actives.js" defer></script>
+</head>
+<body>
+<main>
+<nav><a href="/">Accueil</a><a href="/videos.html">Vidéos</a><a href="/bref.html" aria-current="page">Bondy en bref</a></nav>
+<h1>Bondy <span>en bref</span></h1>
+<p>La ville en vidéos courtes. Touchez une image pour la regarder.</p>
+<div id="l"></div>
+</main>
+<script>
+// Les vidéos courtes sont les liens « /shorts/ » de la liste Vidéos du tableau de bord.
+fetch("/content/site.json", { cache: "no-cache" }).then(function (r) { return r.json(); }).then(function (d) {
+  var l = document.getElementById("l");
+  ((d.videos && d.videos.items) || []).forEach(function (v) {
+    var m = /youtube\.com\/shorts\/([\w-]{11})/.exec(v.lien || "");
+    if (!m) return;
+    var a = document.createElement("a"), i = document.createElement("img");
+    a.href = "https://www.youtube.com/shorts/" + m[1]; a.target = "_blank"; a.rel = "noopener";
+    i.src = "https://i.ytimg.com/vi/" + m[1] + "/oar2.jpg"; i.alt = v.titre || "Vidéo courte de Bondy TV"; i.loading = "lazy";
+    i.onerror = function () { i.onerror = null; i.src = "https://i.ytimg.com/vi/" + m[1] + "/hqdefault.jpg"; };
+    a.appendChild(i); l.appendChild(a);
+  });
+  if (!l.children.length) l.textContent = "Aucune vidéo pour le moment.";
+}).catch(function () { document.getElementById("l").textContent = "Cette page n'est pas disponible pour le moment."; });
+</script>
+</body>
+</html>
