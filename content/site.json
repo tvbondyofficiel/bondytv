@@ -873,7 +873,7 @@
     "lien": "https://www.youtube.com/@Bondytvofficiel",
     "bouton": "Voir la chaîne YouTube",
     "items": [
-      {"image": "https://i.ytimg.com/vi/qmY_u0lJAbs/hqdefault.jpg", "titre": "", "legende": "", "lien": "https://www.youtube.com/shorts/qmY_u0lJAbs"},
+      {"image": "https://i.ytimg.com/vi/qmY_u0lJAbs/hqdefault.jpg", "titre": "La parade de Bondy", "legende": "", "lien": "https://www.youtube.com/shorts/qmY_u0lJAbs"},
       {
         "image": "https://i.ytimg.com/vi/tJmhDOgiIEc/hqdefault.jpg",
         "titre": "",
