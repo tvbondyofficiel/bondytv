@@ -677,7 +677,7 @@ html body .bar nav .cpt>summary:hover{background:#12141c;color:#fff!important}
 html body .bar nav .dd-m{border:1px solid #eee4cc!important;border-radius:12px;box-shadow:0 16px 40px rgba(18,20,28,.14)!important;padding:8px!important;min-width:230px}html body .bar nav .dd-m a{border-radius:8px;padding:11px 14px!important}html body .bar nav .dd-m a[aria-current="page"]{background:#f3ead2}
 @media(min-width:1360px){html body .bar nav{gap:6px 20px!important}html body .bar nav>a:not(.cpt),html body .bar nav .dd>summary{font-size:15px!important}}
 </style>
-<style id="pubc-css">.cov-row{display:grid;grid-template-columns:minmax(0,1fr) 210px;gap:10px;align-items:stretch;margin-top:18px}.cov-row:has(#pubc[hidden]){grid-template-columns:minmax(0,1fr)}.cov-row .cov{margin-top:0}.cov::after{display:none!important}.cov-all{position:absolute;inset:0;z-index:2}
+<style id="pubc-css">@media(min-width:861px){html body .cov-row .cov:has(img[src*="numero-2"]) .cov-lines a:first-child{font-size:min(2.5vw,34px) !important}}.cov-row{display:grid;grid-template-columns:minmax(0,1fr) 210px;gap:10px;align-items:stretch;margin-top:18px}.cov-row:has(#pubc[hidden]){grid-template-columns:minmax(0,1fr)}.cov-row .cov{margin-top:0}
 .pubc{position:relative;overflow:hidden;background:#12141c;color:#fff;border-top:4px solid #b8975a;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;text-align:center;padding:22px 16px 0;border-radius:10px}.pubc[hidden]{display:none}
 .pubc .lab{position:absolute;top:10px;right:10px;font:700 9.5px Barlow,Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#a6aab8}
 .pubc .ph{flex:1;min-height:0;width:calc(100% + 32px);margin:14px -16px 0;background-size:170% auto;background-position:48% 80%;background-repeat:no-repeat}.pubc p{padding-bottom:20px}.pubc .k{margin-top:12px;font:700 11px Barlow,Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#b8975a}
@@ -881,7 +881,9 @@ html body .bar nav .dd-m{border:1px solid #eee4cc!important;border-radius:12px;b
     var vcar = "";
     var une = '<div class="head"><div class="logo"><div class="name">Bond<b>y</b></div><div class="side"><div class="tv">TV</div><div class="mag">Magazine</div></div></div><div class="head-mid"><span class="hm-k">Vivre ensemble, mieux</span><b>Ici, la parole est à vous.</b><a class="hs-btn" href="/temoigner.html">Prendre la parole</a></div>' + vcar + '<div class="no1-r"><b>' + esc(d.numero) + '</b><span>Gratuit</span></div></div>';
     var l0 = (c.lignes || [])[0];
-    une += '<div class="cov-row"><div class="cov">' + (c.image ? '<img src="' + esc(c.image) + '" alt="' + esc(c.image_description) + '" fetchpriority="high">' : "") + (l0 ? '<a class="cov-all" href="/article/' + esc(l0.cible) + '" aria-label="' + esc(l0.titre) + '"></a>' : "") + '</div><aside class="pubc" id="pubc" aria-label="Annonce" hidden></aside></div>';
+    une += '<div class="cov-row"><div class="cov">' + (c.image ? '<img src="' + esc(c.image) + '" alt="' + esc(c.image_description) + '" fetchpriority="high">' : "") + '<div class="cov-lines">' + (c.lignes || []).map(function (l) {
+      return '<a href="/article/' + esc(l.cible) + '"' + (l.en_rouge ? ' class="last"' : "") + ">" + esc(l.titre) + (l.sous_titre ? "<small>" + esc(l.sous_titre) + "</small>" : "") + "</a>";
+    }).join("") + '</div></div><aside class="pubc" id="pubc" aria-label="Annonce" hidden></aside></div>';
     $("top").innerHTML = une;
 
     (function () {
