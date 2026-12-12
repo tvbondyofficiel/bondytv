@@ -44,7 +44,7 @@ export async function onRequestPost({ request, env }) {
   }
   const acc = await session(request, env);
   if (!acc) return json({ error: "non_connecte" }, 401);
-  if (acc.role !== "association") return json({ error: "role" }, 403);
+  if (acc.role !== "association" && acc.role !== "commerce") return json({ error: "role" }, 403);
   let b;
   try { b = await request.json(); } catch (e) { return json({ error: "requete" }, 400); }
 

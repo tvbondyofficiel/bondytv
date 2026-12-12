@@ -882,7 +882,7 @@ html body .bar nav .dd-m{border:1px solid #eee4cc!important;border-radius:12px;b
 
     var FB = d.fables_video || {};
     if (document.getElementById("vid")) {
-      document.getElementById("vid").innerHTML = '<div class="ph-head" id="agenda"><h1>Événements <em>de l\'année</em></h1><p>Les rendez-vous des associations bondynoises, mois par mois.</p></div><div class="ag-list" id="ag-l"><p style="text-align:center">Chargement…</p></div>';
+      document.getElementById("vid").innerHTML = '<div class="ph-head" id="agenda"><h1>Événements <em>de l\'année</em></h1><p>Les rendez-vous des associations et des entreprises de Bondy, mois par mois.</p></div><div class="ag-list" id="ag-l"><p style="text-align:center">Chargement…</p></div>';
       fetch("/api/agenda").then(function (r) { return r.json(); }).then(function (j) {
         var a = j.evenements || [], el = document.getElementById("ag-l");
         function fd(x) { return new Date(x + "T12:00:00").toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long", year: "numeric" }); }
