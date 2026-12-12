@@ -724,7 +724,9 @@ html body .bar nav .dd-m{border:1px solid #eee4cc!important;border-radius:12px;b
         $("p-structure-l").textContent = a ? "Votre nom ou le nom de votre activité" : c ? "Nom de votre entreprise" : "Nom de l’association";
         $("p-metier-w").hidden = !a;
       }
-      [].forEach.call(document.querySelectorAll("input[name=pp]"), function (r) { r.addEventListener("change", lab); }); lab();
+      [].forEach.call(document.querySelectorAll("input[name=pp]"), function (r) { r.addEventListener("change", lab); });
+      var qp = (/[?&]profil=(association|commerce|autoentrepreneur)(?:&|$)/.exec(location.search) || [])[1]; if (qp) { var rr = document.querySelector("input[name=pp][value=" + qp + "]"); if (rr) rr.checked = true; }
+      lab();
       var f = $("pform"), st = $("p-status"), bt = $("p-send");
       function say(m, er) { st.textContent = m; st.className = "status" + (er ? " err" : ""); }
       var ER = { majeur: "Le site est réservé aux personnes de 18 ans ou plus.", nom: "Écrivez le nom.", metier: "Écrivez votre métier.", email: "Écrivez une adresse e-mail valide.", tel: "Écrivez un numéro de téléphone valide.", mdp: "Le mot de passe doit avoir 8 caractères au moins.", existe: "Un compte existe déjà avec cet e-mail ou ce numéro. Connectez-vous.", trop_de_tentatives: "Trop d’essais. Réessayez plus tard." };

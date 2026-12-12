@@ -7,7 +7,7 @@
   document.head.appendChild(st);
   function esc(t) { return String(t == null ? "" : t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   function put(html) { var d = document.createElement("details"); d.className = "dd cpt"; d.innerHTML = html; nav.appendChild(d); document.addEventListener("click", function (ev) { if (!d.contains(ev.target)) d.open = false; }); return d; }
-  function out() { put('<summary>Se connecter</summary><div class="dd-m"><a href="/habitant.html">Habitants</a><a href="/habitant.html?espace=pro">Associations, commerces, auto-entrepreneurs</a></div>'); }
+  function out() { put('<summary>Se connecter</summary><div class="dd-m"><a href="/habitant.html">Habitants</a><a href="/habitant.html?espace=pro&amp;type=association">Associations</a><a href="/habitant.html?espace=pro&amp;type=commerce">Commerçants</a><a href="/habitant.html?espace=pro&amp;type=autoentrepreneur">Auto-entrepreneurs</a></div>'); }
   fetch("/api/tribune-elu", { credentials: "same-origin" }).then(function (r) { return r.json(); }).then(function (j) {
     if (!j || !j.connecte) return out();
     var nom = j.structure || j.nom || "Mon compte", role = j.role || "", msg = role === "habitant" || role === "association" || role === "commerce";

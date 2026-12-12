@@ -348,11 +348,12 @@ window.DASHOFF=function(){document.body.classList.remove("dash");$("dash").hidde
   lc.textContent="Votre code reçu par e-mail";ic.required=true;gb.textContent="Déposer mon annonce";document.getElementById("lg-lead").textContent="Entrez votre e-mail et votre code, puis déposez votre annonce.";
   window.VGSTEP(1);gc.textContent="Pas de code ? Recevoir mon code par e-mail";gc.className="l";gc.style.cssText="background:none;border:0;padding:6px 0;text-decoration:underline;font-weight:600;cursor:pointer;color:inherit;font-size:16px";
   fetch("/api/videgrenier").then(function(r){return r.json()}).then(function(j){if(!j||!j.auto){lc.style.display=ic.style.display=gb.style.display="";gc.style.display="none";ic.required=true;document.getElementById("lg-lead").textContent="Entrez votre identifiant et le code reçu par téléphone.";document.querySelector('label[for="id"]').textContent="Identifiant";window.VGSTEP=function(){}}}).catch(function(){})}
- else if(pro){document.title="Espace commerçants, associations et auto-entrepreneurs · Bondy TV Magazine";
-  document.getElementById("lg-h1").innerHTML="Espace <em>commerçants, associations et auto-entrepreneurs</em>";
+ else if(pro){var TY=(/[?&]type=(association|commerce|autoentrepreneur)(?:&|$)/.exec(location.search)||[])[1],TN={association:["Espace","associations","associations"],commerce:["Espace","commerçants","commerçants"],autoentrepreneur:["Espace","auto-entrepreneurs","auto-entrepreneurs"]}[TY]||["Espace","commerçants, associations et auto-entrepreneurs","commerçants, associations et auto-entrepreneurs"];
+  document.title=TN[0]+" "+TN[1]+" · Bondy TV Magazine";
+  document.getElementById("lg-h1").innerHTML=TN[0]+" <em>"+TN[1]+"</em>";
   document.querySelector('label[for="id"]').textContent="E-mail ou téléphone";document.getElementById("id").placeholder="contact@exemple.fr";document.querySelector('label[for="code"]').textContent="Mot de passe";document.getElementById("code").placeholder="";document.getElementById("code").autocapitalize="none";
   document.getElementById("lg-lead").textContent="Connectez-vous avec votre e-mail (ou votre numéro de téléphone) et votre mot de passe, pour publier votre agenda, vos annonces et vos affiches.";
-  document.getElementById("lg-box").innerHTML='<p>Pas encore de compte ? <a href="/pro.html#pform" style="color:inherit;font-weight:700;text-decoration:underline">Créez-le en une minute</a>.</p>';
+  document.getElementById("lg-box").innerHTML='<p>Pas encore de compte ? <a href="/pro.html'+(TY?'?profil='+TY:'')+'#pform" style="color:inherit;font-weight:700;text-decoration:underline">Créez-le en une minute</a>.</p>';
   var b=document.getElementById("back");b.href="/pro.html";b.textContent="← Commerçants, associations et auto-entrepreneurs"}
  else{document.title="Écrire un article · Bondy TV Magazine";var b2=document.getElementById("back");b2.href="/habitants.html";b2.textContent="← Espace habitants"}})();
 
