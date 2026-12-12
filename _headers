@@ -21,3 +21,7 @@
 
 /magazine/*.pdf
   Cache-Control: no-cache
+
+/mes-ventes.html
+  X-Robots-Tag: noindex, nofollow
+  Cache-Control: no-store

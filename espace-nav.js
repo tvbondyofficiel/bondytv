@@ -13,6 +13,7 @@
     var h = link("/", "← Accueil", false);
     if (on) {
       h += link(esp, "Mon espace", p === "/habitant");
+      if (role === "association" || role === "commerce") h += link("/mes-ventes.html", "Mes ventes", p === "/mes-ventes");
       if (msg) h += link("/messagerie.html", 'Messages<span class="nb" id="en-nl" hidden></span>', p === "/messagerie") + link("/profil.html", "Mon profil", own);
     }
     h += link("/annuaire.html", "Annuaire", false);

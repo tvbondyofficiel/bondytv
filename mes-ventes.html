@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mon espace de vente · Bondy TV Magazine</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/images/logo.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Barlow:wght@500;600;700&display=swap">
+<style>
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:#f7f4ee;color:#12141c;font:500 16px/1.45 Barlow,Arial,sans-serif}
+main{max-width:640px;margin:0 auto;padding:10px 18px 60px;display:flex;flex-direction:column;gap:14px}
+h1{margin:0;font:800 38px/1 "Barlow Condensed",Arial Narrow,sans-serif;text-transform:uppercase}
+a{color:#12141c}
+.btn{display:flex;align-items:center;justify-content:center;min-height:48px;border:0;border-radius:999px;background:#12141c;color:#fff;font:700 16px Barlow,Arial,sans-serif;cursor:pointer;width:100%}
+.barre{height:8px;border-radius:9px;background:#e4dcc8}.barre i{display:block;height:8px;border-radius:9px;background:#b8975a;width:0}
+.carte{background:#fff;border-radius:14px;padding:10px;display:flex;gap:12px;align-items:center}
+.carte .ph{width:80px;height:80px;flex:none;border-radius:10px;background:#ebe5d8;object-fit:cover}
+.prix{font-weight:700;color:#6f5724}.etat{font-size:13px;color:#5f636e}
+.lien{background:none;border:0;padding:8px 10px 0 0;font:700 14px Barlow,Arial,sans-serif;text-decoration:underline;cursor:pointer;color:#12141c}
+form{display:flex;flex-direction:column;gap:12px}
+label{display:flex;flex-direction:column;gap:5px;font-weight:700;font-size:14px}
+input,select,textarea{font:500 16px Barlow,Arial,sans-serif;border:1px solid #d8cfb9;border-radius:10px;padding:11px 12px;background:#fff;color:#12141c;width:100%}
+#msg{margin:0;font-weight:600}
+</style>
+</head>
+<body>
+<nav id="en"></nav>
+<main>
+<h1>Mon espace de vente</h1>
+<p id="info">Chargement…</p>
+<div id="liste-zone" hidden>
+  <div style="display:flex;flex-direction:column;gap:14px">
+    <div><strong id="compte"></strong><div class="barre"><i id="jauge"></i></div></div>
+    <button type="button" class="btn" id="nouveau">Créer une annonce</button>
+    <p id="msg" role="status"></p>
+    <div id="liste" style="display:flex;flex-direction:column;gap:12px"></div>
+    <p class="etat">Les acheteurs vous écrivent par la messagerie. Une annonce reste en ligne 60 jours.</p>
+  </div>
+</div>
+<form id="f" hidden novalidate>
+  <button type="button" class="lien" id="retour" style="align-self:flex-start">Retour à mes ventes</button>
+  <label>Photos (3 maximum)<input type="file" id="photos" accept="image/*" multiple></label>
+  <label>Titre<input id="titre" maxlength="100" placeholder="Ce que vous vendez"></label>
+  <label>Prix en euros<input id="prix" inputmode="decimal" maxlength="9" placeholder="0"></label>
+  <label>Catégorie<select id="categorie"><option>Maison</option><option>Vêtements</option><option>Enfants</option><option>Multimédia</option><option>Services</option><option>Autre</option></select></label>
+  <label>Description (20 caractères au moins)<textarea id="texte" rows="4" maxlength="800" placeholder="État, taille, lieu de remise"></textarea></label>
+  <label>Quartier (facultatif)<input id="quartier" maxlength="60"></label>
+  <button type="submit" class="btn" id="envoyer">Publier l'annonce</button>
+  <p id="err" role="alert" style="margin:0;font-weight:600"></p>
+</form>
+</main>
+<script src="/espace-nav.js"></script>
+<script>
+(function () {
+  var $ = function (i) { return document.getElementById(i); }, L = [], edit = null, MAX = 20;
+  var E = { titre: "Écrivez un titre (4 caractères au moins).", prix: "Indiquez un prix en chiffres, par exemple 25.", texte: "Écrivez au moins 20 caractères de description.", trop: "Vous avez déjà 20 annonces : retirez-en une.", photo: "Une photo n'a pas été acceptée.", non_connecte: "Reconnectez-vous.", role: "Cet espace est réservé aux auto-entrepreneurs, associations et entreprises.", introuvable: "Cette annonce n'est plus modifiable." };
+  function e(t) { return String(t == null ? "" : t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function api(body) { return fetch("/api/besoins", { method: "POST", credentials: "same-origin", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) }).then(function (r) { return r.json(); }); }
+  function vue(form) { $("f").hidden = !form; $("liste-zone").hidden = form; window.scrollTo(0, 0); }
+  function charger() {
+    return fetch("/api/besoins?moi=1", { credentials: "same-origin", cache: "no-store" }).then(function (r) { return r.json(); }).then(function (j) {
+      L = (j.besoins || []).filter(function (b) { return b.type === "Je vends"; });
+      var n = L.filter(function (b) { return b.statut !== "retire"; }).length;
+      $("compte").textContent = n + (n > 1 ? " annonces sur " : " annonce sur ") + MAX; $("jauge").style.width = Math.min(100, n / MAX * 100) + "%";
+      $("liste").innerHTML = L.map(function (b, i) {
+        var img = b.photos ? '<img class="ph" alt="" src="/api/besoins?photo=' + encodeURIComponent(b.id) + "&n=0&v=" + b.v + '">' : '<div class="ph"></div>';
+        var etat = b.statut === "publie" ? "En ligne" : b.statut === "retire" ? "Retirée par Bondy TV" : "En vérification";
+        return '<div class="carte">' + img + '<div><strong>' + e(b.titre) + '</strong><div class="prix">' + e(b.prix) + ' €</div><div class="etat">' + etat + '</div>' + (b.statut !== "retire" ? '<button type="button" class="lien" data-m="' + i + '">Modifier</button>' : "") + '<button type="button" class="lien" data-s="' + i + '">Supprimer</button></div></div>';
+      }).join("");
+    });
+  }
+  function ouvrir(b) {
+    edit = b; $("f").reset(); $("err").textContent = "";
+    if (b) { $("titre").value = b.titre; $("prix").value = b.prix; $("categorie").value = b.metier; $("texte").value = b.texte; $("quartier").value = b.quartier; }
+    $("envoyer").textContent = b ? "Enregistrer" : "Publier l'annonce"; vue(true);
+  }
+  // Photo réduite à 1200 px avant l'envoi.
+  function reduire(f) {
+    return new Promise(function (ok, ko) {
+      var im = new Image(), u = URL.createObjectURL(f);
+      im.onload = function () { var k = Math.min(1, 1200 / Math.max(im.width, im.height)), c = document.createElement("canvas"); c.width = Math.round(im.width * k); c.height = Math.round(im.height * k); var x = c.getContext("2d"); x.fillStyle = "#fff"; x.fillRect(0, 0, c.width, c.height); x.drawImage(im, 0, 0, c.width, c.height); URL.revokeObjectURL(u); ok(c.toDataURL("image/jpeg", 0.8)); };
+      im.onerror = ko; im.src = u;
+    });
+  }
+  $("nouveau").onclick = function () { $("msg").textContent = ""; ouvrir(null); };
+  $("retour").onclick = function () { vue(false); };
+  $("liste").onclick = function (ev) {
+    var m = ev.target.getAttribute("data-m"), s = ev.target.getAttribute("data-s");
+    if (m !== null) ouvrir(L[m]);
+    if (s !== null && confirm("Supprimer cette annonce ?")) api({ action: "supprimer", cle: L[s].cle }).then(charger);
+  };
+  $("f").onsubmit = function (ev) {
+    ev.preventDefault();
+    var files = Array.prototype.slice.call($("photos").files);
+    if (files.length > 3) { $("err").textContent = "3 photos maximum."; return; }
+    $("envoyer").disabled = true; $("err").textContent = "Envoi en cours…";
+    Promise.all(files.map(reduire)).then(function (ph) {
+      return api({ action: edit ? "modifier" : "ajouter", cle: edit ? edit.cle : undefined, type: "Je vends", titre: $("titre").value, prix: $("prix").value.trim(), categorie: $("categorie").value, texte: $("texte").value, quartier: $("quartier").value, photos: ph });
+    }).then(function (j) {
+      $("envoyer").disabled = false;
+      if (!j.ok) { $("err").textContent = E[j.error] || "L'envoi n'a pas marché."; return; }
+      $("msg").textContent = j.publie ? "Votre annonce est publiée." : "Votre annonce sera relue avant d'être publiée.";
+      vue(false); charger();
+    }).catch(function () { $("envoyer").disabled = false; $("err").textContent = "L'envoi n'a pas marché (photo illisible ou connexion)."; });
+  };
+  fetch("/api/tribune-elu", { credentials: "same-origin" }).then(function (r) { return r.json(); }).then(function (j) {
+    if (!j.connecte) { $("info").innerHTML = '<a href="/habitant.html?espace=pro">Connectez-vous</a> pour ouvrir votre espace de vente.'; return; }
+    if (j.role !== "association" && j.role !== "commerce") { $("info").textContent = E.role; return; }
+    $("info").hidden = true; $("liste-zone").hidden = false; charger();
+  }).catch(function () { $("info").textContent = "Cette page n'est pas disponible pour le moment."; });
+})();
+</script>
+</body>
+</html>
