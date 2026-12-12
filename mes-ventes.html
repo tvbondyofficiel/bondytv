@@ -1175,8 +1175,8 @@ if(window.matchMedia&&matchMedia("(hover:hover)").matches){var t;d.addEventListe
 <script src="/espace-nav.js"></script>
 <script>
 (function () {
-  var $ = function (i) { return document.getElementById(i); }, L = [], edit = null, MAX = 20;
-  var E = { titre: "Écrivez un titre (4 caractères au moins).", prix: "Indiquez un prix en chiffres, par exemple 25.", texte: "Écrivez au moins 20 caractères de description.", trop: "Vous avez déjà 20 annonces : retirez-en une.", photo: "Une photo n'a pas été acceptée.", non_connecte: "Reconnectez-vous.", role: "Cet espace est réservé aux auto-entrepreneurs, associations et entreprises.", introuvable: "Cette annonce n'est plus modifiable." };
+  var $ = function (i) { return document.getElementById(i); }, L = [], edit = null, MAX = 10;
+  var E = { titre: "Écrivez un titre (4 caractères au moins).", prix: "Indiquez un prix en chiffres, par exemple 25.", texte: "Écrivez au moins 20 caractères de description.", trop: "Vous avez déjà 10 annonces : retirez-en une.", photo: "Une photo n'a pas été acceptée.", non_connecte: "Reconnectez-vous.", role: "Cet espace est réservé aux auto-entrepreneurs, associations et entreprises.", introuvable: "Cette annonce n'est plus modifiable." };
   function e(t) { return String(t == null ? "" : t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   function api(body) { return fetch("/api/besoins", { method: "POST", credentials: "same-origin", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) }).then(function (r) { return r.json(); }); }
   function vue(form) { $("f").hidden = !form; $("liste-zone").hidden = form; window.scrollTo(0, 0); }

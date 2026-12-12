@@ -8,7 +8,7 @@ const ROLES = ["habitant", "association", "commerce"];
 const TYPES = ["Je cherche", "Je propose"];
 const MAX_ACTIFS = 5, JOURS = 60;
 // Espace de vente : réservé aux auto-entrepreneurs, entreprises et associations.
-const VENTE = "Je vends", VENDEURS = ["association", "commerce"], MAX_VENTES = 20, MAX_PHOTOS = 3, MAX_PHOTO = 700 * 1024;
+const VENTE = "Je vends", VENDEURS = ["association", "commerce"], MAX_VENTES = 10, MAX_PHOTOS = 3, MAX_PHOTO = 700 * 1024;
 const duree = () => ({ expirationTtl: 60 * 60 * 24 * JOURS });
 // Photos envoyées en « data:image/… » ; null si l'une d'elles est refusée.
 function lirePhotos(liste) {
