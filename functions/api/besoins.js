@@ -7,8 +7,8 @@ import { json, session, sameOrigin, cleanLine, clean, listPrefix, newToken, modA
 const ROLES = ["habitant", "association", "commerce"];
 const TYPES = ["Je cherche", "Je propose"];
 const MAX_ACTIFS = 5, JOURS = 60;
-// Espace de vente : réservé aux auto-entrepreneurs, entreprises et associations.
-const VENTE = "Je vends", VENDEURS = ["association", "commerce"], MAX_VENTES = 10, MAX_PHOTOS = 3, MAX_PHOTO = 700 * 1024;
+// Espace de vente : ouvert à tous les comptes. Les ventes ne sont visibles que par les Bondynois connectés.
+const VENTE = "Je vends", VENDEURS = ["habitant", "association", "commerce"], MAX_VENTES = 10, MAX_PHOTOS = 3, MAX_PHOTO = 700 * 1024;
 const duree = () => ({ expirationTtl: 60 * 60 * 24 * JOURS });
 // Photos envoyées en « data:image/… » ; null si l'une d'elles est refusée.
 function lirePhotos(liste) {
@@ -27,15 +27,18 @@ const nomDe = (a) => (a.role === "habitant" ? abrege(a.nom) : a.structure || a.n
 const typeDe = (a) => (a.role === "habitant" ? "Habitant" : a.role === "association" ? "Association" : a.type === "autoentrepreneur" ? "Auto-entrepreneur" : "Entreprise");
 const pub = (b) => ({ cle: b.cle, id: b.id, type: b.type, titre: b.titre, texte: b.texte, metier: b.metier || "", quartier: b.quartier || "", auteur: b.auteur, auteurType: b.auteurType === "Commerce" ? "Entreprise" : b.auteurType, auteurId: b.auteurId, ts: b.ts, statut: b.statut || "attente", alertes: b.alertes || [], prix: b.prix || "", photos: b.photos || 0, v: b.v || 0 });
 
+const membre = async (request, env) => { const a = await session(request, env); return !!a && ROLES.includes(a.role); };
+
 export async function onRequestGet({ request, env }) {
   if (!env.VOTES) return json({ besoins: [] }, 200, { "Cache-Control": "public, max-age=60" });
   const url = new URL(request.url);
   const photo = url.searchParams.get("photo");
   if (photo !== null) {
     const n = Number(url.searchParams.get("n") || 0);
+    if (!(await membre(request, env))) return new Response("Réservé aux Bondynois connectés", { status: 401 });
     const d = /^[a-z0-9-]+$/i.test(photo) && n >= 0 && n < MAX_PHOTOS ? await env.VOTES.get("bsi:" + photo + ":" + n, "arrayBuffer") : null;
     if (!d) return new Response("Introuvable", { status: 404 });
-    return new Response(d, { headers: { "Content-Type": typeFichier(new Uint8Array(d), false) || "image/jpeg", "Cache-Control": "public, max-age=300", "X-Content-Type-Options": "nosniff" } });
+    return new Response(d, { headers: { "Content-Type": typeFichier(new Uint8Array(d), false) || "image/jpeg", "Cache-Control": "private, max-age=300", "X-Content-Type-Options": "nosniff" } });
   }
   if (url.searchParams.get("admin") === "1") {
     if (!modAllowed(request, env)) return json({ error: "refuse" }, 401);
@@ -46,10 +49,11 @@ export async function onRequestGet({ request, env }) {
     if (!me) return json({ error: "non_connecte" }, 401);
     return json({ besoins: (await listPrefix(env, "bs:")).filter((b) => b.auteurId === me.id).sort((a, b) => b.ts - a.ts).map(pub) }, 200, { "Cache-Control": "no-store" });
   }
-  const tous = (await listPrefix(env, "bs:")).filter((b) => b.statut === "publie").sort((a, b) => b.ts - a.ts).slice(0, 200);
+  const connecte = await membre(request, env);
+  const tous = (await listPrefix(env, "bs:")).filter((b) => b.statut === "publie" && (connecte || b.type !== VENTE)).sort((a, b) => b.ts - a.ts).slice(0, 200);
   const ids = [...new Set(tous.map((x) => x.auteurId))], ver = {};
   await Promise.all(ids.map(async (id) => { const a = await env.VOTES.get("ta:" + id, "json"); ver[id] = !!(a && a.valide && a.role !== "habitant"); }));
-  return json({ besoins: tous.map((x) => Object.assign(pub(x), { verifie: !!ver[x.auteurId] })) }, 200, { "Cache-Control": "public, max-age=60" });
+  return json({ besoins: tous.map((x) => Object.assign(pub(x), { verifie: !!ver[x.auteurId] })) }, 200, { "Cache-Control": "private, no-store" });
 }
 
 export async function onRequestPost({ request, env }) {

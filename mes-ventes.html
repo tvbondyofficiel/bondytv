@@ -735,7 +735,7 @@ html body .bar nav .dd-m{border:1px solid #eee4cc!important;border-radius:12px;b
     </nav>
   </div>
 
-  <section id="ventes"><nav id="en"></nav><div class="ph-head"><h1 style="text-align:center">Mon espace <em>de vente</em></h1></div><div class="hs-inv bs-ban" style="--bgi:url(/images/marche-bondy-etals.jpg)"><div><h2>Vendez à Bondy</h2><p>Auto-entrepreneurs, associations et entreprises : présentez vos articles aux Bondynois.</p></div></div><div class="zone"><p id="info">Chargement…</p>
+  <section id="ventes"><nav id="en"></nav><div class="ph-head"><h1 style="text-align:center">Mon espace <em>de vente</em></h1></div><div class="hs-inv bs-ban" style="--bgi:url(/images/marche-bondy-etals.jpg)"><div><h2>Vendez à Bondy</h2><p>Vous voulez vendre quelque chose ? Présentez vos articles. Seuls les Bondynois connectés les voient.</p></div></div><div class="zone"><p id="info">Chargement…</p>
 <div id="liste-zone" hidden>
   <div style="display:flex;flex-direction:column;gap:14px">
     <div><strong id="compte"></strong><div class="barre"><i id="jauge"></i></div></div>
@@ -1176,7 +1176,7 @@ if(window.matchMedia&&matchMedia("(hover:hover)").matches){var t;d.addEventListe
 <script>
 (function () {
   var $ = function (i) { return document.getElementById(i); }, L = [], edit = null, MAX = 10;
-  var E = { titre: "Écrivez un titre (4 caractères au moins).", prix: "Indiquez un prix en chiffres, par exemple 25.", texte: "Écrivez au moins 20 caractères de description.", trop: "Vous avez déjà 10 annonces : retirez-en une.", photo: "Une photo n'a pas été acceptée.", non_connecte: "Reconnectez-vous.", role: "Cet espace est réservé aux auto-entrepreneurs, associations et entreprises.", introuvable: "Cette annonce n'est plus modifiable." };
+  var E = { titre: "Écrivez un titre (4 caractères au moins).", prix: "Indiquez un prix en chiffres, par exemple 25.", texte: "Écrivez au moins 20 caractères de description.", trop: "Vous avez déjà 10 annonces : retirez-en une.", photo: "Une photo n'a pas été acceptée.", non_connecte: "Reconnectez-vous.", role: "Connectez-vous à votre espace pour vendre.", introuvable: "Cette annonce n'est plus modifiable." };
   function e(t) { return String(t == null ? "" : t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   function api(body) { return fetch("/api/besoins", { method: "POST", credentials: "same-origin", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) }).then(function (r) { return r.json(); }); }
   function vue(form) { $("f").hidden = !form; $("liste-zone").hidden = form; window.scrollTo(0, 0); }
@@ -1228,7 +1228,7 @@ if(window.matchMedia&&matchMedia("(hover:hover)").matches){var t;d.addEventListe
   };
   fetch("/api/tribune-elu", { credentials: "same-origin" }).then(function (r) { return r.json(); }).then(function (j) {
     if (!j.connecte) { $("info").innerHTML = '<a href="/habitant.html?espace=pro">Connectez-vous</a> pour ouvrir votre espace de vente.'; return; }
-    if (j.role !== "association" && j.role !== "commerce") { $("info").textContent = E.role; return; }
+    if (["habitant", "association", "commerce"].indexOf(j.role) < 0) { $("info").textContent = E.role; return; }
     $("info").hidden = true; $("liste-zone").hidden = false; charger();
   }).catch(function () { $("info").textContent = "Cette page n'est pas disponible pour le moment."; });
 })();
