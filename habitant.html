@@ -108,7 +108,7 @@ button:disabled{opacity:.6;cursor:wait}
 <p class="dk-eye">Espace ouvert aux Bondinois</p>
 <h1 class="dk-h1">Bonjour, <em id="dk-nom"></em></h1>
 <p class="dk-badge">Tout est relu par Bondy TV avant publication</p>
-<div id="dk-guide" hidden style="max-width:360px;margin:14px 0 18px"><p style="margin:0 0 8px;font-weight:800">Comment utiliser votre espace (vidéo d'une minute)</p><video controls playsinline preload="none" poster="/images/guide-entrepreneur.jpg" style="display:block;width:100%;border-radius:16px;background:#12141c" src="/images/guide-entrepreneur.mp4?v=2"></video></div>
+<div id="dk-guide" hidden style="max-width:360px;margin:14px 0 18px"><p style="margin:0 0 8px;font-weight:800">Comment utiliser votre espace (vidéo d'une minute)</p><video controls playsinline preload="none" poster="/images/guide-entrepreneur.jpg?v=3" style="display:block;width:100%;border-radius:16px;background:#12141c" src="/images/guide-entrepreneur.mp4?v=3"></video></div>
 <div class="dk-acts">
 <a href="#dk-cal" class="dk-act a1" id="dk-a-cal"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M12 14v4M10 16h4"/></svg></span><span><b>Ajouter un événement</b>Cochez le jour</span></a>
 <a href="#dk-pub" class="dk-act a2"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></svg></span><span><b>Publier ma pub</b>Envoyez votre affiche</span></a>
@@ -329,7 +329,7 @@ $("dk-mine").addEventListener("click",function(ev){var id=ev.target.getAttribute
 function nonlus(){fetch("/api/messages",{credentials:"same-origin"}).then(function(r){return r.json()}).then(function(j){var n=j&&j.nonlus||0,el=$("dk-nl");if(el){el.hidden=!n;el.textContent=n}}).catch(function(){})}
 window.DASH=function(d){nonlus();var bk=document.getElementById("back");if(bk){bk.href="/profil.html";bk.textContent=d.structure||d.nom||"Mon espace"}ASSO=d.role==="association"||d.role==="commerce";document.body.classList.add("dash");$("dash").hidden=false;
  $("dk-nom").textContent=d.nom||"";$("dk-struct").textContent=d.structure||d.nom||"Mon espace";$("dk-av").textContent=((d.structure||d.nom||"B").trim().charAt(0)||"B").toUpperCase();
- $("dk-guide").hidden=d.role!=="commerce";
+ $("dk-guide").hidden=d.role!=="commerce"&&d.role!=="association";
  $("dk-cal").hidden=!ASSO;$("dk-n-cal").hidden=!ASSO;$("dk-a-cal").hidden=!ASSO;
  draw();render(d.tribunes,[]);if(ASSO)mine()};
 window.DASHOFF=function(){document.body.classList.remove("dash");$("dash").hidden=true};
