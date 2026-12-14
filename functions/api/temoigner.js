@@ -1,7 +1,7 @@
 // Page « Témoigner ou proposer » : message avec pièce jointe facultative (photo ou PDF).
 // Les messages et fichiers sont lus seulement par Mohammed (page de modération), jamais publics.
 import { contientInjure } from "../_lib/insultes.js";
-import { json, clean, cleanLine, normTel, validLink, sameOrigin, limit } from "../_lib/tribune.js";
+import { json, clean, cleanLine, normTel, validLink, sameOrigin, limit, session } from "../_lib/tribune.js";
 
 const MAX_PIECE = 8 * 1024 * 1024;
 const MAX_AUDIO = 4 * 1024 * 1024;
@@ -26,13 +26,17 @@ export async function onRequestPost({ request, env }) {
   try { f = await request.formData(); } catch (e) { return json({ error: "requete" }, 400); }
   if (f.get("botcheck")) return json({ ok: true });
   if (!(await limit(env, request, "message", 8, 3600))) return json({ error: "trop_de_tentatives" }, 429);
-  const nom = cleanLine(f.get("nom"), 80), tel = normTel(f.get("telephone")), adresse = cleanLine(f.get("adresse"), 120);
+  // « Bondy raconte » : il faut un compte ; le nom et le téléphone viennent du compte.
+  const bondyRaconte = /\/(temoigner|ecrire)(\.html)?$/.test((request.headers.get("Referer") || "").split(/[?#]/)[0]);
+  const acc = bondyRaconte ? await session(request, env) : null;
+  if (bondyRaconte && !acc) return json({ error: "non_connecte" }, 401);
+  const nom = cleanLine(acc ? acc.structure || acc.nom : f.get("nom"), 80), tel = acc ? acc.tel || "" : normTel(f.get("telephone")), adresse = cleanLine(f.get("adresse"), 120);
   const fileA = f.get("piece");
   const aAudio = !!(fileA && typeof fileA !== "string" && fileA.size && /^(audio|video)\//.test(fileA.type || ""));
   const message = clean(f.get("message"), 5000) || (aAudio ? (/^video\//.test(fileA.type || "") ? "Témoignage vidéo" : "Témoignage audio") : ""), lien = validLink(f.get("lien"));
   const type = TYPES.indexOf(String(f.get("type"))) >= 0 ? String(f.get("type")) : "Un témoignage";
-  if (nom.length < 3 || nom.indexOf(" ") < 0) return json({ error: "nom" }, 400);
-  if (!tel) return json({ error: "tel" }, 400);
+  if (!acc && (nom.length < 3 || nom.indexOf(" ") < 0)) return json({ error: "nom" }, 400);
+  if (!acc && !tel) return json({ error: "tel" }, 400);
   if (message.length < 5) return json({ error: "message" }, 400);
   if (contientInjure(message)) return json({ error: "injure" }, 400);
   if (lien === null) return json({ error: "lien" }, 400);

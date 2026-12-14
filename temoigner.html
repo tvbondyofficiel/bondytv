@@ -579,9 +579,43 @@ html body .bar nav .dd-m{border:1px solid #eee4cc!important;border-radius:12px;b
   <section class="temoigner" id="temoigner">
     <h1 class="sec-title" id="temoigner-titre"></h1>
     <p class="intro" id="temoigner-intro"></p>
-    <div class="hs-inv" style="--bgi:url(/images/sommaire-parc.jpg)"><div><h2>Racontez-nous votre histoire</h2><p>Un témoignage, une vidéo, une photo, une idée de sujet : dites-nous comment vous voyez le nouveau visage de Bondy.</p></div><a class="hs-btn" href="/ecrire.html">Écrivez-nous</a></div>
+    <style>#br-compte[hidden]{display:none!important}</style>
+    <div class="tform" id="br-compte" hidden>
+<h2 style="margin:0;font:700 28px/1.05 var(--display,inherit);text-transform:uppercase">Racontez votre histoire</h2>
+<p style="margin:0">Ouvrez votre compte, puis écrivez directement ici.</p>
+<a href="/habitant.html?retour=temoigner" style="align-self:flex-start;background:#b8975a;color:#12141c;font-weight:700;text-transform:uppercase;letter-spacing:.1em;text-decoration:none;padding:14px 22px;border-radius:6px">Créer mon compte</a>
+<a href="/habitant.html?retour=temoigner" style="color:inherit;font-weight:700">J'ai déjà un compte</a>
+</div>
+    <form action="https://api.web3forms.com/submit" class="tform" id="tform" method="POST" hidden style="display:none">
+<h2 style="margin:0;font:700 28px/1.05 var(--display,inherit);text-transform:uppercase">Racontez votre histoire</h2>
+<input name="access_key" type="hidden" value="a10cef59-fca0-479e-81ab-13a661ab12b5"/>
+<input name="subject" type="hidden" value="Nouveau message depuis Bondy TV Magazine"/>
+<input name="from_name" type="hidden" value="Bondy TV Magazine"/>
+<p aria-hidden="true" class="hp"><label>Ne pas remplir <input autocomplete="off" name="botcheck" tabindex="-1" type="checkbox"/></label></p>
+<input type="hidden" name="nom" id="f-nom"><input type="hidden" name="telephone" id="f-contact">
+<div class="fld"><label for="f-msg">Votre histoire</label><textarea rows="7" style="min-height:170px!important" id="f-msg" name="message" required=""></textarea></div>
+<details class="moreinfo"><summary>Ajouter une photo, une vidéo ou votre adresse (facultatif)</summary>
+<div class="fld">
+<label for="f-type">Vous voulez nous envoyer</label>
+<select id="f-type" name="type">
+<option>Un témoignage</option>
+<option>Une vidéo</option>
+<option>Mon point de vue (vidéo d'1 min 10 maximum)</option>
+<option>Une photo</option>
+<option>Une idée de sujet</option>
+<option>Ce qui doit changer à Bondy</option>
+</select>
+</div>
+<div class="fld"><label for="f-piece">Votre fichier <span class="opt">(facultatif : photo, PDF, audio ou vidéo, 8 Mo au maximum)</span></label><input accept=".pdf,.jpg,.jpeg,.png,image/jpeg,image/png,application/pdf" id="f-piece" name="piece" type="file"/></div>
+<div class="fld"><label for="f-lien">Lien de votre vidéo <span class="opt">(facultatif : YouTube, Instagram, TikTok… 2 minutes au maximum)</span></label><input id="f-lien" name="lien" type="url" inputmode="url" placeholder="https://"/></div>
+<div class="fld"><label for="f-adresse">Votre adresse à Bondy</label><input autocomplete="street-address" id="f-adresse" name="adresse" placeholder="Numéro, rue" type="text"/></div>
+<p class="hint">Votre adresse n'est jamais publiée.</p>
+</details>
+<label class="check" for="f-ok"><input id="f-ok" name="accord" required="" type="checkbox" value="oui"/><span>J'accepte que Bondy TV puisse publier mon histoire dans le magazine. Je peux demander son retrait à tout moment.</span></label>
+<button class="send" id="f-send" type="submit">Envoyer</button>
+<p aria-live="polite" class="status" id="f-status" role="status"></p>
+</form>
     <div id="paroles-pub"></div>
-    <div class="hs-inv" style="--bgi:url(/images/coeur-canal.jpg)"><div><h2>Vous habitez Bondy ? Parlez.</h2><p>Une idée, un coup de gueule, un coup de cœur : chaque habitant peut s'exprimer. Gratuit.</p></div><a class="hs-btn" href="/habitant.html">Créer mon compte</a></div>
     <div id="pubtri" hidden></div>
       </section>
   <footer id="pied"></footer>
@@ -817,9 +851,9 @@ html body .bar nav .dd-m{border:1px solid #eee4cc!important;border-radius:12px;b
   form.addEventListener("submit", function (e) {
     e.preventDefault();
     var nm = (document.getElementById("f-nom").value || "").trim(), tl = (document.getElementById("f-contact").value || "").replace(/\D/g, ""), ad = (document.getElementById("f-adresse").value || "").trim();
-    if (nm.length < 3 || nm.indexOf(" ") < 0) { say("Écrivez votre prénom et votre nom.", true); return; }
-    if (tl.length < 9) { say("Le numéro de téléphone est obligatoire.", true); return; }
-    if (ad.length < 5) { say("L'adresse est obligatoire.", true); return; }
+    
+    
+    
     var pf = document.getElementById("f-piece").files[0];
     if (pf && pf.size > 8 * 1024 * 1024) { say("Le fichier est trop lourd (8 Mo au maximum).", true); return; }
     send.disabled = true; say("Envoi en cours...", false);
@@ -830,7 +864,7 @@ html body .bar nav .dd-m{border:1px solid #eee4cc!important;border-radius:12px;b
       .then(function (r) {
         if (!r.ok) { say(ER[r.error] || "L'envoi n'a pas marché. Écrivez-nous à tvbondy@gmail.com.", true); return; }
         try { var m = new FormData(form); m.delete("piece"); m.set("page_origine", "Page : Bondy raconte"); m.set("piece_jointe", pf ? "OUI : " + pf.name + " (" + Math.round(pf.size / 1024) + " Ko). À voir dans la page de modération : https://www.bondytv.com/tribune-admin.html" : "Non"); fetch("https://api.web3forms.com/submit", { method: "POST", body: m }).catch(function () {}); } catch (x) {}
-        form.reset(); say("Merci ! Votre message est bien envoyé. Nous vous répondrons vite.", false);
+        var kn = document.getElementById("f-nom").value, kt = document.getElementById("f-contact").value; form.reset(); document.getElementById("f-nom").value = kn; document.getElementById("f-contact").value = kt; say("Merci ! Votre histoire est envoyée. Elle sera bientôt en ligne.", false);
       })
       .catch(function () { say("L'envoi n'a pas marché. Écrivez-nous à tvbondy@gmail.com.", true); })
       .then(function () { send.disabled = false; });
@@ -970,5 +1004,12 @@ window.addEventListener("hashchange",function(){if(location.hash==="#tform")ouvr
 </script>
 <script id="act-js">document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a.sum-a");if(a&&!(window.matchMedia&&matchMedia("(hover:hover)").matches)){e.preventDefault();var d=a.closest("details");if(d)d.open=!d.open}});</script>
 <script src="/compte.js" defer></script>
+<script>
+fetch("/api/tribune-elu",{credentials:"same-origin"}).then(function(r){return r.json()}).catch(function(){return{}}).then(function(d){
+  var f=document.getElementById("tform"),g=document.getElementById("br-compte");
+  if(!d.connecte){g.hidden=false;return}
+  document.getElementById("f-nom").value=d.structure||d.nom||"";f.hidden=false;f.style.display="";
+});
+</script>
 </body>
 </html>

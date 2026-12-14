@@ -378,7 +378,8 @@ function postPro(){var f=$("img").files[0];return(f&&VGF?shrink(f):Promise.resol
 function say(el,t,c){el.textContent=t;el.className="msg"+(c?" "+c:"")}
 function show(d){
  $("login").hidden=!!d.connecte;$("space").hidden=!d.connecte;
- if(!d.connecte){if(window.DASHOFF)window.DASHOFF();return}
+ if(!d.connecte){if(/retour=temoigner/.test(location.search))try{sessionStorage.setItem("retour","1")}catch(e){}if(window.DASHOFF)window.DASHOFF();return}
+ try{if(sessionStorage.getItem("retour")||/retour=temoigner/.test(location.search)){sessionStorage.removeItem("retour");location.replace("/temoigner.html#tform");return}}catch(e){}
  if(d.role!=="habitant"&&d.role!=="videgrenier"&&d.role!=="association"&&d.role!=="commerce"){location.replace("/elu.html");return}
  PRO=d.role==="association"||d.role==="commerce";var VG=d.role==="videgrenier";if(PRO&&window.DASH){$("space").hidden=true;window.DASH(d);return}if(window.DASHOFF)window.DASHOFF();if(d.role==="habitant"&&window.CALH)window.CALH();
  $("hello").textContent="Bonjour "+d.nom;
