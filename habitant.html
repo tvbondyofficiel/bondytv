@@ -69,7 +69,7 @@ button:disabled{opacity:.6;cursor:wait}
 <h1 id="hello">Bonjour</h1>
 <p class="lead" id="who"></p>
 <p><a href="/messagerie.html" style="font-weight:700;color:#12141c">Ma messagerie</a> · <a href="/profil.html" style="font-weight:700;color:#12141c">Mon profil</a><span id="lk-ventes" hidden> · <a href="/mes-ventes.html" style="font-weight:700;color:#12141c">Mon espace de vente</a></span></p>
-<div id="hb-guide" hidden style="max-width:360px;margin:14px 0 18px"><p style="margin:0 0 8px;font-weight:800">Comment utiliser votre espace (vidéo d'une minute)</p><video controls playsinline preload="none" poster="/images/guide-entrepreneur.jpg?v=6" style="display:block;width:100%;border-radius:16px;background:#12141c" src="/images/guide-entrepreneur.mp4?v=6"></video></div>
+<div id="hb-guide" hidden style="max-width:360px;margin:14px 0 18px"><p style="margin:0 0 8px;font-weight:800">Comment utiliser votre espace (vidéo d'une minute)</p><video controls playsinline preload="none" poster="/images/guide-entrepreneur.jpg?v=7" style="display:block;width:100%;border-radius:16px;background:#12141c" src="/images/guide-entrepreneur.mp4?v=7"></video></div>
 <div class="box"><p>Votre texte est relu par Bondy TV avant d'être publié. Il doit respecter la loi et les personnes. Vous pouvez en demander le retrait à tout moment.</p></div>
 <div id="choix"><h2>Que voulez-vous publier ?</h2>
 <div class="row" style="margin-top:0"><button type="button" class="l" id="mt-texte" aria-pressed="true">Un texte</button><button type="button" class="l" id="mt-ann" aria-pressed="false">Une petite annonce</button></div></div>
@@ -109,7 +109,7 @@ button:disabled{opacity:.6;cursor:wait}
 <p class="dk-eye">Espace ouvert aux Bondinois</p>
 <h1 class="dk-h1">Bonjour, <em id="dk-nom"></em></h1>
 <p class="dk-badge">Tout est relu par Bondy TV avant publication</p>
-<div id="dk-guide" hidden style="max-width:360px;margin:14px 0 18px"><p style="margin:0 0 8px;font-weight:800">Comment utiliser votre espace (vidéo d'une minute)</p><video controls playsinline preload="none" poster="/images/guide-entrepreneur.jpg?v=6" style="display:block;width:100%;border-radius:16px;background:#12141c" src="/images/guide-entrepreneur.mp4?v=6"></video></div>
+<div id="dk-guide" hidden style="max-width:360px;margin:14px 0 18px"><p style="margin:0 0 8px;font-weight:800">Comment utiliser votre espace (vidéo d'une minute)</p><video controls playsinline preload="none" poster="/images/guide-entrepreneur.jpg?v=7" style="display:block;width:100%;border-radius:16px;background:#12141c" src="/images/guide-entrepreneur.mp4?v=7"></video></div>
 <div class="dk-acts">
 <a href="#dk-cal" class="dk-act a1" id="dk-a-cal"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M12 14v4M10 16h4"/></svg></span><span><b>Ajouter un événement</b>Cochez le jour</span></a>
 <a href="#dk-pub" class="dk-act a2"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></svg></span><span><b>Publier ma pub</b>Envoyez votre affiche</span></a>
@@ -333,6 +333,7 @@ window.DASH=function(d){nonlus();var bk=document.getElementById("back");if(bk){b
  $("dk-guide").hidden=d.role!=="commerce"&&d.role!=="association";
  $("dk-cal").hidden=!ASSO;$("dk-n-cal").hidden=!ASSO;$("dk-a-cal").hidden=!ASSO;
  draw();render(d.tribunes,[]);if(ASSO)mine()};
+window.CALH=function(){var c=$("dk-cal");if(!c.dataset.h){c.dataset.h=1;var w=document.createElement("div");w.className="dk";w.id="hb-cal";w.appendChild(c);$("space").appendChild(w)}ASSO=true;c.hidden=false;draw();mine()};
 window.DASHOFF=function(){document.body.classList.remove("dash");$("dash").hidden=true};
 })();
 </script>
@@ -379,7 +380,7 @@ function show(d){
  $("login").hidden=!!d.connecte;$("space").hidden=!d.connecte;
  if(!d.connecte){if(window.DASHOFF)window.DASHOFF();return}
  if(d.role!=="habitant"&&d.role!=="videgrenier"&&d.role!=="association"&&d.role!=="commerce"){location.replace("/elu.html");return}
- PRO=d.role==="association"||d.role==="commerce";var VG=d.role==="videgrenier";if(PRO&&window.DASH){$("space").hidden=true;window.DASH(d);return}if(window.DASHOFF)window.DASHOFF();
+ PRO=d.role==="association"||d.role==="commerce";var VG=d.role==="videgrenier";if(PRO&&window.DASH){$("space").hidden=true;window.DASH(d);return}if(window.DASHOFF)window.DASHOFF();if(d.role==="habitant"&&window.CALH)window.CALH();
  $("hello").textContent="Bonjour "+d.nom;
  $("who").textContent=PRO?(d.structure||(d.role==="association"?"Association":"Commerce")):VG?"Vide-grenier de Bondy":"Habitant de Bondy";
  $("ok-l").textContent=PRO?"J'accepte que Bondy TV publie mon annonce, signée du nom de ma structure.":"J'accepte que Bondy TV publie mon texte ou mon annonce, signé de mon prénom et de l'initiale de mon nom.";

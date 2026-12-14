@@ -1,7 +1,9 @@
-// Agenda des associations : lecture publique, écriture réservée aux comptes « association » connectés.
+// Agenda des associations : lecture publique, écriture pour les habitants, entreprises et associations connectés (publication après validation).
 import { json, session, sameOrigin, cleanLine, clean, validLink, listPrefix, newToken, modAllowed } from "../_lib/tribune.js";
 
 const MAX_EVENTS = 60;
+// Un habitant signe de son prénom et de l'initiale de son nom.
+const signature = (nom) => { const m = String(nom || "").trim().split(/\s+/); return m.length > 1 ? m[0] + " " + m[m.length - 1][0].toUpperCase() + "." : m[0] || "Un habitant"; };
 const okDate = (d) => /^\d{4}-\d{2}-\d{2}$/.test(d) && !isNaN(Date.parse(d + "T12:00:00Z"));
 const okHeure = (h) => h === "" || /^([01]\d|2[0-3]):[0-5]\d$/.test(h);
 const pub = (e) => ({ cle: e.cle, statut: e.statut || "attente", id: e.id, asso: e.structure, titre: e.titre, date: e.date, heure: e.heure || "", lieu: e.lieu || "", texte: e.texte || "", lien: e.lien || "" });
@@ -44,7 +46,7 @@ export async function onRequestPost({ request, env }) {
   }
   const acc = await session(request, env);
   if (!acc) return json({ error: "non_connecte" }, 401);
-  if (acc.role !== "association" && acc.role !== "commerce") return json({ error: "role" }, 403);
+  if (!["habitant", "association", "commerce"].includes(acc.role)) return json({ error: "role" }, 403);
   let b;
   try { b = await request.json(); } catch (e) { return json({ error: "requete" }, 400); }
 
@@ -58,7 +60,7 @@ export async function onRequestPost({ request, env }) {
     if (lien && !validLink(lien)) return json({ error: "lien" }, 400);
     if ((await listPrefix(env, "ag:" + acc.id + ":")).length >= MAX_EVENTS) return json({ error: "trop" }, 400);
     const id = Date.now().toString(36) + newToken().slice(0, 6);
-    const rec = { id, asso: acc.id, structure: acc.structure || acc.nom, statut: "attente", titre, date, heure, lieu, texte, lien, ts: Date.now() };
+    const rec = { id, asso: acc.id, structure: acc.role === "habitant" ? signature(acc.nom) : acc.structure || acc.nom, statut: "attente", titre, date, heure, lieu, texte, lien, ts: Date.now() };
     // supprimé automatiquement 60 jours après la date de l'événement
     const exp = Math.floor(Date.parse((+date.slice(0, 4) + 1) + "-01-31T23:59:59Z") / 1000);
     await env.VOTES.put("ag:" + acc.id + ":" + id, JSON.stringify(rec), { expiration: Math.max(exp, Math.floor(Date.now() / 1000) + 120) });
