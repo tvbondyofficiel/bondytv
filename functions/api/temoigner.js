@@ -33,7 +33,6 @@ export async function onRequestPost({ request, env }) {
   const type = TYPES.indexOf(String(f.get("type"))) >= 0 ? String(f.get("type")) : "Un témoignage";
   if (nom.length < 3 || nom.indexOf(" ") < 0) return json({ error: "nom" }, 400);
   if (!tel) return json({ error: "tel" }, 400);
-  if (adresse.length < 5) return json({ error: "adresse" }, 400);
   if (message.length < 5) return json({ error: "message" }, 400);
   if (contientInjure(message)) return json({ error: "injure" }, 400);
   if (lien === null) return json({ error: "lien" }, 400);
