@@ -706,7 +706,7 @@ html body .bar nav .dd-m{border:1px solid #eee4cc!important;border-radius:12px;b
         <a href="/videos.html">Vidéos</a>
         <a href="/bref.html">Bondy en bref</a>
         <a href="/images.html">Images</a>
-        <a href="/agenda.html">Événements de l'année</a>
+        <a href="/agenda.html">Calendrier des événements</a>
       </div></details>
       <details class="dd"><summary>Les Bondynois</summary><div class="dd-m">
         <a href="/temoigner.html">Bondy raconte</a>
@@ -889,7 +889,7 @@ html body .bar nav .dd-m{border:1px solid #eee4cc!important;border-radius:12px;b
         var td = new Date().toISOString().slice(0, 10), NM = ["Janvier","Février","Mars","Avril","Mai","Juin","Juillet","Août","Septembre","Octobre","Novembre","Décembre"], h = "", mo = -1;
         a.forEach(function (x) { var dd = new Date(x.date + "T12:00:00"), m = dd.getMonth(); if (m !== mo) { mo = m; h += '<h2 class="ag-mo">' + NM[m] + " " + dd.getFullYear() + "</h2>"; }
           h += '<article class="ag' + (x.date < td ? " passe" : "") + '"><div class="ag-d"><b>' + dd.getDate() + '</b><span>' + dd.toLocaleDateString("fr-FR", { month: "short" }).replace(".", "") + '</span></div><div class="ag-c"><h3>' + esc(x.titre) + '</h3><p class="ag-m">' + esc(fd(x.date)) + (x.heure ? " à " + esc(x.heure.replace(":", "h")) : "") + (x.lieu ? " · " + esc(x.lieu) : "") + '</p>' + (x.texte ? '<p>' + esc(x.texte) + '</p>' : "") + '<p class="ag-a">' + esc(x.asso) + '</p>' + (x.lien && /^https:\/\//.test(x.lien) && x.date >= td ? '<p><a class="ag-b" href="' + esc(x.lien) + '" target="_blank" rel="noopener">En savoir plus</a></p>' : "") + '</div></article>'; });
-        el.innerHTML = h || '<p style="text-align:center">Aucun événement publié pour le moment.</p>';
+        el.innerHTML = h || '<p style="text-align:center">Aucun événement publié pour le moment.</p>'; agCal(a);
       }).catch(function () { document.getElementById("ag-l").innerHTML = '<p style="text-align:center">L\'agenda n\'est pas disponible pour le moment.</p>'; });
     }
 
@@ -1115,5 +1115,36 @@ all.forEach(function(d){d.addEventListener("toggle",function(){if(d.open)closeOt
 if(window.matchMedia&&matchMedia("(hover:hover)").matches){var t;d.addEventListener("mouseenter",function(){clearTimeout(t);closeOthers(d);d.setAttribute("open","")});d.addEventListener("mouseleave",function(){t=setTimeout(function(){d.removeAttribute("open")},180)});}})})();</script>
 <script id="act-js">document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a.sum-a");if(a&&!(window.matchMedia&&matchMedia("(hover:hover)").matches)){e.preventDefault();var d=a.closest("details");if(d)d.open=!d.open}});</script>
 <script src="/compte.js" defer></script>
+<style>
+#cal{max-width:760px;margin:0 auto 28px;background:#fff;color:#12141c;border-radius:16px;padding:16px;box-shadow:0 6px 24px rgba(18,20,28,.08)}
+#cal .h{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
+#cal .h b{font:700 26px/1 "Barlow Condensed","Arial Narrow",sans-serif;text-transform:uppercase;letter-spacing:.04em}
+#cal .h button{width:42px;height:42px;border-radius:50%;border:2px solid #12141c;background:#fff;color:#12141c;font-size:22px;cursor:pointer}
+#cal .g{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}
+#cal .g i{font:700 12px/2 sans-serif;font-style:normal;color:#5b5e68}
+#cal .g span,#cal .g button{display:grid;place-items:center;min-height:44px;border-radius:10px;border:1px solid #f0e6cf;background:#fbf8f0;font:700 15px sans-serif;color:#12141c;padding:0}
+#cal .g button{background:#12141c;border-color:#12141c;color:#fff;cursor:pointer;box-shadow:inset 0 -5px 0 #b8975a}
+#cal .d{margin:12px 0 0;font-size:15px;line-height:1.5}
+</style>
+<script>
+function agCal(L){
+  var box=document.getElementById("cal"),list=document.getElementById("ag-l");
+  if(!box){box=document.createElement("div");box.id="cal";list.parentNode.insertBefore(box,list)}
+  var N=["Janvier","Février","Mars","Avril","Mai","Juin","Juillet","Août","Septembre","Octobre","Novembre","Décembre"],T=new Date(),y=T.getFullYear(),m=T.getMonth();
+  function p(n){return n<10?"0"+n:""+n}
+  function esc(t){return String(t==null?"":t).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+  function draw(){
+    var first=(new Date(y,m,1).getDay()+6)%7,n=new Date(y,m+1,0).getDate(),h='<div class="h"><button type="button" data-m="-1" aria-label="Mois précédent">‹</button><b>'+N[m]+" "+y+'</b><button type="button" data-m="1" aria-label="Mois suivant">›</button></div><div class="g">';
+    ["Lun","Mar","Mer","Jeu","Ven","Sam","Dim"].forEach(function(j){h+="<i>"+j+"</i>"});
+    for(var k=0;k<first;k++)h+="<em></em>";
+    for(var d=1;d<=n;d++){var iso=y+"-"+p(m+1)+"-"+p(d),has=L.some(function(e){return e.date===iso});h+=has?'<button type="button" data-d="'+iso+'" aria-label="'+d+" "+N[m]+', voir les événements">'+d+"</button>":"<span>"+d+"</span>"}
+    box.innerHTML=h+'</div><p class="d">Touchez un jour foncé pour voir ses événements.</p>';
+  }
+  box.onclick=function(ev){var b=ev.target.closest("button");if(!b)return;
+    if(b.dataset.m){m+=+b.dataset.m;if(m<0){m=11;y--}if(m>11){m=0;y++}draw();return}
+    box.querySelector(".d").innerHTML=L.filter(function(e){return e.date===b.dataset.d}).map(function(e){return "<b>"+esc(e.titre)+"</b>"+(e.heure?" à "+esc(e.heure.replace(":","h")):"")+(e.lieu?" · "+esc(e.lieu):"")+" ("+esc(e.asso)+")"}).join("<br>")};
+  draw();
+}
+</script>
 </body>
 </html>
