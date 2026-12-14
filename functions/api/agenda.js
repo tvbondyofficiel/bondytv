@@ -1,5 +1,6 @@
-// Agenda des associations : lecture publique, écriture pour les habitants, entreprises et associations connectés (publication après validation).
+// Agenda des associations : lecture publique, écriture pour les habitants, entreprises et associations connectés (publication immédiate, Bondy TV prévenu par e-mail).
 import { json, session, sameOrigin, cleanLine, clean, validLink, listPrefix, newToken, modAllowed } from "../_lib/tribune.js";
+import { sendMail } from "../_lib/mail.js";
 
 const MAX_EVENTS = 60;
 // Un habitant signe de son prénom et de l'initiale de son nom.
@@ -60,10 +61,11 @@ export async function onRequestPost({ request, env }) {
     if (lien && !validLink(lien)) return json({ error: "lien" }, 400);
     if ((await listPrefix(env, "ag:" + acc.id + ":")).length >= MAX_EVENTS) return json({ error: "trop" }, 400);
     const id = Date.now().toString(36) + newToken().slice(0, 6);
-    const rec = { id, asso: acc.id, structure: acc.role === "habitant" ? signature(acc.nom) : acc.structure || acc.nom, statut: "attente", titre, date, heure, lieu, texte, lien, ts: Date.now() };
+    const rec = { id, asso: acc.id, structure: acc.role === "habitant" ? signature(acc.nom) : acc.structure || acc.nom, statut: "publie", titre, date, heure, lieu, texte, lien, ts: Date.now() };
     // supprimé automatiquement 60 jours après la date de l'événement
     const exp = Math.floor(Date.parse((+date.slice(0, 4) + 1) + "-01-31T23:59:59Z") / 1000);
     await env.VOTES.put("ag:" + acc.id + ":" + id, JSON.stringify(rec), { expiration: Math.max(exp, Math.floor(Date.now() / 1000) + 120) });
+    await sendMail(env, { to: "tvbondy@gmail.com", name: "Bondy TV", subject: "Nouvel événement : " + titre.slice(0, 60), text: "Un événement vient d'être publié sur bondytv.com.\n\nPar : " + rec.structure + "\nTitre : " + titre + "\nDate : " + date + (heure ? " à " + heure : "") + (lieu ? "\nLieu : " + lieu : "") + (texte ? "\n\n" + texte : "") + "\n\nPour le retirer : " + new URL(request.url).origin + "/tribune-admin.html" });
     return json({ ok: true, id });
   }
   if (b.action === "supprimer") {

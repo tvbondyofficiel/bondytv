@@ -44,8 +44,8 @@ button:disabled{opacity:.6;cursor:wait}
 <h1 id="lg-h1">Espace <em>habitants</em></h1>
 <p class="lead" id="lg-lead">Connectez-vous avec l'identifiant et le code que Bondy TV vous a envoyés par téléphone.</p>
 <form id="fl" autocomplete="on">
-<label for="id">Identifiant</label><input id="id" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="prenom-nom" required>
-<label for="code">Code d'accès</label><input id="code" name="password" type="password" autocomplete="current-password" autocapitalize="characters" spellcheck="false" placeholder="XXXXX-XXXXX" required>
+<label for="id">E-mail ou téléphone</label><input id="id" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" required>
+<label for="code">Mot de passe</label><input id="code" name="password" type="password" autocomplete="current-password" autocapitalize="none" spellcheck="false" required>
 <div class="row"><button id="go" type="submit">Se connecter</button><button id="getcode" type="button" class="l" hidden>Recevoir mon code par e-mail</button></div>
 <p style="margin:14px 0 0"><a href="#" id="oubli" hidden style="font-weight:700;color:#12141c">Mot de passe oublié ?</a></p>
 <p id="ml" class="msg" role="status" aria-live="polite"></p>
@@ -54,7 +54,7 @@ button:disabled{opacity:.6;cursor:wait}
 <form id="hs" autocomplete="on" novalidate>
 <label for="h-nom">Prénom et nom</label><input id="h-nom" autocomplete="name" required>
 <label for="h-em">Adresse e-mail</label><input id="h-em" type="email" autocomplete="email" inputmode="email" required>
-<label for="h-tel">Numéro de téléphone</label><input id="h-tel" type="tel" autocomplete="tel" inputmode="tel" placeholder="06 12 34 56 78" required>
+<label for="h-tel">Numéro de téléphone (facultatif)</label><input id="h-tel" type="tel" autocomplete="tel" inputmode="tel" placeholder="06 12 34 56 78">
 <label for="h-mdp">Mot de passe (8 caractères minimum)</label><input id="h-mdp" type="password" autocomplete="new-password" minlength="8" required>
 <label style="display:flex;gap:10px;align-items:flex-start;margin:14px 0;font-weight:400;text-transform:none;letter-spacing:0;font-size:16px"><input id="h-ok" type="checkbox" style="width:auto;margin-top:4px"><span>J'habite à Bondy.</span></label>
 <label style="display:flex;gap:10px;align-items:flex-start;margin:0 0 14px;font-weight:400;text-transform:none;letter-spacing:0;font-size:16px"><input id="h-18" type="checkbox" style="width:auto;margin-top:4px"><span>J'ai 18 ans ou plus. Le site est réservé aux adultes.</span></label>
@@ -62,7 +62,7 @@ button:disabled{opacity:.6;cursor:wait}
 <div class="row"><button id="h-go" type="submit">Créer mon compte</button></div>
 <p id="h-m" class="msg" role="status" aria-live="polite"></p>
 </form>
-<div class="box"><p>Votre compte est créé tout de suite. Chaque texte que vous écrivez est relu et validé par Bondy TV avant d'être publié.</p></div></div>
+<div class="box"><p>Votre compte est créé tout de suite.</p></div></div>
 <div class="box" id="lg-box"><p>Pas encore de code ? Faites votre demande sur la page <a href="/habitants.html">Écrire un article</a>. Nous vous rappelons pour vous donner votre accès.</p></div>
 </div>
 <div id="space" hidden>
@@ -70,7 +70,7 @@ button:disabled{opacity:.6;cursor:wait}
 <p class="lead" id="who"></p>
 <p><a href="/messagerie.html" style="font-weight:700;color:#12141c">Ma messagerie</a> · <a href="/profil.html" style="font-weight:700;color:#12141c">Mon profil</a><span id="lk-ventes" hidden> · <a href="/mes-ventes.html" style="font-weight:700;color:#12141c">Mon espace de vente</a></span></p>
 <div id="hb-guide" hidden style="max-width:360px;margin:14px 0 18px"><p style="margin:0 0 8px;font-weight:800">Comment utiliser votre espace (vidéo d'une minute)</p><video controls playsinline preload="none" poster="/images/guide-entrepreneur.jpg?v=7" style="display:block;width:100%;border-radius:16px;background:#12141c" src="/images/guide-entrepreneur.mp4?v=7"></video></div>
-<div class="box"><p>Votre texte est relu par Bondy TV avant d'être publié. Il doit respecter la loi et les personnes. Vous pouvez en demander le retrait à tout moment.</p></div>
+<div class="box"><p>Votre texte doit respecter la loi et les personnes. Vous pouvez en demander le retrait à tout moment.</p></div>
 <div id="choix"><h2>Que voulez-vous publier ?</h2>
 <div class="row" style="margin-top:0"><button type="button" class="l" id="mt-texte" aria-pressed="true">Un texte</button><button type="button" class="l" id="mt-ann" aria-pressed="false">Une petite annonce</button></div></div>
 <div class="box" id="rules" hidden style="margin-top:18px"><p><strong>Petite annonce</strong> : 1 par mois, visible 60 jours. Votre numéro de téléphone sera visible dans l'annonce : <strong>il sera public</strong>. Interdit : animaux, médicaments, armes, contrefaçons, ventes douteuses, offres d'argent facile. Ne demandez jamais de paiement à l'avance.</p></div>
@@ -108,7 +108,7 @@ button:disabled{opacity:.6;cursor:wait}
 <div class="dk-main" id="dk-top">
 <p class="dk-eye">Espace ouvert aux Bondinois</p>
 <h1 class="dk-h1">Bonjour, <em id="dk-nom"></em></h1>
-<p class="dk-badge">Tout est relu par Bondy TV avant publication</p>
+
 <div id="dk-guide" hidden style="max-width:360px;margin:14px 0 18px"><p style="margin:0 0 8px;font-weight:800">Comment utiliser votre espace (vidéo d'une minute)</p><video controls playsinline preload="none" poster="/images/guide-entrepreneur.jpg?v=7" style="display:block;width:100%;border-radius:16px;background:#12141c" src="/images/guide-entrepreneur.mp4?v=7"></video></div>
 <div class="dk-acts">
 <a href="#dk-cal" class="dk-act a1" id="dk-a-cal"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M12 14v4M10 16h4"/></svg></span><span><b>Ajouter un événement</b>Cochez le jour</span></a>
@@ -129,7 +129,7 @@ button:disabled{opacity:.6;cursor:wait}
 <label for="dk-el">Lieu (facultatif)</label><input id="dk-el" maxlength="160" placeholder="Salle, adresse…">
 <label for="dk-ex">Description (facultatif)</label><textarea id="dk-ex" rows="3" maxlength="1000" style="min-height:90px"></textarea>
 <label for="dk-eu">Lien (facultatif : inscription, site…)</label><input id="dk-eu" type="url" inputmode="url" placeholder="https://" maxlength="300">
-<div class="row"><button type="submit" class="dk-b" id="dk-es">Envoyer pour relecture</button></div>
+<div class="row"><button type="submit" class="dk-b" id="dk-es">Publier</button></div>
 </form>
 <p id="dk-em" class="msg" role="status" aria-live="polite"></p>
 </section>
@@ -150,25 +150,25 @@ button:disabled{opacity:.6;cursor:wait}
 <label for="dk-px">Quelques mots (20 caractères au moins)</label><textarea id="dk-px" maxlength="1000" style="min-height:90px"></textarea>
 <label for="dk-pl">Lien (facultatif)</label><input id="dk-pl" type="url" inputmode="url" placeholder="https://" maxlength="300">
 <label class="check" for="dk-po"><input id="dk-po" type="checkbox"><span>J'accepte que Bondy TV publie mon affiche, signée du nom de ma structure.</span></label>
-<div class="row"><button type="submit" class="dk-b" id="dk-ps">Envoyer pour relecture</button></div>
+<div class="row"><button type="submit" class="dk-b" id="dk-ps">Envoyer</button></div>
 <p id="dk-pm" class="msg" role="status" aria-live="polite"></p>
 </form>
 </section>
 
 <section class="dk-t">
 <div class="dk-hd"><h2>Mes publications</h2></div>
-<div class="dk-cnt"><div class="c1"><b id="dk-c1">0</b>En attente</div><div class="c2"><b id="dk-c2">0</b>Publiés</div><div class="c3"><b id="dk-c3">0</b>À corriger</div></div>
+<div class="dk-cnt"><div class="c1"><b id="dk-c1">0</b>Envoyés</div><div class="c2"><b id="dk-c2">0</b>Publiés</div><div class="c3"><b id="dk-c3">0</b>À corriger</div></div>
 <div id="dk-mine"></div>
 </section>
 
 <section id="dk-txt" class="dk-t black">
 <div class="dk-hd"><h2>Écrire un texte</h2></div>
-<p>Une tribune, une idée, un coup de cœur : nous relisons, puis c'est publié.</p>
+<p>Une tribune, une idée, un coup de cœur.</p>
 <form id="dk-tf" novalidate>
 <label for="dk-tt">Titre</label><input id="dk-tt" maxlength="120" required>
 <label for="dk-tx">Votre texte (20 caractères au moins)</label><textarea id="dk-tx" maxlength="5000" style="min-height:140px"></textarea>
 <label class="check" for="dk-to"><input id="dk-to" type="checkbox"><span>J'accepte que Bondy TV publie mon texte, signé du nom de ma structure.</span></label>
-<div class="row"><button type="submit" class="dk-b" id="dk-ts">Envoyer pour relecture</button></div>
+<div class="row"><button type="submit" class="dk-b" id="dk-ts">Envoyer</button></div>
 <p id="dk-tm" class="msg" role="status" aria-live="polite"></p>
 </form>
 </section>
@@ -292,7 +292,7 @@ function apiAg(b){return fetch("/api/agenda",{method:"POST",credentials:"same-or
 $("dk-ef").addEventListener("submit",function(ev){ev.preventDefault();var m=$("dk-em"),ks=Object.keys(SEL).sort();if(!ks.length)return;
  if(!$("dk-et").value.trim()){say(m,ERR.titre,"err");return}
  var b=$("dk-es");b.disabled=true;say(m,"Envoi…");var ok=0,err="",i=0;
- (function next(){if(i>=ks.length){b.disabled=false;if(ok){SEL={};$("dk-ef").reset();$("dk-ef").hidden=true;draw();say(m,ok===1?"Merci ! Votre événement est envoyé. Nous le relisons avant de le publier.":"Merci ! Vos "+ok+" événements sont envoyés. Nous les relisons avant de les publier.","ok");mine()}
+ (function next(){if(i>=ks.length){b.disabled=false;if(ok){SEL={};$("dk-ef").reset();$("dk-ef").hidden=true;draw();say(m,ok===1?"Merci ! Votre événement est publié.":"Merci ! Vos "+ok+" événements sont publiés.","ok");mine()}
   if(err)say(m,(ok?"Une partie n'est pas partie : ":"")+(ERR[err]||"L'envoi n'a pas marché."),"err");return}
   apiAg({action:"ajouter",titre:$("dk-et").value,date:ks[i],heure:$("dk-eh").value,lieu:$("dk-el").value,texte:$("dk-ex").value,lien:$("dk-eu").value}).then(function(j){if(j.ok){ok++;delete SEL[ks[i]]}else if(!err)err=j.error;i++;next()})})()});
 /* publicité : image réduite sans recadrage */
@@ -309,7 +309,7 @@ var dz=$("dk-dz");["dragenter","dragover"].forEach(function(n){dz.addEventListen
 dz.addEventListener("drop",function(ev){var f=ev.dataTransfer&&ev.dataTransfer.files[0];pick(f)});
 function envoi(titre,texte,lien,file,okc,btn,msg,done){var fd=new FormData();fd.append("action","envoyer");fd.append("titre",titre);fd.append("texte",texte);fd.append("lien",lien||"");fd.append("accord",okc?"1":"");if(file)fd.append("image",file,"affiche.jpg");
  btn.disabled=true;say(msg,"Envoi…");
- fetch("/api/tribune-elu",{method:"POST",credentials:"same-origin",body:fd}).then(function(r){return r.json().catch(function(){return{error:"x"}})}).then(function(j){btn.disabled=false;if(j.ok){say(msg,"Merci ! C'est envoyé. Nous relisons avant de publier.","ok");done();reload()}else say(msg,ERR[j.error]||"L'envoi n'a pas marché.","err")}).catch(function(){btn.disabled=false;say(msg,"L'envoi n'a pas marché.","err")})}
+ fetch("/api/tribune-elu",{method:"POST",credentials:"same-origin",body:fd}).then(function(r){return r.json().catch(function(){return{error:"x"}})}).then(function(j){btn.disabled=false;if(j.ok){say(msg,"Merci ! C'est bien envoyé.","ok");done();reload()}else say(msg,ERR[j.error]||"L'envoi n'a pas marché.","err")}).catch(function(){btn.disabled=false;say(msg,"L'envoi n'a pas marché.","err")})}
 $("dk-pf").addEventListener("submit",function(ev){ev.preventDefault();var m=$("dk-pm");if(!FILE){say(m,"Choisissez d'abord votre affiche.","err");return}
  envoi($("dk-pt").value,$("dk-px").value,$("dk-pl").value,FILE,$("dk-po").checked,$("dk-ps"),m,function(){$("dk-pf").reset();FILE=null;var sl=$("dk-sl");sl.style.backgroundImage="";sl.textContent="Aperçu";$("dk-fm").textContent=""})});
 $("dk-tf").addEventListener("submit",function(ev){ev.preventDefault();
@@ -322,7 +322,7 @@ function render(tr,ag){var items=[],c1=0,c2=0,c3=0;
  (tr||[]).forEach(function(t){if(t.statut==="retire")return;var s=t.statut;if(s==="attente")c1++;else if(s==="publie")c2++;else c3++;items.push({ts:t.ts||0,t:t.titre,sub:(t.image?"Publicité":"Texte"),s:s,mo:t.motif})});
  (ag||[]).forEach(function(x){var s=x.statut==="publie"?"publie":"attente";if(s==="attente")c1++;else c2++;items.push({ts:Date.parse(x.date+"T12:00:00"),t:x.titre,sub:"Événement · "+fd(x.date),s:s,id:x.id})});
  items.sort(function(a,b){return b.ts-a.ts});$("dk-c1").textContent=c1;$("dk-c2").textContent=c2;$("dk-c3").textContent=c3;
- $("dk-mine").innerHTML=items.length?items.slice(0,8).map(function(x){var st=x.s==="publie"?["Publié","ok"]:x.s==="attente"?["En attente",""]:["À corriger","no"];
+ $("dk-mine").innerHTML=items.length?items.slice(0,8).map(function(x){var st=x.s==="publie"?["Publié","ok"]:x.s==="attente"?["Envoyé",""]:["À corriger","no"];
   return '<div class="dk-it"><span><b>'+e(x.t)+'</b><small>'+e(x.sub)+(x.mo?" · Motif : "+e(x.mo):"")+'</small>'+(x.id?'<button type="button" class="l" data-del="'+e(x.id)+'">Supprimer</button>':'')+'</span><span class="st '+st[1]+'">'+st[0]+'</span></div>'}).join(""):'<p class="m">Rien pour le moment : vos envois apparaissent ici.</p>'}
 function mine(){Promise.all([fetch("/api/tribune-elu",{credentials:"same-origin"}).then(function(r){return r.json()}),ASSO?fetch("/api/agenda?moi=1",{credentials:"same-origin"}).then(function(r){return r.json()}):Promise.resolve({})]).then(function(a){render(a[0].tribunes,a[1].evenements)}).catch(function(){})}
 function reload(){mine()}
@@ -333,7 +333,7 @@ window.DASH=function(d){nonlus();var bk=document.getElementById("back");if(bk){b
  $("dk-guide").hidden=d.role!=="commerce"&&d.role!=="association";
  $("dk-cal").hidden=!ASSO;$("dk-n-cal").hidden=!ASSO;$("dk-a-cal").hidden=!ASSO;
  draw();render(d.tribunes,[]);if(ASSO)mine()};
-window.CALH=function(){var c=$("dk-cal");if(!c.dataset.h){c.dataset.h=1;var w=document.createElement("div");w.className="dk";w.id="hb-cal";w.appendChild(c);$("space").appendChild(w)}ASSO=true;c.hidden=false;draw();mine()};
+window.CALH=function(){var c=$("dk-cal");if(!$("hb-lc")){var v=document.querySelector('#space a[href*="ventes"]');if(v)v.insertAdjacentHTML("afterend",' · <a href="#dk-cal" id="hb-lc" style="color:inherit;font-weight:700">Mon calendrier</a>')}if(!c.dataset.h){c.dataset.h=1;var w=document.createElement("div");w.className="dk";w.id="hb-cal";w.appendChild(c);$("space").appendChild(w)}ASSO=true;c.hidden=false;draw();mine()};
 window.DASHOFF=function(){document.body.classList.remove("dash");$("dash").hidden=true};
 })();
 </script>
@@ -368,7 +368,7 @@ function e(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"
 var ERR={identifiants:"Identifiant ou code incorrect.",verrouille:"Trop d'essais. Réessayez dans 15 minutes.",trop_de_tentatives:"Trop de tentatives. Réessayez plus tard.",non_connecte:"Votre session a expiré. Reconnectez-vous.",titre:"Le titre est trop court.",texte:"Le texte est trop court (20 caractères au moins).",lien:"Le lien doit commencer par https://.",accord:"Cochez la case pour continuer.",quota:"Vous avez atteint le nombre d'annonces ou de textes de ce mois-ci.",categorie:"Choisissez le type d'annonce.",rubrique:"Choisissez une catégorie.",tel:"Écrivez un numéro de téléphone valide.",quartier:"Indiquez votre quartier.",image_taille:"L'image est trop lourde (3 Mo au maximum).",image_type:"L'image doit être un JPG ou un PNG.",image:"Les images sont réservées aux associations et aux commerces.",quota_annonce:"Vous avez déjà déposé votre annonce de ce mois-ci (1 par mois).",non_branche:"Le service n'est pas encore activé. Réessayez plus tard.",origine:"Requête refusée."};
 var MODE="texte",PRO=false,VGF=false,FORCE=false,PAR=1;
 function mode(m){MODE=m;if(m==="pro"){$("rules").hidden=true;$("h-ecrire").textContent="Écrire mon annonce";$("send").textContent="Envoyer mon annonce";$("texte").placeholder="Décrivez votre événement, votre offre ou votre message.";return}var a=m==="annonce";$("mt-texte").setAttribute("aria-pressed",a?"false":"true");$("mt-ann").setAttribute("aria-pressed",a?"true":"false");$("rules").hidden=!a;$("h-ecrire").textContent=a?"Écrire mon annonce":"Écrire mon texte";$("send").textContent=a?"Envoyer mon annonce":"Envoyer mon texte";$("texte").placeholder=a?"Décrivez ce que vous proposez ou cherchez.":""}
-var STAT={attente:["En attente de relecture",""],publie:["Publiée","publie"],refuse:["Refusée","refuse"],retire:["Retirée",""]};
+var STAT={attente:["Envoyé",""],publie:["Publiée","publie"],refuse:["Refusée","refuse"],retire:["Retirée",""]};
 function post(b){return fetch("/api/tribune-elu",{method:"POST",credentials:"same-origin",headers:{"Content-Type":"application/json"},body:JSON.stringify(b)}).then(function(r){return r.json().catch(function(){return{error:"requete"}}).then(function(j){j.status=r.status;return j})})}
 function shrink(file){return new Promise(function(ok){try{if(!/^image\/(jpeg|png)$/.test(file.type))return ok(file);var u=URL.createObjectURL(file),im=new Image();im.onload=function(){try{var M=1000,w=im.naturalWidth,h=im.naturalHeight,k=Math.min(1,M/Math.max(w,h)),c=document.createElement("canvas");c.width=Math.round(w*k);c.height=Math.round(h*k);var x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);c.toBlob(function(bl){URL.revokeObjectURL(u);ok(bl&&bl.size<file.size?bl:file)},"image/jpeg",0.8)}catch(e){ok(file)}};im.onerror=function(){ok(file)};im.src=u}catch(e){ok(file)}})}
 function postPro(){var f=$("img").files[0];return(f&&VGF?shrink(f):Promise.resolve(f)).then(function(file){var fd=new FormData();fd.append("action","envoyer");fd.append("titre",$("titre").value);fd.append("texte",$("texte").value);fd.append("lien",$("lien").value);fd.append("accord",$("ok").checked?"1":"");
@@ -385,7 +385,7 @@ function show(d){
  $("who").textContent=PRO?(d.structure||(d.role==="association"?"Association":"Commerce")):VG?"Vide-grenier de Bondy":"Habitant de Bondy";
  $("ok-l").textContent=PRO?"J'accepte que Bondy TV publie mon annonce, signée du nom de ma structure.":"J'accepte que Bondy TV publie mon texte ou mon annonce, signé de mon prénom et de l'initiale de mon nom.";
  $("choix").hidden=PRO||VG;$("pro-extra").hidden=!PRO;
- if(VG){VGF=true;document.title="Mon vide-grenier · Bondy TV Magazine";document.querySelector("#space .box p").textContent="Votre annonce est relue par Bondy TV avant d'être publiée. Elle doit respecter la loi et les personnes. Votre espace sert uniquement à déposer des annonces de vide-grenier.";mode("annonce");$("ok-l").textContent="J'accepte que Bondy TV publie mon annonce, signée de mon prénom et de l'initiale de mon nom.";var bk=$("back");bk.href="/";bk.textContent="← Le vide-grenier";var d0=new Date();d0.setUTCDate(1);d0.setUTCHours(0,0,0,0);var fait=FORCE||(d.tribunes||[]).some(function(t){return t.type==="annonce"&&t.statut!=="retire"&&t.statut!=="refuse"&&t.ts>=d0.getTime()});$("merci").hidden=!fait;$("ft").hidden=fait;$("h-ecrire").hidden=fait;$("rules").hidden=fait;if(fait)document.querySelector("#space .box p").textContent="Votre annonce est envoyée. Votre espace sert uniquement à déposer des annonces de vide-grenier.";$("pro-extra").hidden=false;$("vg-cat").hidden=false;$("vg-extra").hidden=false;document.querySelector('label[for="texte"]').textContent="Description";$("texte").style.minHeight="140px";$("lien").style.display="none";document.querySelector('label[for="lien"]').style.display="none";document.querySelector('label[for="img"]').textContent="Pièce jointe : une photo (facultatif : JPG ou PNG, 3 Mo au maximum)";}
+ if(VG){VGF=true;document.title="Mon vide-grenier · Bondy TV Magazine";document.querySelector("#space .box p").textContent="Votre annonce doit respecter la loi et les personnes. Votre espace sert uniquement à déposer des annonces de vide-grenier.";mode("annonce");$("ok-l").textContent="J'accepte que Bondy TV publie mon annonce, signée de mon prénom et de l'initiale de mon nom.";var bk=$("back");bk.href="/";bk.textContent="← Le vide-grenier";var d0=new Date();d0.setUTCDate(1);d0.setUTCHours(0,0,0,0);var fait=FORCE||(d.tribunes||[]).some(function(t){return t.type==="annonce"&&t.statut!=="retire"&&t.statut!=="refuse"&&t.ts>=d0.getTime()});$("merci").hidden=!fait;$("ft").hidden=fait;$("h-ecrire").hidden=fait;$("rules").hidden=fait;if(fait)document.querySelector("#space .box p").textContent="Votre annonce est envoyée. Votre espace sert uniquement à déposer des annonces de vide-grenier.";$("pro-extra").hidden=false;$("vg-cat").hidden=false;$("vg-extra").hidden=false;document.querySelector('label[for="texte"]').textContent="Description";$("texte").style.minHeight="140px";$("lien").style.display="none";document.querySelector('label[for="lien"]').style.display="none";document.querySelector('label[for="img"]').textContent="Pièce jointe : une photo (facultatif : JPG ou PNG, 3 Mo au maximum)";}
  if(PRO){mode("pro");PAR=d.par_mois||1}
  $("mine").innerHTML=(d.tribunes||[]).length?d.tribunes.map(function(t){var s=STAT[t.statut]||["",""];
   return '<div class="t '+s[1]+'"><span class="tag">'+e(s[0])+'</span>'+(t.type==="annonce"?' <span class="tag">Annonce</span>':'')+(t.image?' <span class="tag">Avec image</span>':'')+'<h3>'+e(t.titre)+'</h3><p class="m">'+new Date(t.ts).toLocaleDateString("fr-FR")+(t.motif?' · Motif : '+e(t.motif):'')+'</p></div>'}).join(""):'<p class="m">Vous n\'avez pas encore envoyé de texte.</p>';
@@ -395,7 +395,7 @@ $("fl").addEventListener("submit",function(ev){ev.preventDefault();var b=$("go")
  post({action:"connexion",id:$("id").value,code:$("code").value}).then(function(j){b.disabled=false;if(j.ok){$("code").value="";say($("ml"),"");load()}else say($("ml"),ERR[j.error]||"Connexion impossible.","err")})});
 $("ft").addEventListener("submit",function(ev){ev.preventDefault();var b=$("send");b.disabled=true;say($("mt"),"Envoi…");
  ((PRO||VGF)?postPro():post({action:"envoyer",type:MODE,titre:$("titre").value,texte:$("texte").value,accord:$("ok").checked})).then(function(j){b.disabled=false;
-  if(j.ok){window.scrollTo(0,0);$("ft").reset();$("cnt").textContent="";say($("mt"),(MODE==="annonce"||MODE==="pro")?"Merci ! Votre annonce est envoyée. Nous la relisons avant de la publier.":"Merci ! Votre texte est envoyé. Nous le relisons avant de le publier.","ok");load()}else if(j.error==="quota_annonce"&&VGF){FORCE=true;window.scrollTo(0,0);load()}else say($("mt"),ERR[j.error]||"L'envoi n'a pas marché.","err")})});
+  if(j.ok){window.scrollTo(0,0);$("ft").reset();$("cnt").textContent="";say($("mt"),(MODE==="annonce"||MODE==="pro")?"Merci ! Votre annonce est bien envoyée.":"Merci ! Votre texte est bien envoyé.","ok");load()}else if(j.error==="quota_annonce"&&VGF){FORCE=true;window.scrollTo(0,0);load()}else say($("mt"),ERR[j.error]||"L'envoi n'a pas marché.","err")})});
 $("getcode").addEventListener("click",function(){var em=$("id").value.trim();if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)){say($("ml"),"Écrivez d'abord votre adresse e-mail.","err");return}var b=$("getcode");b.disabled=true;say($("ml"),"Envoi du code…");
  fetch("/api/videgrenier",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:"code",email:em})}).then(function(r){return r.json().catch(function(){return{}})}).then(function(j){b.disabled=false;if(j.manuel)say($("ml"),"Les codes sont envoyés par Bondy TV après votre demande d'accès.","err");else if(j.ok){say($("ml"),"Code envoyé. Regardez vos e-mails (et vos spams), puis écrivez-le dans la case ci-dessus. Il est valable 30 minutes.","ok");if(window.VGSTEP)window.VGSTEP(2)}else say($("ml"),ERR[j.error]||"Envoi impossible pour le moment.","err")}).catch(function(){b.disabled=false;say($("ml"),"Envoi impossible pour le moment.","err")})});
 $("out").addEventListener("click",function(){post({action:"deconnexion"}).then(function(){load()})});

@@ -1084,7 +1084,7 @@ html body .bar nav .dd-m{border:1px solid #eee4cc!important;border-radius:12px;b
       var em = document.getElementById("ar-empty");
       if (em) {
         var T = { "Logement": ["Logement : loyers, travaux, bailleurs, démarches.", "logement"], "Ce qui doit changer": ["Ce qui doit changer : un problème à Bondy, avec des faits et une solution à proposer.", "changer"] }[f];
-        if (T && !shown) { em.innerHTML = "<p><b>" + T[0] + "</b></p><p>Aucun texte pour l\u2019instant. Chaque texte est relu avant publication, avec droit de réponse.</p><a class=\"hs-btn\" href=\"/temoigner.html?type=" + T[1] + "#tform\">Envoyer mon texte</a>"; em.hidden = false; } else em.hidden = true;
+        if (T && !shown) { em.innerHTML = "<p><b>" + T[0] + "</b></p><p>Aucun texte pour l\u2019instant. Avec droit de réponse.</p><a class=\"hs-btn\" href=\"/temoigner.html?type=" + T[1] + "#tform\">Envoyer mon texte</a>"; em.hidden = false; } else em.hidden = true;
       }
     }
     buttons.forEach(function (b) { b.addEventListener("click", function () { apply(b.dataset.f); }); });

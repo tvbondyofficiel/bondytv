@@ -63,16 +63,16 @@ export async function onRequestPost({ request, env }) {
   if (role === "habitant" && (structure.length < 3 || !b.bondy)) return json({ error: structure.length < 3 ? "nom" : "bondy" }, 400);
   if (role === "elu" && (structure.length < 3 || !fonction)) return json({ error: role === "elu" && structure.length >= 3 ? "fonction" : "nom" }, 400);
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email) || !normEmail(email)) return json({ error: "email" }, 400);
-  if (!tel) return json({ error: "tel" }, 400);
+  if (!tel && String(b.tel || "").trim()) return json({ error: "tel" }, 400);
   if (mdp.length < 8 || mdp.length > 100) return json({ error: "mdp" }, 400);
   const kMail = "te:" + (await sha0(env, "mail:" + normEmail(email)));
-  const kTel = "tp:" + tel.replace(/\D/g, "").slice(-9);
-  if ((await env.VOTES.get(kMail)) || (await env.VOTES.get(kTel))) return json({ error: "existe" }, 409);
+  const kTel = tel ? "tp:" + tel.replace(/\D/g, "").slice(-9) : "";
+  if ((await env.VOTES.get(kMail)) || (kTel && (await env.VOTES.get(kTel)))) return json({ error: "existe" }, 409);
   const id = "u" + newToken().slice(0, 10);
   const acc = { id, nom: structure, fonction: role === "elu" ? fonction : role === "association" ? "Association" : role === "habitant" ? "Habitant de Bondy" : auto ? "Auto-entrepreneur" : "Commerce", groupe: role === "elu" ? groupe : "", role, structure: role === "elu" || role === "habitant" ? "" : structure, tel, email, actif: true, type: auto ? "autoentrepreneur" : "", metier, annuaire: role === "habitant" ? !!b.annuaire : true, created: Date.now(), ch: "", ph: await mdpHash(env, id, mdp), nouveau: true };
   await env.VOTES.put("ta:" + id, JSON.stringify(acc));
   await env.VOTES.put(kMail, id);
-  await env.VOTES.put(kTel, id);
+  if (kTel) await env.VOTES.put(kTel, id);
   const token = newToken();
   await env.VOTES.put("ts:" + token, id, { expirationTtl: SESSION_TTL });
   if (mailOK(env)) {
