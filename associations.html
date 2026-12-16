@@ -691,45 +691,75 @@ html body .bar nav .dd-m{border:1px solid #eee4cc!important;border-radius:12px;b
 </style>
 <style>
 
-#assoc-sec{max-width:1120px;margin:0 auto;padding:0 14px 50px;color:#12141c;font-family:var(--body,Barlow,Arial,sans-serif)}
+#assoc-sec .wrap{max-width:1180px;margin:0 auto;padding:0 16px}
+#assoc-sec .hero{background:var(--ink);color:#fff;padding:44px 0 38px;position:relative;overflow:hidden}
+#assoc-sec .hero:before,#assoc-sec .hero:after{content:"";position:absolute;border-radius:50%;border:36px solid var(--gold);opacity:.2}
+#assoc-sec .hero:before{right:-90px;top:-100px;width:330px;height:330px}
+#assoc-sec .hero:after{right:140px;bottom:-150px;width:240px;height:240px;border-color:#fff;opacity:.07}
+#assoc-sec .kick{font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);font-weight:600}
+#assoc-sec .hero h1{margin:8px 0 12px;font:700 clamp(40px,10vw,110px)/.9 "Barlow Condensed",Arial Narrow,sans-serif;text-transform:uppercase}
+#assoc-sec .hero h1 em{font-style:normal;color:var(--gold)}
+#assoc-sec .hero p{margin:0;max-width:600px;font-size:18px;line-height:1.5;color:#d9d3c4;position:relative;z-index:1}
+#assoc-sec .nums{display:flex;gap:30px;margin-top:22px;position:relative;z-index:1}
+#assoc-sec .nums b{display:block;font:700 52px/1 "Barlow Condensed",Arial Narrow,sans-serif;color:var(--gold)}
+#assoc-sec .nums span{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#d9d3c4}
+#assoc-sec .tag{display:inline-block;margin-top:16px;padding:7px 14px;border:1px solid var(--gold);border-radius:10px;color:var(--gold);font-weight:600;font-size:14px}
+#assoc-sec .cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,170px),1fr));gap:12px;margin:26px 0 8px}
+#assoc-sec .ct{position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;gap:26px;min-height:140px;padding:16px;border-radius:20px;border:3px solid transparent;text-align:left;cursor:pointer;color:inherit;transition:transform .15s}
+#assoc-sec .ct:hover{transform:translateY(-3px)}
+#assoc-sec .ct.on{border-color:var(--ink);box-shadow:0 0 0 3px var(--gold)}
+#assoc-sec .ct svg{position:absolute;right:-8px;top:-8px;opacity:.18;width:96px;height:96px}
+#assoc-sec .ct b{font:700 26px/1 "Barlow Condensed",Arial Narrow,sans-serif;text-transform:uppercase;position:relative}
+#assoc-sec .ct .n{font:700 40px/1 "Barlow Condensed",Arial Narrow,sans-serif;position:relative}
+#assoc-sec .ct.all{background:var(--ink);color:#fff}
+#assoc-sec .bar{position:sticky;top:0;z-index:5;background:var(--cream);padding:12px 0;border-bottom:1px solid var(--line)}
+#assoc-sec .bar .wrap{display:flex;gap:10px;flex-wrap:wrap}
+#assoc-sec .bar input{flex:1 1 240px;min-height:50px;border:2px solid var(--ink);border-radius:14px;padding:0 18px;background:#fff;font-size:17px}
+#assoc-sec .tg{min-height:50px;padding:0 18px;border-radius:14px;border:2px solid var(--ink);background:#fff;font-weight:700;cursor:pointer}
+#assoc-sec .tg.on{background:var(--ink);color:#fff}
+#assoc-sec .stat{padding:14px 0 0;color:var(--mut);font-weight:600}
+#assoc-sec .sec{margin:36px 0 0}
+#assoc-sec .sh{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;border-bottom:4px solid var(--ink);padding-bottom:8px}
+#assoc-sec .sh h2{margin:0;font:700 clamp(34px,6vw,54px)/1 "Barlow Condensed",Arial Narrow,sans-serif;text-transform:uppercase}
+#assoc-sec .sh span{font:700 22px/1 "Barlow Condensed",Arial Narrow,sans-serif;color:var(--mut)}
+#assoc-sec .sub{margin:8px 0 16px;color:var(--mut)}
+#assoc-sec .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:16px}
+#assoc-sec .at{background:#fff;border-radius:24px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 2px 0 var(--line),0 12px 30px rgba(18,20,28,.07);transition:transform .15s,box-shadow .15s}
+#assoc-sec .at:hover{transform:translateY(-4px);box-shadow:0 2px 0 var(--line),0 18px 38px rgba(18,20,28,.14)}
+#assoc-sec .top{position:relative;height:150px;overflow:hidden}
+#assoc-sec .top .art{position:absolute;inset:0;width:100%;height:100%;display:block}
+#assoc-sec .top .cat{position:absolute;left:12px;top:12px;background:#12141c;color:#f5f1e8!important;border-color:#12141c!important}
+#assoc-sec .top .ini{position:absolute;left:0;bottom:0;background:#12141c;color:#f5f1e8!important;padding:4px 16px 2px 12px;font:700 58px/1 'Barlow Condensed',Arial Narrow,sans-serif;border-top-right-radius:22px}
+#assoc-sec .top svg.ic{position:absolute;right:12px;bottom:12px;width:34px;height:34px;color:#12141c;background:#f5f1e8;border-radius:12px;padding:6px}
+#assoc-sec .top .cat{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:4px 10px;border-radius:20px;border:1.5px solid currentColor}
+#assoc-sec .bd{padding:16px 16px 12px;display:flex;flex-direction:column;gap:8px;flex:1}
+#assoc-sec .bd h3{margin:0;font:700 25px/1.02 "Barlow Condensed",Arial Narrow,sans-serif;text-transform:uppercase}
+#assoc-sec .bd .what{margin:0;color:var(--mut);font-size:15px;line-height:1.4}
+#assoc-sec .ln{display:flex;gap:8px;font-size:15.5px;line-height:1.35}
+#assoc-sec .ln svg{flex:0 0 auto;margin-top:2px}
+#assoc-sec .ln.todo{color:var(--mut);font-style:italic}
+#assoc-sec .ac{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 14px 14px}
+#assoc-sec .ac a{display:flex;align-items:center;justify-content:center;gap:7px;min-height:48px;border-radius:14px;font-weight:700;font-size:13.5px;letter-spacing:.04em;text-transform:uppercase;text-decoration:none;border:2px solid var(--ink)}
+#assoc-sec .ac .go{background:var(--ink);color:#fff}
+#assoc-sec .ac .map{background:#fff;color:var(--ink)}
+#assoc-sec .ac .tel{grid-column:1/-1;background:var(--gold);border-color:var(--gold);color:var(--ink)}
+#assoc-sec .ac .add{grid-column:1/-1;background:#fff;border-style:dashed;color:var(--ink)}
+#assoc-sec .chk{align-self:flex-start;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:3px 9px;border-radius:20px;background:#f1d9a5;color:#5b4410}
+#assoc-sec .empty{margin:30px 0;padding:22px;border:2px dashed #cfc7b3;border-radius:14px;color:var(--mut)}
+#assoc-sec .note{margin:50px 0 70px;padding:20px;border-radius:16px;background:#e9dfc6;line-height:1.55}
+#assoc-sec .cats{grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr))!important}
+#assoc-sec .ct{width:auto!important;min-width:0;max-width:none;margin:0;padding:14px;gap:18px;min-height:128px;overflow:hidden}
+#assoc-sec .ct b{font-size:21px;line-height:1.02;overflow-wrap:anywhere;hyphens:auto;max-width:100%}
+#assoc-sec .ct .n{font-size:38px}
+#assoc-sec .bar .wrap{width:100%;max-width:none;margin:0}
+#assoc-sec .bar input{flex:1 1 240px;width:auto!important;min-width:0}
+#assoc-sec .tg{width:auto!important}
+#assoc-sec .at a{width:auto}
+#assoc-sec{--ink:#12141c;--gold:#b8975a;--cream:#f5f1e8;--line:#e0d8c4;--mut:#555a69;max-width:1180px;margin:0 auto;padding:0 0 50px;color:#12141c;font-family:Barlow,"Segoe UI",Arial,sans-serif;text-align:left}
 #assoc-sec button,#assoc-sec input{font:inherit}
-.as-hero{background:#12141c;color:#fff;border-radius:22px;padding:34px 24px;position:relative;overflow:hidden;margin:18px 0 0}
-.as-hero:after{content:"";position:absolute;right:-80px;top:-80px;width:300px;height:300px;border:40px solid #b8975a;border-radius:50%;opacity:.22}
-.as-kick{font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:#b8975a;font-weight:600}
-.as-hero h1{letter-spacing:0;margin:8px 0 12px;font:700 clamp(30px,8.4vw,104px)/.95 "Barlow Condensed",Arial Narrow,sans-serif;text-transform:uppercase;color:#fff}
-.as-hero h1 em{font-style:normal;color:#b8975a;letter-spacing:0}
-.as-hero{overflow:hidden}
-.as-hero p{margin:0;max-width:600px;font-size:18px;line-height:1.5;color:#d9d3c4;position:relative;z-index:1}
-.as-nums{display:flex;gap:28px;margin-top:22px;position:relative;z-index:1}
-.as-nums b{display:block;font:700 50px/1 "Barlow Condensed",Arial Narrow,sans-serif;color:#b8975a}
-.as-nums span{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#d9d3c4}
-.bar2{position:sticky;top:0;z-index:5;background:#f5f1e8;border-bottom:1px solid #e0d8c4;padding:12px 0;margin-top:14px}
-.bar2 input{width:100%;min-height:50px;border:2px solid #12141c;border-radius:14px;padding:0 18px;background:#fff;font-size:17px;box-sizing:border-box}
-.chips{display:flex;gap:8px;overflow-x:auto;padding:12px 0 2px}
-.chip{flex:0 0 auto;min-height:44px;padding:0 16px;border-radius:24px;border:2px solid #12141c;background:#fff;color:#12141c;font-weight:700;font-size:14px;cursor:pointer;white-space:nowrap}
-.chip.on{background:#12141c;color:#fff}.chip i{font-style:normal;opacity:.6;margin-left:6px}
-.stat{padding:16px 0 0;color:#555a69;font-weight:600}
-.cat{margin:30px 0 0}
-.cat h2{margin:0;display:flex;align-items:center;gap:12px;font:700 40px/1 "Barlow Condensed",Arial Narrow,sans-serif;text-transform:uppercase}
-.cat h2 .dot{width:16px;height:16px;border-radius:50%;flex:0 0 auto}
-.cat .sub{margin:6px 0 14px;color:#555a69}
-.as-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:14px}
-.acard{background:#fff;border:1px solid #e0d8c4;border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
-.acard .band{height:8px}.acard .in{padding:16px 16px 12px;display:flex;flex-direction:column;gap:8px;flex:1}
-.acard h3{margin:0;font:700 25px/1.02 "Barlow Condensed",Arial Narrow,sans-serif;text-transform:uppercase}
-.acard .what{margin:0;color:#555a69;font-size:15px;line-height:1.4}
-.arow{display:flex;gap:8px;align-items:flex-start;font-size:16px;line-height:1.35}.arow svg{flex:0 0 auto;margin-top:2px}
-.acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 16px 16px}
-.acts a{display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;border-radius:12px;font-weight:700;font-size:14px;letter-spacing:.04em;text-transform:uppercase;text-decoration:none;border:2px solid #12141c}
-.acts a.go{background:#12141c;color:#fff}.acts a.map{background:#fff;color:#12141c}.acts a.tel{grid-column:1/-1;background:#b8975a;border-color:#b8975a;color:#12141c}
-.chk{align-self:flex-start;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:3px 9px;border-radius:20px;background:#f1d9a5;color:#5b4410}
-.empty{margin:30px 0;padding:22px;border:2px dashed #cfc7b3;border-radius:14px;color:#555a69}
-.as-cta{margin:50px 0 14px;padding:28px 24px;border-radius:22px;background:#12141c;color:#fff;display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between}
-.as-cta h2{margin:0 0 6px;font:700 36px/1 "Barlow Condensed",Arial Narrow,sans-serif;text-transform:uppercase;color:#fff}
-.as-cta p{margin:0;color:#d9d3c4;max-width:540px;line-height:1.5}
-.as-cta a{display:inline-flex;align-items:center;min-height:52px;padding:0 24px;border-radius:12px;background:#b8975a;color:#12141c;font-weight:700;text-transform:uppercase;letter-spacing:.05em;text-decoration:none}
-.as-note{margin:0;color:#555a69;font-size:14px;line-height:1.5}
-
+#assoc-sec h1,#assoc-sec h2,#assoc-sec h3,#assoc-sec p{letter-spacing:normal}
+#assoc-sec .hero{border-radius:22px;margin-top:14px}
+#assoc-sec .wrap{padding:0 14px}
 </style>
 </head>
 <body>
@@ -770,11 +800,13 @@ html body .bar nav .dd-m{border:1px solid #eee4cc!important;border-radius:12px;b
   </div>
 
   <section id="assoc-sec">
-<div class="as-hero"><div class="as-kick">Bondy TV · Les Bondynois</div><h1>Nos <em>associations</em></h1><p>Une association à contacter ? Trouvez-la, appelez-la, ou lancez l'itinéraire jusqu'à sa porte.</p><div class="as-nums"><div><b id="nTot">0</b><span>associations</span></div><div><b id="nCat">0</b><span>catégories</span></div></div></div>
-<div class="bar2"><input id="q" type="search" placeholder="Nom, rue, activité : sport, danse, entraide" aria-label="Rechercher une association"><div class="chips" id="chips"></div></div>
+<div class="hero"><div class="wrap"><div class="kick">Bondy TV · Les Bondynois</div><h1>Nos <em>associations</em></h1><p>Une association à contacter ? Trouvez-la, appelez-la, ou lancez l'itinéraire jusqu'à sa porte.</p><div class="nums"><div><b id="nTot">0</b><span>associations</span></div><div><b id="nCat">0</b><span>rubriques</span></div></div></div></div>
+
+<div class="wrap"><div class="cats" id="cats"></div></div>
+<div class="bar"><div class="wrap"><input id="q" type="search" placeholder="Nom, rue, activité : sport, danse, entraide" aria-label="Rechercher"><button class="tg" id="tgA">Avec itinéraire seulement</button></div></div>
 <div class="stat" id="stat"></div><div id="list"></div>
-<div class="as-cta"><div><h2>Votre association n'y est pas ?</h2><p>Créez votre compte sur Bondy TV, puis envoyez votre fiche : nom, activité, adresse, téléphone. Après relecture, elle apparaît ici.</p></div><a href="/annonces.html">Ajouter mon association</a></div>
-<p class="as-note">Liste établie à partir du forum des associations de la ville (13 septembre 2025) et d'annuaires publics. Les fiches sans adresse n'ont pas encore leurs coordonnées. Le bouton Itinéraire ouvre Google Maps vers l'adresse, depuis la position du visiteur.</p>
+
+<p class="note">Fiches issues du forum des associations de la ville (13 septembre 2025) et d'annuaires publics, pas toutes vérifiées. Les tuiles avec « Coordonnées à compléter » n'ont pas encore d'adresse : la mairie ne donne que les noms.</p>
 </section>
   <footer id="pied"></footer>
 </div>
@@ -1180,6 +1212,7 @@ if(window.matchMedia&&matchMedia("(hover:hover)").matches){var t;d.addEventListe
 <script id="act-js">document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a.sum-a");if(a&&!(window.matchMedia&&matchMedia("(hover:hover)").matches)){e.preventDefault();var d=a.closest("details");if(d)d.open=!d.open}});</script>
 <script>
 (function(){
+
 var C=[
 ["sport","Sport","#254a7a","Clubs et fédérations sportives"],
 ["solid","Solidarité et entraide","#8a3b2c","Aide alimentaire, accompagnement, accueil"],
@@ -1370,39 +1403,68 @@ var A=[
 ["pro","Association des commerçants et artisans de la ville de Bondy","Commerçants et artisans","22 rue Roger Salengro","",0],
 ["pro","UFC-Que Choisir Seine-Saint-Denis Ouest","Défense des consommateurs","22 place de la République","06 42 01 07 89",0]
 ];
-var cur="",q="";
+
+var IC={"sport": "M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3", "solid": "M12 21s-8-5.5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.5-8 11-8 11z", "jeun": "M8 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM16 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM2 20c0-3 3-5 6-5s6 2 6 5M14 15c3 0 8 1 8 5", "cult": "M9 18V5l11-2v13M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM20 16a3 3 0 1 1-6 0 3 3 0 0 1 6 0z", "comm": "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18", "pro": "M4 8h16l-1 12H5zM9 8a3 3 0 0 1 6 0", "citoy": "M3 20V9l9-6 9 6v11M9 20v-6h6v6", "polit": "M4 21V4M4 5h13l-2 4 2 4H4", "emploi": "M3 8h18v12H3zM9 8V5h6v3M3 13h18", "env": "M5 19c0-8 5-14 14-14 0 9-6 14-14 14zM5 19c3-4 6-7 9-9"};
+var cur="",q="",onlyA=false;
 function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
 function dest(a){return encodeURIComponent(a[3]+(/bondy/i.test(a[3])?"":", 93140 Bondy")+", France")}
-function tel(t){return t.replace(/\s/g,"")}
-var ICP='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>';
-var ICT='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>';
-var ICG='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12l16-8-8 16-2-6z"/></svg>';
-var ICM='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/></svg>';
-function chips(){
-  var h='<button class="chip'+(cur===""?" on":"")+'" data-c="">Toutes<i>'+A.length+'</i></button>';
-  C.forEach(function(c){var n=A.filter(function(a){return a[0]===c[0]}).length;h+='<button class="chip'+(cur===c[0]?" on":"")+'" data-c="'+c[0]+'">'+esc(c[1])+'<i>'+n+'</i></button>'});
-  document.getElementById("chips").innerHTML=h;
+function ini(n){var w=n.replace(/[(),.'’]/g," ").split(/\s+/).filter(function(x){return x.length>2&&!/^(les?|des?|du|la|association|club|centre|pour|bondy|and)$/i.test(x)});if(!w.length)w=n.split(/\s+/);return (w[0][0]+(w[1]?w[1][0]:(w[0][1]||""))).toUpperCase()}
+
+function hs(s){var h=2166136261;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
+function rnd(seed){var x=seed||1;return function(){x^=x<<13;x>>>=0;x^=x>>>17;x^=x<<5;x>>>=0;return x/4294967296}}
+function art(name,base){
+  var r=rnd(hs(name)),pal=[base,"#12141c","#b8975a","#f5f1e8","#e9dfc6",base],S=70,o="";
+  var bg=pal[Math.floor(r()*5)];
+  o+='<rect width="280" height="150" fill="'+base+'"/>';
+  for(var y=0;y<2;y++)for(var x=0;x<4;x++){
+    var cx=x*S,cy=y*S+5,cb=pal[Math.floor(r()*6)],cf=pal[Math.floor(r()*6)];
+    if(cf===cb)cf=pal[(pal.indexOf(cb)+2)%5];
+    var k=Math.floor(r()*7),rot=Math.floor(r()*4)*90;
+    o+='<g transform="translate('+cx+' '+cy+')"><rect width="'+S+'" height="'+S+'" fill="'+cb+'"/><g transform="rotate('+rot+' 35 35)" fill="'+cf+'" stroke="'+cf+'">';
+    if(k==0)o+='<circle cx="35" cy="35" r="26" stroke="none"/>';
+    else if(k==1)o+='<path d="M0 70V0a70 70 0 0 1 70 70z" stroke="none"/>';
+    else if(k==2)o+='<path d="M0 35a35 35 0 0 1 70 0z" stroke="none"/>';
+    else if(k==3)o+='<path d="M0 0H70L0 70z" stroke="none"/>';
+    else if(k==4)o+='<rect x="14" y="14" width="42" height="42" stroke="none"/>';
+    else if(k==5)o+='<path d="M0 12H70M0 35H70M0 58H70" fill="none" stroke-width="9"/>';
+    else o+='<circle cx="35" cy="35" r="22" fill="none" stroke-width="10"/>';
+    o+='</g></g>';
+  }
+  return '<svg class="art" viewBox="0 0 280 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">'+o+'</svg>';
+}
+var DARK={jeun:1,cult:1,pro:1};
+function P(k){return '<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+IC[k]+'"/></svg>'}
+var SP='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>';
+var ST='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>';
+var SG='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12l16-8-8 16-2-6z"/></svg>';
+var SM='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/></svg>';
+function drawCats(){
+  var h='<button class="ct all'+(cur===""?" on":"")+'" data-c=""><span class="n">'+A.length+'</span><b>Toutes les associations</b></button>';
+  C.forEach(function(c){var n=A.filter(function(a){return a[0]===c[0]}).length,fg=DARK[c[0]]?"#12141c":"#fff";
+    h+='<button class="ct'+(cur===c[0]?" on":"")+'" data-c="'+c[0]+'" style="background:'+c[2]+';color:'+fg+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="'+IC[c[0]]+'"/></svg><span class="n">'+n+'</span><b>'+esc(c[1])+'</b></button>'});
+  document.getElementById("cats").innerHTML=h;
 }
 function draw(){
   var h="",n=0;
   C.forEach(function(c){
     if(cur&&cur!==c[0])return;
-    var rows=A.filter(function(a){return a[0]===c[0]&&(!q||(a[1]+" "+a[2]+" "+a[3]+" "+c[1]).toLowerCase().indexOf(q)>-1)}).sort(function(x,y){return x[1].localeCompare(y[1],"fr")});
-    if(!rows.length)return;
-    n+=rows.length;
-    h+='<section class="cat"><h2><span class="dot" style="background:'+c[2]+'"></span>'+esc(c[1])+'</h2><p class="sub">'+esc(c[3])+'</p><div class="as-grid">';
+    var fg=DARK[c[0]]?"#12141c":"#fff";
+    var rows=A.filter(function(a){return a[0]===c[0]&&(!onlyA||a[3])&&(!q||(a[1]+" "+a[2]+" "+a[3]+" "+c[1]).toLowerCase().indexOf(q)>-1)}).sort(function(x,y){return x[1].localeCompare(y[1],"fr")});
+    if(!rows.length)return;n+=rows.length;
+    h+='<section class="sec"><div class="sh"><h2>'+esc(c[1])+'</h2><span>'+rows.length+'</span></div><p class="sub">'+esc(c[3])+'</p><div class="grid">';
     rows.forEach(function(a){
-      h+='<article class="acard"><div class="band" style="background:'+c[2]+'"></div><div class="in">'+(a[5]==1?'<span class="chk">Adresse à vérifier</span>':a[5]==2?'<span class="chk">Coordonnées à ajouter</span>':"")+'<h3>'+esc(a[1])+'</h3><p class="what">'+esc(a[2])+'</p><div class="arow">'+ICP+'<span><b>'+esc(a[3])+'</b><br>93140 Bondy</span></div>'+(a[4]?'<div class="arow">'+ICT+'<span><b>'+esc(a[4])+'</b></span></div>':'')+'</div>'+(a[3]?'<div class="acts">'+(a[4]?'<a class="tel" href="tel:'+tel(a[4])+'">'+ICT+' Appeler</a>':'')+'<a class="go" href="https://www.google.com/maps/dir/?api=1&destination='+dest(a)+'" target="_blank" rel="noopener">'+ICG+' Itinéraire</a><a class="map" href="https://www.google.com/maps/search/?api=1&query='+dest(a)+'" target="_blank" rel="noopener">'+ICM+' Plan</a></div>':'')+'</article>';
+      h+='<article class="at"><div class="top">'+art(a[1],c[2])+'<span class="cat">'+esc(c[1])+'</span><span class="ini">'+esc(ini(a[1]))+'</span>'+P(c[0]).replace('<svg ','<svg class="ic" ')+'</div><div class="bd">'+(a[5]==1?'<span class="chk">Adresse à vérifier</span>':'')+'<h3>'+esc(a[1])+'</h3><p class="what">'+esc(a[2])+'</p>'+(a[3]?'<div class="ln">'+SP+'<span><b>'+esc(a[3])+'</b><br>93140 Bondy</span></div>':'<div class="ln todo">'+SP+'<span>Coordonnées à compléter</span></div>')+(a[4]?'<div class="ln">'+ST+'<span><b>'+esc(a[4])+'</b></span></div>':'')+'</div><div class="ac">'+(a[4]?'<a class="tel" href="tel:'+a[4].replace(/\s/g,"")+'">'+ST+' Appeler</a>':'')+(a[3]?'<a class="go" href="https://www.google.com/maps/dir/?api=1&destination='+dest(a)+'" target="_blank" rel="noopener">'+SG+' Itinéraire</a><a class="map" href="https://www.google.com/maps/search/?api=1&query='+dest(a)+'" target="_blank" rel="noopener">'+SM+' Plan</a>':'<a class="add" href="mailto:tvbondy@gmail.com?subject='+encodeURIComponent("Coordonnées : "+a[1])+'">Envoyer les coordonnées</a>')+'</div></article>';
     });
     h+='</div></section>';
   });
-  document.getElementById("list").innerHTML=h||'<p class="empty">Aucune association ne correspond. Essayez un autre mot.</p>';
+  document.getElementById("list").innerHTML=h||'<p class="empty">Aucune association ne correspond.</p>';
   document.getElementById("stat").textContent=n+" association"+(n>1?"s":"")+" affichée"+(n>1?"s":"");
 }
 document.getElementById("nTot").textContent=A.length;document.getElementById("nCat").textContent=C.length;
-document.getElementById("chips").addEventListener("click",function(e){var b=e.target.closest(".chip");if(!b)return;cur=b.getAttribute("data-c");chips();draw()});
+document.getElementById("cats").addEventListener("click",function(e){var b=e.target.closest(".ct");if(!b)return;cur=b.getAttribute("data-c");drawCats();draw();document.querySelector(".bar").scrollIntoView({behavior:"smooth"})});
 document.getElementById("q").addEventListener("input",function(e){q=e.target.value.trim().toLowerCase();draw()});
-chips();draw();
+document.getElementById("tgA").addEventListener("click",function(e){onlyA=!onlyA;e.target.classList.toggle("on",onlyA);draw()});
+drawCats();draw();
 
 })();
 </script>
