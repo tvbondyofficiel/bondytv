@@ -1187,6 +1187,7 @@ var C=[
 ["cult","Culture et loisirs","#c98fa3","Danse, musique, arts, centres culturels"],
 ["comm","Communautés et origines","#3b3e48","Associations de solidarité entre compatriotes"],
 ["pro","Commerce et droits","#b8975a","Commerçants, consommateurs, accompagnement"],
+["polit","Vie politique","#12141c","Listes et groupes présentés aux municipales 2026, toutes couleurs confondues, par ordre alphabétique"],
 ["citoy","Citoyenneté et vie du quartier","#6b5b95","Collectifs d'habitants, associations de quartier, éducation"]
 ];
 // [cat, nom, activité, adresse, téléphone, à vérifier]
@@ -1265,6 +1266,12 @@ var A=[
 ["citoy","Association Enfance et Internet","Enfance et internet","31 avenue Henri Varagnat","",0],
 ["citoy","Les Chemins du Cœur","Association","18 avenue de Verdun","",0],
 ["sport","Les Cavaliers Bondyssants","Équitation","esplanade Claude Fuzier","",1],
+["polit","Avec Stephen Hervé, continuons ensemble pour l\'avenir de Bondy","Liste aux municipales 2026, conduite par Stephen Hervé (divers droite)","","",2],
+["polit","Bondy Autrement","Liste aux municipales 2026, conduite par Atika Rachdi (divers gauche)","","",2],
+["polit","Bondy à venir","Liste aux municipales 2026, conduite par Cathy Jankowski","","",2],
+["polit","Bondy, ce qui nous rassemble","Liste aux municipales 2026, conduite par Frédéric Mallozzi","","",2],
+["polit","Être Bondy","Liste aux municipales 2026, conduite par Mehmet Özgüner (gauche, La France insoumise)","","",2],
+["polit","Le Printemps Bondynois","Liste aux municipales 2026, conduite par Mohamed Moghrani (divers gauche)","","",2],
 ["pro","Association des commerçants et artisans de la ville de Bondy","Commerçants et artisans","22 rue Roger Salengro","",0],
 ["pro","UFC-Que Choisir Seine-Saint-Denis Ouest","Défense des consommateurs","22 place de la République","06 42 01 07 89",0]
 ];
@@ -1290,7 +1297,7 @@ function draw(){
     n+=rows.length;
     h+='<section class="cat"><h2><span class="dot" style="background:'+c[2]+'"></span>'+esc(c[1])+'</h2><p class="sub">'+esc(c[3])+'</p><div class="as-grid">';
     rows.forEach(function(a){
-      h+='<article class="acard"><div class="band" style="background:'+c[2]+'"></div><div class="in">'+(a[5]?'<span class="chk">Adresse à vérifier</span>':"")+'<h3>'+esc(a[1])+'</h3><p class="what">'+esc(a[2])+'</p><div class="arow">'+ICP+'<span><b>'+esc(a[3])+'</b><br>93140 Bondy</span></div>'+(a[4]?'<div class="arow">'+ICT+'<span><b>'+esc(a[4])+'</b></span></div>':'')+'</div><div class="acts">'+(a[4]?'<a class="tel" href="tel:'+tel(a[4])+'">'+ICT+' Appeler</a>':'')+'<a class="go" href="https://www.google.com/maps/dir/?api=1&destination='+dest(a)+'" target="_blank" rel="noopener">'+ICG+' Itinéraire</a><a class="map" href="https://www.google.com/maps/search/?api=1&query='+dest(a)+'" target="_blank" rel="noopener">'+ICM+' Plan</a></div></article>';
+      h+='<article class="acard"><div class="band" style="background:'+c[2]+'"></div><div class="in">'+(a[5]==1?'<span class="chk">Adresse à vérifier</span>':a[5]==2?'<span class="chk">Coordonnées à ajouter</span>':"")+'<h3>'+esc(a[1])+'</h3><p class="what">'+esc(a[2])+'</p><div class="arow">'+ICP+'<span><b>'+esc(a[3])+'</b><br>93140 Bondy</span></div>'+(a[4]?'<div class="arow">'+ICT+'<span><b>'+esc(a[4])+'</b></span></div>':'')+'</div>'+(a[3]?'<div class="acts">'+(a[4]?'<a class="tel" href="tel:'+tel(a[4])+'">'+ICT+' Appeler</a>':'')+'<a class="go" href="https://www.google.com/maps/dir/?api=1&destination='+dest(a)+'" target="_blank" rel="noopener">'+ICG+' Itinéraire</a><a class="map" href="https://www.google.com/maps/search/?api=1&query='+dest(a)+'" target="_blank" rel="noopener">'+ICM+' Plan</a></div>':'')+'</article>';
     });
     h+='</div></section>';
   });
