@@ -472,3 +472,21 @@
 document.addEventListener("toggle",function(e){var d=e.target;if(!d||!d.matches||!d.matches("nav details.dd"))return;if(d.open){document.querySelectorAll("nav details.dd[open]").forEach(function(o){if(o!==d)o.open=false});pos(d)}},true);
 document.addEventListener("click",function(e){if(!e.target.closest||e.target.closest("nav details.dd"))return;document.querySelectorAll("nav details.dd[open]").forEach(function(o){o.open=false})});
 window.addEventListener("scroll",function(){document.querySelectorAll("nav details.dd[open]").forEach(function(o){pos(o)})},{passive:true})})();
+
+/* onglets de regroupement : pages d'une meme famille reunies sous une seule entree du menu */
+(function(){try{
+var G=[[["/articles.html","Articles"],["/fables.html","Les fables du mois"],["/tribune.html","Tribune des élus"]],
+[["/magazine/n2.html","Le magazine"],["/numeros.html","Numéros PDF"]],
+[["/videos.html","Vidéos"],["/bref.html","Bondy en bref"]],
+[["/annonces.html","Annonces"],["/besoins.html","Petites annonces"]],
+[["/annuaire.html","Annuaire"],["/associations.html","Associations"],["/adresses.html","Adresses utiles"]]];
+var p=location.pathname.replace(/\/index\.html$/,"/");if(!/\.html$/.test(p)&&p!=="/")p+=".html";
+var g=null;G.forEach(function(x){x.forEach(function(y){if(y[0]===p)g=x})});
+if(!g||document.querySelector(".subtabs"))return;
+var st=document.createElement("style");
+st.textContent=".subtabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 0;padding:0;justify-content:center}.subtabs a{display:inline-flex;align-items:center;min-height:40px;padding:0 18px;border-radius:999px;border:1.5px solid #1c3f96;color:#0e2a66;background:#fff;font:600 15px/1 Inter,system-ui,sans-serif;text-decoration:none;white-space:nowrap}.subtabs a:hover{background:#eef3fc}.subtabs a[aria-current=page]{background:#2f6bdc;border-color:#2f6bdc;color:#fff}@media(max-width:700px){.subtabs{gap:6px}.subtabs a{min-height:38px;padding:0 14px;font-size:14px}}";
+document.head.appendChild(st);
+var d=document.createElement("div");d.className="subtabs";d.setAttribute("role","navigation");d.setAttribute("aria-label","Dans cette rubrique");
+d.innerHTML=g.map(function(y){return '<a href="'+y[0]+'"'+(y[0]===p?' aria-current="page"':'')+'>'+y[1]+'</a>'}).join("");
+var bar=document.querySelector(".bar");if(bar)bar.parentNode.insertBefore(d,bar.nextSibling);
+}catch(e){}})();
