@@ -466,3 +466,9 @@
     document.head.appendChild(st);
   } catch (e) {}
 })();
+
+/* menu mobile : un seul sous-menu ouvert, place sous la barre */
+(function(){function pos(d){var n=d.closest("nav");if(!n)return;var r=n.getBoundingClientRect();document.documentElement.style.setProperty("--ddtop",Math.round(r.bottom+4)+"px")}
+document.addEventListener("toggle",function(e){var d=e.target;if(!d||!d.matches||!d.matches("nav details.dd"))return;if(d.open){document.querySelectorAll("nav details.dd[open]").forEach(function(o){if(o!==d)o.open=false});pos(d)}},true);
+document.addEventListener("click",function(e){if(!e.target.closest||e.target.closest("nav details.dd"))return;document.querySelectorAll("nav details.dd[open]").forEach(function(o){o.open=false})});
+window.addEventListener("scroll",function(){document.querySelectorAll("nav details.dd[open]").forEach(function(o){pos(o)})},{passive:true})})();
