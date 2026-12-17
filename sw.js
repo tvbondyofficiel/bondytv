@@ -1,4 +1,4 @@
-const VERSION = "bondy-tv-v863";
+const VERSION = "bondy-tv-v864";
 const SHELL = ["/", "/manifest.webmanifest", "/icons/icon-192.png", "/icons/icon-512.png", "/icons/apple-touch-icon.png"];
 
 self.addEventListener("install", (e) => {
