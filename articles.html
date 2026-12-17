@@ -1272,6 +1272,7 @@ function go(){
   arts.forEach(function(a){var ok=!t||norm(a.textContent).indexOf(t)>-1;a.classList.toggle('ar-no',!ok);if(ok&&!a.hidden)n++});
   secs.forEach(function(sc){var v=[].some.call(sc.querySelectorAll('.art'),function(a){return !a.hidden&&!a.classList.contains('ar-no')});sc.classList.toggle('ar-empty-s',!v)});
   info.textContent=n+' article'+(n>1?'s':'')+(t?' pour « '+q.value.trim()+' »':'')}
+ try{var iq=new URLSearchParams(location.search).get('q');if(iq)q.value=iq}catch(e){}
  q.addEventListener('input',upd);F.addEventListener('click',function(){setTimeout(upd,0)});upd();
  return true}
 var n=0,t=setInterval(function(){if(go()||++n>60)clearInterval(t)},150);
