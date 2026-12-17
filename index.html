@@ -709,32 +709,58 @@ body{padding-left:100px!important}
 html{overflow-x:clip}
 </style>
 <style id="accueil-bas">
-#bt-bas{width:100vw;margin:0 0 0 calc(50% - 50vw);font-family:Barlow,Arial,sans-serif;color:#12141c}
-#bt-bas h3,#bt-bas p,#bt-bas h4,#bt-bas .na a,#bt-bas .feat p{letter-spacing:0!important;text-transform:none!important;font-family:Barlow,Arial,sans-serif}#bt-bas h2.bh{letter-spacing:0!important;margin:0 0 28px;font:800 clamp(36px,4.6vw,58px)/1 var(--display,Impact,Arial Narrow,sans-serif);text-transform:uppercase;color:#b8975a;text-align:left}
-#bt-bas .bt-act{padding:30px max(24px,6vw) 70px;background:#fff}
-#bt-bas .na{display:grid;grid-template-columns:1.2fr 1fr;gap:34px}
-#bt-bas .na a{color:inherit;text-decoration:none}
-#bt-bas .na .big img{width:100%;height:340px;object-fit:cover;display:block}
-#bt-bas .na h3{font-size:25px;line-height:1.15;margin:14px 0 8px}
-#bt-bas .na .tag{display:inline-block;background:#12141c;color:#fff;padding:3px 10px;font-size:14px;margin-right:8px}
-#bt-bas .na p{color:#555a69;margin:8px 0 0;line-height:1.45}
-#bt-bas .na .side{display:flex;flex-direction:column;gap:22px}.na .side a{display:flex;gap:18px}.na .side img{width:180px;height:120px;object-fit:cover;flex:none}.na .side h3{font-size:20px;margin:0 0 6px}
-#bt-bas .ph0{background:#e6dcc4}
-#bt-bas .btn2{display:inline-block;padding:15px 26px;border-radius:40px;text-decoration:none;font-weight:700;margin:8px 10px 0 0;background:#b8975a;color:#12141c}
-#bt-bas .btn2.o{background:none;border:1px solid #b8975a;color:#fff}
-#bt-bas .sortir{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);background:#f6f4ef}
-#bt-bas .sortir .l{background:#12141c;color:#fff;padding:60px max(24px,6vw)}
-#bt-bas .chips{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px}#bt-bas .chips a{border:1px solid #b8975a;color:#fff;padding:9px 14px;font-size:16px;text-decoration:none}
-#bt-bas .sortir .r{padding:60px 5vw;display:flex;flex-direction:column;gap:26px}
-#bt-bas .ev{display:flex;gap:18px;text-decoration:none;color:inherit}.ev .dd{width:90px;flex:none;background:#12141c;color:#fff;text-align:center;padding:12px 4px;align-self:flex-start}.ev .dd b{display:block;font:800 34px/1 var(--display,Impact,Arial);color:#b8975a}.ev .dd span{font-size:13px;text-transform:uppercase;letter-spacing:.08em}
-#bt-bas .ev h4{margin:0 0 6px;font-size:22px}#bt-bas .ev p{margin:2px 0;color:#444}.ev .d{color:#8a3b2c;font-weight:700}
-#bt-bas .feat{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center;padding:80px max(24px,6vw)}
-#bt-bas .feat img{width:100%;aspect-ratio:1/1;object-fit:cover}#bt-bas .feat p{font-size:20px;line-height:1.5}#bt-bas .feat h2.bh{color:#b8975a}
-#bt-bas .terr{background:#12141c;color:#fff;padding:60px max(24px,6vw)}#bt-bas .terr .lk{display:flex;gap:34px;flex-wrap:wrap;margin-top:18px}#bt-bas .terr .lk a{color:#fff;font-size:18px}
-#bt-bas .mag{display:grid;grid-template-columns:280px 1fr;gap:50px;align-items:center;padding:70px 14vw;background:#f6f4ef}#bt-bas .mag img{width:100%;box-shadow:0 10px 30px rgba(0,0,0,.25)}#bt-bas .mag h3{font-size:26px;margin:0 0 10px}
-#bt-bas .nl{background:#b8975a;color:#12141c;text-align:center;padding:60px 6vw}#bt-bas .nl h3{font-size:34px;margin:0 0 8px}#bt-bas .nl .btn2{background:#12141c;color:#fff}
+#bt-bas{width:100vw;margin:30px 0 0 calc(50% - 50vw);font-family:Barlow,Arial,sans-serif;color:#12141c;--o:#b8975a;--n:#12141c;--b:#f4f1ea;--r:#8a3b2c;text-align:left}
+#bt-bas *{box-sizing:border-box}
+#bt-bas .disp,#bt-bas h2,#bt-bas h3,#bt-bas h4{font-family:var(--display,'Barlow Condensed',Impact,Arial Narrow,sans-serif);text-transform:uppercase;font-weight:800;letter-spacing:.01em}
+#bt-bas p,#bt-bas a,#bt-bas li{letter-spacing:0;text-transform:none;font-family:Barlow,Arial,sans-serif}
+#bt-bas .tick{background:var(--n);color:#fff;overflow:hidden;white-space:nowrap;border-top:3px solid var(--o);border-bottom:3px solid var(--o)}
+#bt-bas .tick div{display:inline-block;padding:14px 0;animation:btmq 38s linear infinite}#bt-bas .tick span{font:800 22px var(--display,Impact,Arial Narrow,sans-serif);text-transform:uppercase;letter-spacing:.06em;margin:0 28px}#bt-bas .tick i{color:var(--o);font-style:normal}
+@keyframes btmq{to{transform:translateX(-50%)}}
+#bt-bas .sec{padding:90px max(24px,6vw) 40px}
+#bt-bas .kick{display:flex;align-items:baseline;gap:18px;flex-wrap:wrap;margin-bottom:34px}#bt-bas .kick h2{margin:0;font-size:clamp(54px,9vw,128px);line-height:.85;color:var(--n);text-align:left}#bt-bas .kick h2 em{font-style:normal;color:transparent;-webkit-text-stroke:2px var(--o)}#bt-bas .kick small{font:700 15px Barlow,Arial;letter-spacing:.2em;text-transform:uppercase;color:var(--o)}
+#bt-bas .mos{display:grid;grid-template-columns:repeat(12,1fr);grid-auto-rows:150px;gap:16px}
+#bt-bas .c{position:relative;overflow:hidden;border-radius:6px;background:#000;color:#fff;text-decoration:none;display:block;isolation:isolate;transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s}
+#bt-bas .c img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform 1.1s cubic-bezier(.2,.8,.2,1)}
+#bt-bas .c:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(18,20,28,0) 30%,rgba(18,20,28,.88))}
+#bt-bas .c:hover{transform:translateY(-6px);box-shadow:0 24px 50px rgba(18,20,28,.35)}#bt-bas .c:hover img{transform:scale(1.07)}
+#bt-bas .c .t{position:absolute;left:22px;right:22px;bottom:20px}#bt-bas .c h3{margin:8px 0 0;font-size:clamp(24px,2.6vw,38px);line-height:1;color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.5)}
+#bt-bas .c .n{position:absolute;right:16px;top:-6px;font:800 120px/1 var(--display,Impact,Arial);color:transparent;-webkit-text-stroke:2px rgba(255,255,255,.75);z-index:1}
+#bt-bas .st{display:inline-block;background:var(--o);color:var(--n);font:800 14px Barlow,Arial;letter-spacing:.14em;text-transform:uppercase;padding:5px 11px;transform:rotate(-2.5deg)}
+#bt-bas .m1{grid-column:span 7;grid-row:span 4}#bt-bas .m2,#bt-bas .m3{grid-column:span 5;grid-row:span 2}
+#bt-bas .m1 h3{font-size:clamp(34px,4.6vw,66px)}#bt-bas .m1 .t p{margin:10px 0 0;max-width:520px;font-size:18px;color:#ece6d6}
+#bt-bas .more{display:inline-flex;gap:12px;margin-top:34px;font:800 20px var(--display,Impact,Arial);text-transform:uppercase;letter-spacing:.08em;color:var(--n);text-decoration:none;border-bottom:3px solid var(--o);padding-bottom:4px}
+#bt-bas .ag{background:var(--n);color:#fff;margin-top:70px;padding:100px max(24px,6vw);position:relative;overflow:hidden}
+#bt-bas .ag:before{content:"AGENDA";position:absolute;right:-1vw;top:-2vw;font:800 clamp(120px,24vw,360px)/.8 var(--display,Impact,Arial);color:transparent;-webkit-text-stroke:2px rgba(184,151,90,.28);pointer-events:none}
+#bt-bas .ag .kick h2{color:#fff}#bt-bas .ag .kick{position:relative}
+#bt-bas .tk{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px;position:relative}
+#bt-bas .bil{display:flex;background:var(--b);color:var(--n);border-radius:10px;position:relative;text-decoration:none;transition:transform .4s;filter:drop-shadow(0 10px 20px rgba(0,0,0,.4))}#bt-bas .bil:hover{transform:rotate(-1.2deg) translateY(-6px)}
+#bt-bas .bil .dt{width:108px;flex:none;background:var(--o);display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:10px 0 0 10px;padding:18px 0;position:relative}
+#bt-bas .bil .dt b{font:800 58px/.9 var(--display,Impact,Arial)}#bt-bas .bil .dt span{font:800 17px Barlow,Arial;letter-spacing:.16em;text-transform:uppercase}
+#bt-bas .bil .dt:after{content:"";position:absolute;right:-1px;top:8px;bottom:8px;border-right:3px dotted var(--n);opacity:.55}
+#bt-bas .bil .in{padding:20px 22px}#bt-bas .bil h4{margin:0 0 6px;font-size:28px;line-height:1}#bt-bas .bil p{margin:3px 0;color:#444}#bt-bas .bil .h{color:var(--r);font-weight:800}
+#bt-bas .bil:before,#bt-bas .bil:after{content:"";position:absolute;left:100px;width:18px;height:18px;border-radius:50%;background:var(--n);z-index:2}#bt-bas .bil:before{top:-9px}#bt-bas .bil:after{bottom:-9px}
+#bt-bas .bcta{display:flex;gap:14px;flex-wrap:wrap;margin-top:44px;position:relative}
+#bt-bas .bbt{display:inline-block;padding:16px 30px;border-radius:50px;font-weight:800;text-decoration:none;letter-spacing:.06em;text-transform:uppercase;font-size:15px;background:var(--o);color:var(--n)}#bt-bas .bbt.o{background:none;border:2px solid var(--o);color:#fff}
+#bt-bas .big{position:relative;height:min(86vh,760px);overflow:hidden;color:#fff;display:flex;align-items:flex-end}
+#bt-bas .big img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}#bt-bas .big:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(18,20,28,.85),rgba(18,20,28,.15) 70%)}
+#bt-bas .big .t{position:relative;z-index:2;padding:0 max(24px,6vw) 70px;max-width:900px}#bt-bas .big h2{margin:14px 0 18px;font-size:clamp(50px,8vw,120px);line-height:.88;color:#fff;text-align:left}#bt-bas .big p{font-size:21px;max-width:560px;color:#f1ead8}
+#bt-bas .mg{display:grid;grid-template-columns:minmax(0,420px) 1fr;gap:70px;align-items:center;padding:110px 8vw;background:radial-gradient(circle at 25% 40%,#3a2f1c,#12141c 70%);color:#fff}
+#bt-bas .cov{perspective:1200px}#bt-bas .cov img{width:100%;display:block;border-radius:4px;box-shadow:0 40px 70px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.1);transform:rotateY(-16deg) rotateX(3deg);transition:transform .8s}#bt-bas .cov:hover img{transform:rotateY(-3deg)}
+#bt-bas .mg h2,#bt-bas .at h2{margin:12px 0;font-size:clamp(54px,7vw,100px);line-height:.88;text-align:left}#bt-bas .mg h2{color:#fff}#bt-bas .mg h2 em{font-style:normal;color:var(--o)}#bt-bas .mg p{font-size:20px;color:#ddd}
+#bt-bas .at{display:grid;grid-template-columns:1fr minmax(0,560px);gap:60px;align-items:center;padding:110px 8vw;background:var(--b)}
+#bt-bas .at h2 em{font-style:normal;color:transparent;-webkit-text-stroke:2px var(--o)}#bt-bas .at p{font-size:20px;color:#444}
+#bt-bas .at ul{list-style:none;padding:0;margin:20px 0 0;display:flex;flex-wrap:wrap;gap:10px}#bt-bas .at li{border:2px solid var(--n);padding:8px 14px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;font-size:14px}
+#bt-bas .ed{background:#2a2d38;border-radius:14px;padding:22px;display:flex;gap:16px;box-shadow:0 30px 60px rgba(18,20,28,.35);transform:rotate(1.5deg)}
+#bt-bas .ed .tl{display:flex;flex-direction:column;gap:8px}#bt-bas .ed .tl i{width:38px;height:38px;border-radius:8px;background:#3a3e4c;border:1px solid #555}
+#bt-bas .ed .sh{position:relative;flex:1;aspect-ratio:3/4;background:var(--n);overflow:hidden}
+#bt-bas .ed .sh b{position:absolute;left:12%;top:16%;right:12%;color:#fff;font:800 clamp(30px,4.2vw,54px)/.92 var(--display,Impact,Arial);text-transform:uppercase;outline:2px solid #2b6cb0;padding:4px;transform:rotate(-6deg)}
+#bt-bas .ed .sh b:before{content:"";position:absolute;left:50%;top:-32px;width:2px;height:30px;background:#2b6cb0}#bt-bas .ed .sh b:after{content:"";position:absolute;left:50%;top:-44px;width:22px;height:22px;margin-left:-11px;border-radius:50%;background:#2b6cb0;border:3px solid #fff}
+#bt-bas .ed .sh em{position:absolute;left:12%;bottom:14%;width:46%;height:38px;background:var(--o)}#bt-bas .ed .sh s{position:absolute;right:12%;bottom:12%;width:62px;height:62px;border-radius:50%;background:var(--r)}
+#bt-bas .nl{background:var(--o);padding:80px 6vw;text-align:center;color:var(--n)}#bt-bas .nl h2{margin:0 0 10px;font-size:clamp(44px,7vw,92px);line-height:.9}#bt-bas .nl p{font-size:20px;margin:0 0 26px}#bt-bas .nl .bbt{background:var(--n);color:#fff}
+#bt-bas.armed .rv:not(.on){opacity:0;transform:translateY(34px)}#bt-bas .rv{transition:opacity .9s,transform .9s}
 @media(min-width:1101px){#bt-bas{width:calc(100vw - 100px);margin-left:calc(50% - 50vw + 50px)}}
-@media(max-width:820px){#bt-bas .na,#bt-bas .sortir,#bt-bas .feat,#bt-bas .mag{grid-template-columns:1fr}#bt-bas .mag{padding:50px 6vw}#bt-bas .na .side img{width:120px;height:90px}}
+@media(max-width:860px){#bt-bas .mos{grid-template-columns:1fr;grid-auto-rows:auto}#bt-bas .m1,#bt-bas .m2,#bt-bas .m3{grid-column:auto;grid-row:auto;height:330px}#bt-bas .m1{height:440px}#bt-bas .mg,#bt-bas .at{grid-template-columns:1fr;padding:70px 8vw}#bt-bas .cov{max-width:300px}#bt-bas .c .n{font-size:90px}}
+@media(prefers-reduced-motion:reduce){#bt-bas .tick div{animation:none}#bt-bas .rv{opacity:1;transform:none;transition:none}}
 </style>
 </head>
 <body>
@@ -795,31 +821,32 @@ html{overflow-x:clip}
     </div>
     <p class="found-all"><a href="/essentiel.html">Tout l’essentiel de Bondy TV →</a></p>
   </section>
-<div id="bt-bas"><section class="bt-act" id="bt-act"><h2 class="bh">Nos actualités</h2><div class="na" id="bt-na"></div><p style="text-align:center;margin-top:38px"><a class="btn2" href="/articles.html">Voir tous les articles</a></p></section>
-<div class="sortir"><div class="l"><h2 class="bh">Si on sortait ?</h2><div class="chips"><a href="/agenda.html">Culture et loisirs</a><a href="/agenda.html">Sport</a><a href="/agenda.html">Solidarité</a><a href="/agenda.html">Jeunesse</a><a href="/agenda.html">Citoyenneté</a></div><a class="btn2" href="/agenda.html">Voir tout l'agenda</a><a class="btn2 o" href="/agenda.html">Proposer un événement</a></div><div class="r" id="bt-ev"></div></div>
-<div class="feat" id="bt-feat" hidden></div>
-<div class="terr"><h2 class="bh">Mon quartier</h2><p style="margin:0;font-size:18px">Retrouvez les adresses utiles, les associations et les habitants près de chez vous.</p><div class="lk"><a href="/adresses.html">Adresses utiles</a><a href="/associations.html">Nos associations</a><a href="/annuaire.html">Annuaire</a><a href="/communaute.html">La communauté</a></div></div>
-<div class="mag" id="bt-mag" hidden></div>
-<div class="nl"><h3>Prévenez-moi des nouveautés</h3><p>Pour recevoir le magazine, les nouveaux articles et les événements de Bondy, gratuitement.</p><a class="btn2" href="/rejoindre.html">Me prévenir</a></div></div>
+<div id="bt-bas"><div class="tick" aria-hidden="true"><div><span>À Bondy cette semaine</span><span><i>/</i></span><span>Le magazine N°2 est en ligne</span><span><i>/</i></span><span>La parole est à vous</span><span><i>/</i></span><span>Gratuit pour tous les Bondynois</span><span><i>/</i></span><span>À Bondy cette semaine</span><span><i>/</i></span><span>Le magazine N°2 est en ligne</span><span><i>/</i></span><span>La parole est à vous</span><span><i>/</i></span><span>Gratuit pour tous les Bondynois</span><span><i>/</i></span><span>À Bondy cette semaine</span><span><i>/</i></span><span>Le magazine N°2 est en ligne</span><span><i>/</i></span><span>La parole est à vous</span><span><i>/</i></span><span>Gratuit pour tous les Bondynois</span><span><i>/</i></span><span>À Bondy cette semaine</span><span><i>/</i></span><span>Le magazine N°2 est en ligne</span><span><i>/</i></span><span>La parole est à vous</span><span><i>/</i></span><span>Gratuit pour tous les Bondynois</span><span><i>/</i></span><span>À Bondy cette semaine</span><span><i>/</i></span><span>Le magazine N°2 est en ligne</span><span><i>/</i></span><span>La parole est à vous</span><span><i>/</i></span><span>Gratuit pour tous les Bondynois</span><span><i>/</i></span><span>À Bondy cette semaine</span><span><i>/</i></span><span>Le magazine N°2 est en ligne</span><span><i>/</i></span><span>La parole est à vous</span><span><i>/</i></span><span>Gratuit pour tous les Bondynois</span><span><i>/</i></span></div></div>
+<section class="sec rv" id="bt-act"><div class="kick"><h2 class="disp">Nos<br><em>actualités</em></h2><small>Les histoires de Bondy</small></div><div class="mos" id="bt-na"></div><a class="more" href="/articles.html">Tous les articles <span>&rarr;</span></a></section>
+<section class="ag rv"><div class="kick"><h2 class="disp">Si on<br>sortait ?</h2><small>L'agenda des Bondynois</small></div><div class="tk" id="bt-ev"></div><div class="bcta"><a class="bbt" href="/agenda.html">Voir tout l'agenda</a><a class="bbt o" href="/agenda.html">Proposer un événement</a></div></section>
+<section class="big rv" id="bt-feat" hidden></section>
+<section class="mg rv" id="bt-mag" hidden></section>
+<section class="at rv"><div><span class="st">Outil gratuit</span><h2 class="disp">Faites votre<br><em>affiche</em></h2><p>Associations, commerçants, habitants : créez votre affiche ou votre annonce en quelques minutes. Texte, couleurs, formes, photos, rotation, puis téléchargez-la en PDF ou en image, ou publiez-la sur le site.</p><ul><li>Texte</li><li>Formes</li><li>Photos</li><li>Rotation</li><li>PDF et PNG</li></ul><div class="bcta"><a class="bbt" href="/atelier.html">Ouvrir l'atelier d'affiches</a></div></div><div class="ed" aria-hidden="true"><div class="tl"><i></i><i></i><i></i><i></i><i></i></div><div class="sh"><b>Votre titre ici</b><em></em><s></s></div></div></section>
+<section class="nl rv"><h2 class="disp">Prévenez-moi<br>des nouveautés</h2><p>Le magazine, les nouveaux articles et les événements de Bondy, gratuitement.</p><a class="bbt" href="/rejoindre.html">Me prévenir</a></section></div>
 <script>(function(){
 function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function href(a){return a.id==="edito"?"/edito.html":"/article/"+esc(a.id)}
+try{document.getElementById("bt-bas").classList.add("armed");var io=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){x.target.classList.add("on");io.unobserve(x.target)}})},{threshold:.1});document.querySelectorAll("#bt-bas .rv").forEach(function(e){io.observe(e)})}catch(e){document.querySelectorAll("#bt-bas .rv").forEach(function(e){e.classList.add("on")})}
 fetch("/content/site.json").then(function(r){return r.json()}).then(function(d){
-var all=(d.articles||[]).filter(function(a){return a&&a.id&&a.titre&&a.image&&!a.cache});
-var seen={},arts=all.filter(function(a){if(seen[a.titre])return false;seen[a.titre]=1;return true});
-function tag(a){return a.rubrique?'<span class="tag">'+esc(a.rubrique)+"</span>":""}
-if(arts.length){var b=arts[0],h='<a class="big" href="'+href(b)+'"><img src="'+esc(b.image)+'" alt=""><h3>'+esc(b.titre)+"</h3><div>"+tag(b)+"</div><p>"+esc(b.chapo||"")+'</p></a><div class="side">';
-arts.slice(1,4).forEach(function(a){h+='<a href="'+href(a)+'"><img src="'+esc(a.image)+'" alt=""><div><h3>'+esc(a.titre)+"</h3>"+tag(a)+"<p>"+esc((a.chapo||"").slice(0,110))+"</p></div></a>"});
-document.getElementById("bt-na").innerHTML=h+"</div>";
-var f=arts[4]||arts[1];if(f){var el=document.getElementById("bt-feat");el.hidden=false;el.innerHTML='<div><h2 class="bh">'+esc(f.titre)+"</h2><p>"+esc(f.chapo||"")+'</p><a class="btn2" href="'+href(f)+'">Lire l\'article</a></div><img src="'+esc(f.image)+'" alt="">'}}
+var seen={},arts=(d.articles||[]).filter(function(a){if(!a||!a.id||!a.titre||!a.image||a.cache||seen[a.titre])return false;seen[a.titre]=1;return true});
+function tag(a){return a.rubrique?'<span class="st">'+esc(a.rubrique)+"</span>":""}
+var cls=["m1","m2","m3"];
+document.getElementById("bt-na").innerHTML=arts.slice(0,3).map(function(a,i){return '<a class="c '+cls[i]+'" href="'+href(a)+'"><img src="'+esc(a.image)+'" alt=""'+(a.id==="edito"?' style="object-position:50% 20%"':"")+'><span class="n">0'+(i+1)+'</span><div class="t">'+tag(a)+'<h3 class="disp">'+esc(a.titre)+"</h3>"+(i===0&&a.chapo?"<p>"+esc(a.chapo)+"</p>":"")+"</div></a>"}).join("");
+var f=arts.filter(function(a){return a.id==="n2-fable"})[0]||arts[3];
+if(f){var el=document.getElementById("bt-feat");el.hidden=false;el.innerHTML='<img src="'+esc(f.image)+'" alt=""><div class="t"><span class="st">À lire</span><h2 class="disp">'+esc(f.titre)+"</h2><p>"+esc(f.chapo||"")+'</p><a class="bbt" href="'+href(f)+'" style="margin-top:22px">Lire l\'article</a></div>'}
 var n=(d.numeros||[]).filter(function(x){return x&&!x.cache})[0];
-if(n){var m=document.getElementById("bt-mag");m.hidden=false;m.innerHTML='<img src="'+esc(n.couverture)+'" alt="Couverture '+esc(n.numero)+'"><div><h2 class="bh">Le magazine</h2><h3>Bondy TV Magazine '+esc(n.numero)+" · "+esc(n.date)+"</h3><p>"+esc(n.titre)+(n.pages?" · "+esc(n.pages):"")+', gratuit.</p><a class="btn2" href="'+(n.id?"/api/telecharger?id="+esc(n.id):esc(n.pdf))+'">Télécharger</a><a class="btn2 o" style="color:#12141c" href="/magazine/n2.html">Lire en ligne</a></div>'}
+if(n){var m=document.getElementById("bt-mag");m.hidden=false;m.innerHTML='<div class="cov"><img src="'+esc(n.couverture)+'" alt="Couverture '+esc(n.numero)+'"></div><div><span class="st">'+esc(n.numero)+" · "+esc(n.date)+'</span><h2 class="disp">Le magazine<br>qui vous <em>donne la parole</em></h2><p>'+esc(n.titre)+(n.pages?" · "+esc(n.pages):"")+', gratuit.</p><div class="bcta"><a class="bbt" href="'+(n.id?"/api/telecharger?id="+esc(n.id):esc(n.pdf))+'">Télécharger le PDF</a><a class="bbt o" href="/magazine/n2.html">Lire en ligne</a></div></div>'}
 }).catch(function(){});
-var M=["janv.","févr.","mars","avr.","mai","juin","juil.","août","sept.","oct.","nov.","déc."];
+var M=["JAN","FÉV","MARS","AVR","MAI","JUIN","JUIL","AOÛT","SEPT","OCT","NOV","DÉC"];
 fetch("/api/agenda").then(function(r){return r.json()}).then(function(j){
-var t=new Date().toISOString().slice(0,10),L=(j.evenements||[]).filter(function(e){return e.date>=t}).slice(0,4),el=document.getElementById("bt-ev");
-if(!L.length){el.innerHTML='<p style="font-size:20px">Pas encore d\'événement annoncé. Vous organisez quelque chose à Bondy ? <a href="/agenda.html">Ajoutez-le à l\'agenda</a>.</p>';return}
-el.innerHTML=L.map(function(e){var dt=e.date.split("-");return '<a class="ev" href="/agenda.html"><div class="dd"><b>'+(+dt[2])+"</b><span>"+M[+dt[1]-1]+"</span></div><div><h4>"+esc(e.titre)+"</h4>"+(e.heure?'<p class="d">'+esc(e.heure)+"</p>":"")+(e.lieu?"<p>"+esc(e.lieu)+"</p>":"")+(e.asso?"<p>"+esc(e.asso)+"</p>":"")+"</div></a>"}).join("")}).catch(function(){document.getElementById("bt-ev").innerHTML='<p><a href="/agenda.html">Voir l\'agenda</a></p>'});
+var t=new Date().toISOString().slice(0,10),L=(j.evenements||[]).filter(function(e){return e.date>=t}).slice(0,3),el=document.getElementById("bt-ev");
+if(!L.length){el.innerHTML='<p style="font-size:22px;color:#ddd;position:relative">Pas encore d\'événement annoncé. Vous organisez quelque chose à Bondy ? Ajoutez-le à l\'agenda.</p>';return}
+el.innerHTML=L.map(function(e){var dt=e.date.split("-");return '<a class="bil" href="/agenda.html"><div class="dt"><b>'+(+dt[2])+"</b><span>"+M[+dt[1]-1]+'</span></div><div class="in"><h4>'+esc(e.titre)+"</h4>"+(e.heure?'<p class="h">'+esc(e.heure)+"</p>":"")+(e.lieu?"<p>"+esc(e.lieu)+"</p>":"")+(e.asso?"<p>"+esc(e.asso)+"</p>":"")+"</div></a>"}).join("")}).catch(function(){document.getElementById("bt-ev").innerHTML='<p style="position:relative"><a style="color:#fff" href="/agenda.html">Voir l\'agenda</a></p>'});
 })();</script>
   <h2 class="fbt">Se connecter ou créer son compte</h2>
   <p class="fbtn"><a class="btn-acc hab" href="/habitants.html">Habitants</a><a class="btn-all" href="/pro.html">Commerçants, associations et auto-entrepreneurs</a></p>
