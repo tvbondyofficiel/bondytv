@@ -1569,5 +1569,71 @@
         "titre": "Bondy TV"
       }
     ]
+  },
+  "reseaux_page": {
+    "instagram": {
+      "compte": "https://www.instagram.com/bondy_tv/",
+      "videos": [
+        {
+          "url": "https://www.instagram.com/reel/Dg4zJKpNs2N/",
+          "titre": "Vlad personnalise vos cadeaux au marché de Noël"
+        },
+        {
+          "url": "https://www.instagram.com/reel/Dg4a5THNkXM/",
+          "titre": "Adèle Le Feuvre, portrait"
+        },
+        {
+          "url": "https://www.instagram.com/reel/Dg4VsZntGFN/",
+          "titre": "Adèle Le Feuvre au marché de Noël"
+        },
+        {
+          "url": "https://www.instagram.com/reel/Dg3Nsywtw_o/",
+          "titre": "Le marché de Noël de Bondy 2026"
+        },
+        {
+          "url": "https://www.instagram.com/reel/Dg3DydsNZDB/",
+          "titre": "Le marché de Noël de Bondy 2026"
+        },
+        {
+          "url": "https://www.instagram.com/reel/Dg3DZGyt8gQ/",
+          "titre": "Le marché de Noël de Bondy 2026"
+        },
+        {
+          "url": "https://www.instagram.com/reel/DgzChqcNMQj/",
+          "titre": "Interview du président de l'AS Bondy Judo"
+        },
+        {
+          "url": "https://www.instagram.com/reel/Dgxz59UNlqZ/",
+          "titre": "AS Bondy Judo : le tournoi"
+        },
+        {
+          "url": "https://www.instagram.com/reel/Dgxzm05No29/",
+          "titre": "L'AS Bondy Judo réussit son rendez-vous annuel"
+        },
+        {
+          "url": "https://www.instagram.com/reel/DgdU4oHqRB2/",
+          "titre": "Le castor et la guitare"
+        },
+        {
+          "url": "https://www.instagram.com/reel/DgdCF-ktNkq/",
+          "titre": "Le castor et la guitare"
+        },
+        {
+          "url": "https://www.instagram.com/reel/DgVoUCotah0/",
+          "titre": "Bondy TV Magazine"
+        },
+        {
+          "url": "https://www.instagram.com/reel/DfQDfjrsvIQ/",
+          "titre": "Bondy TV Magazine"
+        },
+        {
+          "url": "https://www.instagram.com/reel/DerHnizst1x/",
+          "titre": "Bondy TV"
+        }
+      ]
+    },
+    "facebook": {
+      "compte": "https://www.facebook.com/profile.php?id=61595506318556"
+    }
   }
 }
