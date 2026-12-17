@@ -761,6 +761,11 @@ html{overflow-x:clip}
 @media(min-width:1101px){#bt-bas{width:calc(100vw - 100px);margin-left:calc(50% - 50vw + 50px)}}
 @media(max-width:860px){#bt-bas .mos{grid-template-columns:1fr;grid-auto-rows:auto}#bt-bas .m1,#bt-bas .m2,#bt-bas .m3,#bt-bas .m4{grid-column:auto;grid-row:auto;height:330px}#bt-bas .m1{height:520px}#bt-bas .big{grid-template-columns:1fr;padding:70px 8vw}#bt-bas .big .fr{max-width:340px}#bt-bas .mg,#bt-bas .at{grid-template-columns:1fr;padding:70px 8vw}#bt-bas .cov{max-width:300px}#bt-bas .c .n{font-size:90px}}
 @media(prefers-reduced-motion:reduce){#bt-bas .tick div{animation:none}#bt-bas .rv{opacity:1;transform:none;transition:none}}
+
+#top.une,#essentiel,.share-site,#diaporama{display:none!important}
+#bt-bas .es{padding:100px max(24px,6vw) 40px}#bt-bas .esg{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:22px}
+#bt-bas .esg .c{height:380px;grid-column:auto;grid-row:auto}#bt-bas .esg .c h3{font-size:clamp(26px,2.4vw,36px)}#bt-bas .esg .c p{margin:6px 0 0;color:#ece6d6;font-size:15px;line-height:1.3}
+@media(max-width:560px){#bt-bas .esg{grid-template-columns:1fr}#bt-bas .esg .c{height:300px}}
 </style>
 </head>
 <body>
@@ -809,8 +814,9 @@ html{overflow-x:clip}
 <section class="ag rv"><div class="kick"><h2 class="disp">Si on<br>sortait ?</h2><small>L'agenda des Bondynois</small></div><div class="tk" id="bt-ev"></div><div class="bcta"><a class="bbt" href="/agenda.html">Voir tout l'agenda</a><a class="bbt o" href="/agenda.html">Proposer un événement</a></div></section>
 <section class="big rv" id="bt-feat" hidden></section>
 <section class="mg rv" id="bt-mag" hidden></section>
+<section class="es rv"><div class="kick"><h2 class="disp">Bondy TV,<br><em>c'est aussi</em></h2><small>Découvrir et participer</small></div><div class="esg"><a class="c" href="/videos.html"><img src="/images/point-de-vue-1.jpg" alt="" loading="lazy"><div class="t"><h3 class="disp">Vidéos</h3><p>Portraits, vie de la ville, point de vue</p></div></a><a class="c" href="/podcast.html"><img src="/images/podcast-studio.jpg" alt="" loading="lazy"><div class="t"><h3 class="disp">Le podcast</h3><p>Zoom sous les étoiles</p></div></a><a class="c" href="/temoigner.html"><img src="/images/bondytv-ville.jpg" alt="" loading="lazy"><div class="t"><h3 class="disp">Bondy raconte</h3><p>Les histoires de Bondy</p></div></a><a class="c" href="/logement.html"><img src="/images/bondy-rue-automne.jpg" alt="" loading="lazy"><div class="t"><h3 class="disp">Votre logement</h3><p>Vous l'attendez depuis longtemps ? Dites-le.</p></div></a><a class="c" href="/images.html"><img src="/images/photos/bondy-01.jpg" alt="" loading="lazy"><div class="t"><h3 class="disp">Bondy en images</h3><p>Les photos de la ville</p></div></a></div></section>
 <section class="at rv"><div><span class="st">Outil gratuit</span><h2 class="disp">Faites votre<br><em>affiche</em></h2><p>Associations, commerçants, habitants : créez votre affiche ou votre annonce en quelques minutes. Texte, couleurs, formes, photos, rotation, puis téléchargez-la en PDF ou en image, ou publiez-la sur le site.</p><ul><li>Texte</li><li>Formes</li><li>Photos</li><li>Rotation</li><li>PDF et PNG</li></ul><div class="bcta"><a class="bbt" href="/atelier.html">Ouvrir l'atelier d'affiches</a></div></div><div class="ed" aria-hidden="true"><div class="tl"><i></i><i></i><i></i><i></i><i></i></div><div class="sh"><b>Votre titre ici</b><em></em><s></s></div></div></section>
-<section class="nl rv"><h2 class="disp">Prévenez-moi<br>des nouveautés</h2><p>Le magazine, les nouveaux articles et les événements de Bondy, gratuitement.</p><a class="bbt" href="/rejoindre.html">Me prévenir</a></section></div>
+<section class="nl rv"><h2 class="disp">Prévenez-moi<br>des nouveautés</h2><p>Le magazine, les nouveaux articles et les événements de Bondy, gratuitement.</p><a class="bbt" href="/rejoindre.html">Me prévenir</a> <a class="bbt" style="background:none;border:2px solid #12141c;color:#12141c" href="https://wa.me/?text=Bondy%20TV%20Magazine%2C%20le%20m%C3%A9dia%20gratuit%20des%20Bondynois%20%3A%20https%3A%2F%2Fwww.bondytv.com" target="_blank" rel="noopener">Partager Bondy TV</a></section></div>
 <script>(function(){
 function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function href(a){return a.id==="edito"?"/edito.html":"/article/"+esc(a.id)}
@@ -826,7 +832,7 @@ document.getElementById("bt-na").innerHTML=pick.slice(0,4).map(function(a,i){ret
 var f=arts.filter(function(a){return a.id==="n2-fable"})[0]||arts[3];
 if(f){var el=document.getElementById("bt-feat");el.hidden=false;el.innerHTML='<div><span class="st">À lire</span><h2 class="disp">'+esc(f.titre)+"</h2><p>"+esc(f.chapo||"")+'</p><div class="bcta"><a class="bbt" href="'+href(f)+'">Lire l\'article</a></div></div><a class="fr" href="'+href(f)+'"><img src="'+esc(f.image)+'" alt="'+esc(f.titre)+'"></a>'}
 var n=(d.numeros||[]).filter(function(x){return x&&!x.cache})[0];
-if(n){var m=document.getElementById("bt-mag");m.hidden=false;m.innerHTML='<div class="cov"><img src="'+esc(n.couverture)+'" alt="Couverture '+esc(n.numero)+'"></div><div><span class="st">'+esc(n.numero)+" · "+esc(n.date)+'</span><h2 class="disp">Le magazine<br>qui vous <em>donne la parole</em></h2><p>'+esc(n.titre)+(n.pages?" · "+esc(n.pages):"")+', gratuit.</p><div class="bcta"><a class="bbt" href="'+(n.id?"/api/telecharger?id="+esc(n.id):esc(n.pdf))+'">Télécharger le PDF</a><a class="bbt o" href="/magazine/n2.html">Lire en ligne</a></div></div>'}
+if(n){var m=document.getElementById("bt-mag");m.hidden=false;m.innerHTML='<div class="cov"><img src="'+esc(n.couverture)+'" alt="Couverture '+esc(n.numero)+'"></div><div><span class="st">'+esc(n.numero)+" · "+esc(n.date)+'</span><h2 class="disp">Le magazine<br>qui vous <em>donne la parole</em></h2><p>'+esc(n.titre)+(n.pages?" · "+esc(n.pages):"")+', gratuit.</p><div class="bcta"><a class="bbt" href="'+(n.id?"/api/telecharger?id="+esc(n.id):esc(n.pdf))+'">Télécharger le PDF</a><a class="bbt o" href="/magazine/n2.html">Lire en ligne</a><a class="bbt o" href="/temoigner.html">Prendre la parole</a></div></div>'}
 }).catch(function(){});
 var M=["JAN","FÉV","MARS","AVR","MAI","JUIN","JUIL","AOÛT","SEPT","OCT","NOV","DÉC"];
 fetch("/api/agenda").then(function(r){return r.json()}).then(function(j){
