@@ -873,9 +873,43 @@
     "lien": "https://www.youtube.com/@Bondytvofficiel",
     "bouton": "Voir la chaîne YouTube",
     "items": [
-      {"image": "https://i.ytimg.com/vi/qmY_u0lJAbs/hqdefault.jpg", "titre": "Le marché de Noël de Bondy", "legende": "", "lien": "https://www.youtube.com/shorts/qmY_u0lJAbs"},
-      {"image":"https://i.ytimg.com/vi/JtlW2jHkyPw/hqdefault.jpg","titre":"Cindy au marché de Noël de Bondy","legende":"","lien":"https://www.youtube.com/shorts/JtlW2jHkyPw"},
-      {"image":"https://i.ytimg.com/vi/baflwNACQ9s/hqdefault.jpg","titre":"La clairière aux paniers","legende":"","lien":"https://www.youtube.com/shorts/baflwNACQ9s"},{"image":"https://i.ytimg.com/vi/VOLvLgUMPw0/hqdefault.jpg","titre":"Adèle Le Feuvre","legende":"","lien":"https://www.youtube.com/shorts/VOLvLgUMPw0"},{"image":"https://i.ytimg.com/vi/phynWOZyd5Q/hqdefault.jpg","titre":"Sakinur","legende":"","lien":"https://www.youtube.com/shorts/phynWOZyd5Q"},{"image":"/images/short-vlad-large.jpg","vertical":"/images/short-vlad.jpg","titre":"Vlad personnalise vos cadeaux au marché de Noël de Bondy","legende":"","lien":"https://www.youtube.com/shorts/2aJbbHeuWAA"},
+      {
+        "image": "https://i.ytimg.com/vi/qmY_u0lJAbs/hqdefault.jpg",
+        "titre": "Le marché de Noël de Bondy",
+        "legende": "",
+        "lien": "https://www.youtube.com/shorts/qmY_u0lJAbs"
+      },
+      {
+        "image": "https://i.ytimg.com/vi/JtlW2jHkyPw/hqdefault.jpg",
+        "titre": "Cindy au marché de Noël de Bondy",
+        "legende": "",
+        "lien": "https://www.youtube.com/shorts/JtlW2jHkyPw"
+      },
+      {
+        "image": "https://i.ytimg.com/vi/baflwNACQ9s/hqdefault.jpg",
+        "titre": "La clairière aux paniers",
+        "legende": "",
+        "lien": "https://www.youtube.com/shorts/baflwNACQ9s"
+      },
+      {
+        "image": "https://i.ytimg.com/vi/VOLvLgUMPw0/hqdefault.jpg",
+        "titre": "Adèle Le Feuvre",
+        "legende": "",
+        "lien": "https://www.youtube.com/shorts/VOLvLgUMPw0"
+      },
+      {
+        "image": "https://i.ytimg.com/vi/phynWOZyd5Q/hqdefault.jpg",
+        "titre": "Sakinur",
+        "legende": "",
+        "lien": "https://www.youtube.com/shorts/phynWOZyd5Q"
+      },
+      {
+        "image": "/images/short-vlad-large.jpg",
+        "vertical": "/images/short-vlad.jpg",
+        "titre": "Vlad personnalise vos cadeaux au marché de Noël de Bondy",
+        "legende": "",
+        "lien": "https://www.youtube.com/shorts/2aJbbHeuWAA"
+      },
       {
         "image": "https://i.ytimg.com/vi/tJmhDOgiIEc/hqdefault.jpg",
         "titre": "",
@@ -1418,5 +1452,18 @@
     "image": "/images/athlete-honneur.jpg",
     "date": "",
     "fin": ""
+  },
+  "tiktok": {
+    "compte": "https://www.tiktok.com/@bondytvofficiel",
+    "videos": [
+      {
+        "url": "https://www.tiktok.com/@bondytvofficiel/video/7718752625130343702",
+        "titre": "Notre vidéo TikTok"
+      },
+      {
+        "url": "https://www.tiktok.com/@bondytvofficiel/video/7718698658924924182",
+        "titre": "Notre vidéo TikTok"
+      }
+    ]
   }
 }
