@@ -3,7 +3,7 @@
   var el = document.getElementById("en");
   if (!el) return;
   var st = document.createElement("style");
-  st.textContent = "#en{width:100%;box-sizing:border-box;display:flex;flex-wrap:wrap;gap:6px 26px;align-items:center;max-width:1100px;margin:0 auto;padding:16px 20px 14px;font:700 16px/1.2 Barlow,Arial,sans-serif}#en a{color:#777;text-decoration:none;padding:0 0 6px;border-bottom:3px solid transparent;white-space:nowrap}#en a:hover{color:#12141c}#en a[aria-current]{color:#12141c;border-bottom-color:#b8975a}#en .sp{flex:1}#en .nb{background:#b8975a;color:#12141c;border-radius:999px;font-size:12px;font-weight:800;padding:1px 7px;margin-left:6px}";
+  st.textContent = "#en{width:100%;box-sizing:border-box;display:flex;flex-wrap:wrap;gap:6px 26px;align-items:center;max-width:1100px;margin:0 auto;padding:16px 20px 14px;font:700 16px/1.2 Barlow,Arial,sans-serif}#en a{color:#777;text-decoration:none;padding:0 0 6px;border-bottom:3px solid transparent;white-space:nowrap}#en a:hover{color:#0e2a66}#en a[aria-current]{color:#0e2a66;border-bottom-color:#2f6bdc}#en .sp{flex:1}#en .nb{background:#2f6bdc;color:#fff;border-radius:999px;font-size:12px;font-weight:800;padding:1px 7px;margin-left:6px}";
   document.head.appendChild(st);
   var p = location.pathname.replace(/\.html$/, ""), own = p === "/profil" && !location.search;
   function link(h, t, cur, extra) { return '<a href="' + h + '"' + (cur ? ' aria-current="page"' : "") + (extra || "") + ">" + t + "</a>"; }

@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><script>if(!/[?&]integre=1/.test(location.search)&&window.top===window.self){location.replace("/admin/#tribunes")}</script><script>if(/[?&]integre=1/.test(location.search)){document.documentElement.className="integre"}</script><style>.integre body{padding:0 4px 40px}.integre h1,.integre:has(#app:not([hidden])) .bar:has(#pw){display:none}.integre .w>p.m:first-of-type{display:none}.integre .bt-fab,.integre nav{display:none!important}</style><title>Modération : habitants et commerçants</title>
 <style>
-:root{--bg:#f6f4f1;--fg:#12141c;--muted:#555a69;--green:#12141c;--red:#b8975a;--beige:#e8dcc0;--line:rgba(18,20,28,.18)}
+:root{--bg:#f3f6fd;--fg:#0e2a66;--muted:#4a5b82;--green:#0e2a66;--red:#2f6bdc;--beige:#dbe6fa;--line:rgba(18,20,28,.18)}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 Barlow,Arial,sans-serif;padding:20px}
 .w{max-width:980px;margin:0 auto}h1{font:700 40px/1 "Barlow Condensed",Arial Narrow,sans-serif;text-transform:uppercase;margin:0 0 6px;color:var(--green)}
 h2{font:700 26px/1 "Barlow Condensed",Arial Narrow,sans-serif;text-transform:uppercase;margin:30px 0 12px}
@@ -14,12 +14,12 @@ button.g{background:var(--green)}button.r{background:var(--red)}button.l{backgro
 .top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-weight:700}.m{color:var(--muted);font-size:14px}
 .act{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 .tag{display:inline-block;background:var(--beige);padding:2px 8px;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
-.code{background:#f3ead6;border-left:6px solid #b8975a;padding:16px;margin:14px 0;font-size:18px}.code b{font:700 30px/1.2 "Barlow Condensed",Arial Narrow,sans-serif;letter-spacing:.12em}
+.code{background:#eef3fc;border-left:6px solid #2f6bdc;padding:16px;margin:14px 0;font-size:18px}.code b{font:700 30px/1.2 "Barlow Condensed",Arial Narrow,sans-serif;letter-spacing:.12em}
 pre{white-space:pre-wrap;background:#fff;border:2px solid var(--line);padding:12px;margin:10px 0}
 .tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:6px 0 18px}@media(max-width:800px){.tabs{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .tab{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;background:#fff;color:var(--fg);border:2px solid var(--line);border-top:6px solid var(--beige);padding:14px 14px;font:700 17px/1.1 "Barlow Condensed",Arial Narrow,sans-serif;letter-spacing:.04em;min-height:78px}
 .tab small{font:600 14px/1.2 Barlow,Arial,sans-serif;text-transform:none;letter-spacing:0;color:var(--muted)}
-.tab.on{background:var(--fg);color:#fff;border-color:var(--fg);border-top-color:#b8975a}.tab.on small{color:#e8dcc0}
+.tab.on{background:var(--fg);color:#fff;border-color:var(--fg);border-top-color:#2f6bdc}.tab.on small{color:#dbe6fa}
 .tab.new{border-top-color:var(--red)}.tab .n{display:inline-block;background:var(--red);color:#fff;border-radius:99px;padding:2px 9px;font-size:15px;margin-left:6px}
 .pane{display:none}.pane.on{display:block}.pane h2:first-child{margin-top:6px}
 .c button,#mk{min-height:48px;font-size:17px}
@@ -36,7 +36,7 @@ html body .bar nav .dd-m a{font-size:16px!important;min-height:44px;display:flex
 html body .bt-fab{opacity:.92}
 @media (max-width:699px){html body .bt-fab{width:46px!important;height:46px!important;padding:0!important;right:10px!important;bottom:calc(10px + env(safe-area-inset-bottom,0px))!important;justify-content:center}html body .bt-fab>*:not(svg):not(img){display:none!important}}
 </style>
-</head><body><div class="w">
+<style id="brest">img[src*="/images/logo.png"],img[src*="logo-bondytv-camera"]{filter:hue-rotate(185deg) saturate(1.25)}</style></head><body><div class="w">
 <h1>Modération : habitants et commerçants</h1><p class="m">Page privée. Ne donnez jamais ce mot de passe. C'est le même que celui de la modération.</p>
 <div class="bar"><input type="password" id="pw" placeholder="Mot de passe de modération" autocomplete="current-password"><button class="g" id="go">Entrer</button></div>
 <p id="err" class="m" style="color:var(--red)"></p>
@@ -96,7 +96,7 @@ var DEST={"Logement":["logement","/logement.html","Parlons de votre logement"],"
 function pren(n){var p=String(n||"").trim().split(/\s+/);return p.length>1?p[0]+" "+p[p.length-1].charAt(0).toUpperCase()+".":p[0]||""}
 var PG={logement:"Votre logement",essentiel:"L'essentiel",temoigner:"Bondy raconte"};
 function drawAv(){fetch("/api/profil?admin=1",{headers:{"Authorization":"Bearer "+tok()}}).then(function(r){return r.json()}).then(function(j){var L=j.avis||[];
- $("avl").innerHTML=L.length?L.map(function(x){var att=x.statut==="attente",m=Object.keys(x.notes||{}).map(function(k){return e(k)+" : "+x.notes[k]+"/5"}).join(" · ");return '<div class="c '+(att?"att":x.statut==="publie"?"pub":"x")+'"><div class="top"><span>'+(att?"À valider":x.statut==="publie"?"Publié":"Refusé")+' · '+e(x.auteur)+' ('+e(x.auteurType)+') note '+e(x.cibleNom)+'</span></div><p class="m">'+m+'</p><p>'+e(x.texte)+'</p>'+(x.alertes&&x.alertes.length?'<p style="font-weight:700;color:#8a6d2f">⚠ Alerte : '+x.alertes.map(e).join(' · ')+'</p>':'')+'<div class="act">'+(x.statut!=="publie"?'<button class="g" data-av="valider" data-k="'+e(x.cle)+'">Publier</button>':'')+(x.statut==="attente"?'<button class="r" data-av="refuser" data-k="'+e(x.cle)+'">Refuser</button>':'')+'<button class="l" data-av="supprimer" data-k="'+e(x.cle)+'">Supprimer</button></div></div>'}).join(""):'<p class="m">Aucun avis.</p>'}).catch(function(){})}
+ $("avl").innerHTML=L.length?L.map(function(x){var att=x.statut==="attente",m=Object.keys(x.notes||{}).map(function(k){return e(k)+" : "+x.notes[k]+"/5"}).join(" · ");return '<div class="c '+(att?"att":x.statut==="publie"?"pub":"x")+'"><div class="top"><span>'+(att?"À valider":x.statut==="publie"?"Publié":"Refusé")+' · '+e(x.auteur)+' ('+e(x.auteurType)+') note '+e(x.cibleNom)+'</span></div><p class="m">'+m+'</p><p>'+e(x.texte)+'</p>'+(x.alertes&&x.alertes.length?'<p style="font-weight:700;color:#2f4e8a">⚠ Alerte : '+x.alertes.map(e).join(' · ')+'</p>':'')+'<div class="act">'+(x.statut!=="publie"?'<button class="g" data-av="valider" data-k="'+e(x.cle)+'">Publier</button>':'')+(x.statut==="attente"?'<button class="r" data-av="refuser" data-k="'+e(x.cle)+'">Refuser</button>':'')+'<button class="l" data-av="supprimer" data-k="'+e(x.cle)+'">Supprimer</button></div></div>'}).join(""):'<p class="m">Aucun avis.</p>'}).catch(function(){})}
 document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest("[data-av]");if(!b)return;fetch("/api/profil",{method:"POST",headers:{"Authorization":"Bearer "+tok(),"Content-Type":"application/json"},body:JSON.stringify({action:b.getAttribute("data-av"),cle:b.getAttribute("data-k")})}).then(function(){drawAv()})});
 function drawBs(){fetch("/api/besoins?admin=1",{headers:{"Authorization":"Bearer "+tok()}}).then(function(r){return r.json()}).then(function(j){var L=(j.besoins||[]).sort(function(a,b){return (b.statut==="attente")-(a.statut==="attente")});
  $("bsl").innerHTML=L.length?L.map(function(x){var att=x.statut==="attente";return '<div class="c '+(att?"att":x.statut==="publie"?"pub":"x")+'"><div class="top"><span>'+(att?"À valider":x.statut==="publie"?"Publié":"Retiré")+' · '+e(x.type)+' · '+e(x.auteur)+' ('+e(x.auteurType)+')</span></div><p><strong>'+e(x.titre)+'</strong>'+(x.metier?' · '+e(x.metier):'')+(x.prix?' · '+e(x.prix)+' €':'')+'<br>'+e(x.texte)+'</p>'+(x.photos?'<p>'+Array.from({length:x.photos},function(_,i){return '<img src="/api/besoins?photo='+encodeURIComponent(x.id)+'&n='+i+'&v='+x.v+'" alt="" style="width:110px;height:110px;object-fit:cover;margin-right:8px">'}).join("")+'</p>':'')+'<div class="act">'+(x.statut!=="publie"?'<button class="g" data-bs="valider" data-k="'+e(x.cle)+'">Publier</button>':'<button class="l" data-bs="retirer" data-k="'+e(x.cle)+'">Retirer</button>')+'<button class="r" data-bs="supprimer" data-k="'+e(x.cle)+'">Supprimer</button></div></div>'}).join(""):'<p class="m">Aucune annonce.</p>'}).catch(function(){})}

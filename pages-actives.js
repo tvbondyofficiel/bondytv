@@ -54,7 +54,7 @@
     }
     if (which(location.href)) {
       document.title = "Page indisponible · Bondy TV Magazine";
-      document.body.innerHTML = '<main style="max-width:640px;margin:18vh auto;padding:0 20px;font-family:Barlow,Arial,sans-serif;text-align:center"><h1 style="font-family:\'Barlow Condensed\',Arial,sans-serif;text-transform:uppercase;font-size:44px;margin:0 0 12px">Cette page n’est pas disponible</h1><p style="font-size:18px;color:#555a69">Elle reviendra bientôt.</p><p><a href="/" style="display:inline-block;margin-top:14px;background:#b8975a;color:#12141c;font-weight:700;text-decoration:none;padding:14px 26px;border-radius:8px;text-transform:uppercase;letter-spacing:.06em">Retour à l’accueil</a></p></main>';
+      document.body.innerHTML = '<main style="max-width:640px;margin:18vh auto;padding:0 20px;font-family:Barlow,Arial,sans-serif;text-align:center"><h1 style="font-family:\'Barlow Condensed\',Arial,sans-serif;text-transform:uppercase;font-size:44px;margin:0 0 12px">Cette page n’est pas disponible</h1><p style="font-size:18px;color:#4a5b82">Elle reviendra bientôt.</p><p><a href="/" style="display:inline-block;margin-top:14px;background:#2f6bdc;color:#fff;font-weight:700;text-decoration:none;padding:14px 26px;border-radius:8px;text-transform:uppercase;letter-spacing:.06em">Retour à l’accueil</a></p></main>';
       return;
     }
     function hide() {
