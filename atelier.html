@@ -707,7 +707,16 @@ html body .bar nav .dd-m{border:1px solid #eee4cc!important;border-radius:12px;b
 .ax-sheet{position:relative;background:#fff;box-shadow:0 12px 40px rgba(0,0,0,.5);overflow:hidden;flex:none;touch-action:none}
 .ax-o{position:absolute;box-sizing:border-box;cursor:move;touch-action:none;user-select:none}
 .ax-sel{position:absolute;pointer-events:none;border:2px solid #2b6cb0;box-sizing:border-box}
-.ax-h{position:absolute;width:18px;height:18px;margin:-10px 0 0 -10px;background:#fff;border:2px solid #2b6cb0;cursor:nwse-resize;touch-action:none}
+.ax-selw{position:absolute;pointer-events:none;z-index:6}
+.ax-selw .ax-sel{inset:0;left:0;top:0}
+.ax-h{position:absolute;width:20px;height:20px;margin:-11px 0 0 -11px;background:#fff;border:2px solid #2b6cb0;border-radius:5px;touch-action:none;pointer-events:auto;box-sizing:border-box}
+.ax-rl{position:absolute;left:50%;top:-34px;width:2px;height:34px;margin-left:-1px;background:#2b6cb0}
+.ax-rh{position:absolute;left:50%;top:-34px;width:30px;height:30px;margin:-28px 0 0 -15px;border-radius:50%;background:#2b6cb0;border:3px solid #fff;box-sizing:border-box;cursor:grab;touch-action:none;pointer-events:auto;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(0,0,0,.4)}
+.ax-deg{position:absolute;left:50%;top:-82px;transform:translateX(-50%);background:#12141c;color:#fff;font:700 12px/1 Arial,sans-serif;padding:5px 8px;border-radius:8px;pointer-events:none;white-space:nowrap}
+.ax-pad{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.ax-pad button{min-height:40px!important}
+.ax-ed{position:absolute;z-index:20;margin:0;padding:0;border:0;outline:2px solid #2b6cb0;background:rgba(255,255,255,.15);resize:none;box-sizing:border-box;overflow:auto}
+.ax-stage{padding-top:58px!important}
+.ax-tip{font-size:12.5px;line-height:1.4;color:#555a69}
 .ax-pan{flex:0 0 310px;width:310px;max-width:100%;background:#fff;border:1px solid #e0d8c4;border-radius:14px;padding:14px;box-sizing:border-box;display:flex;flex-direction:column;gap:14px}
 .ax-pan h3{margin:0;font:700 13px/1 var(--body,Arial);letter-spacing:.1em;text-transform:uppercase}
 .ax-pan button{border:1px solid #12141c;background:#fff;color:#12141c;min-height:36px;font-size:13px}.ax-pan button.on{background:#12141c;color:#fff}
@@ -1228,19 +1237,36 @@ if(window.matchMedia&&matchMedia("(hover:hover)").matches){var t;d.addEventListe
     return st;
   }
   function drawSheet() {
-    var d = dim(), z = S.zoom, h = '<div class="ax-sheet" id="ax-sheet" style="width:' + Math.round(d[0] * z) + "px;height:" + Math.round(d[1] * z) + 'px">';
+    var d = dim(), z = S.zoom, W = Math.round(d[0] * z), H = Math.round(d[1] * z);
+    var h = '<div class="ax-wrap" style="position:relative;width:' + W + "px;height:" + H + 'px"><div class="ax-sheet" id="ax-sheet" style="width:' + W + "px;height:" + H + 'px">';
     S.objs.forEach(function (o) { h += '<div class="ax-o" data-id="' + o.id + '" style="' + objStyle(o, z) + '">' + (o.type === "text" ? esc(o.text) : (o.type === "img" && !o.src ? "Photo" : "")) + "</div>"; });
-    var c = cur();
-    if (c) h += '<div class="ax-sel" style="left:' + c.x * z + "px;top:" + c.y * z + "px;width:" + c.w * z + "px;height:" + c.h * z + "px;transform:rotate(" + c.rot + 'deg)"></div><div class="ax-h" data-h="1" style="left:' + (c.x + c.w) * z + "px;top:" + (c.y + c.h) * z + 'px"></div>';
     if (S.grid) h += '<div style="position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(rgba(43,108,176,.35) 1px,transparent 1px),linear-gradient(90deg,rgba(43,108,176,.35) 1px,transparent 1px);background-size:' + 40 * z + "px " + 40 * z + 'px"></div>';
+    h += "</div>";
+    var c = cur();
+    if (c) {
+      h += '<div class="ax-selw" style="left:' + c.x * z + "px;top:" + c.y * z + "px;width:" + c.w * z + "px;height:" + c.h * z + "px;transform:rotate(" + c.rot + 'deg)"><div class="ax-sel"></div>' +
+        '<i class="ax-h" data-h="nw" style="left:0;top:0;cursor:nwse-resize"></i><i class="ax-h" data-h="ne" style="left:100%;top:0;cursor:nesw-resize"></i>' +
+        '<i class="ax-h" data-h="sw" style="left:0;top:100%;cursor:nesw-resize"></i><i class="ax-h" data-h="se" style="left:100%;top:100%;cursor:nwse-resize"></i>' +
+        '<i class="ax-rl"></i><i class="ax-rh" data-r="1" title="Faire pivoter"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.5-5.8M20 4v5h-5"/></svg></i>' +
+        '<b class="ax-deg" id="ax-deg">' + Math.round(c.rot) + "°</b></div>";
+    }
     elStage.innerHTML = h + "</div>";
   }
   function btn(a, v, label, on, extra) { return '<button data-a="' + a + '" data-v="' + v + '" class="' + (on ? "on" : "") + '"' + (extra || "") + ">" + label + "</button>"; }
+  function movePanel(c) {
+    var h = '<div class="ax-sec" style="border-top:0;padding-top:0"><h3>Déplacer</h3><div class="ax-pad"><span></span>' + btn("nudge", "u", "Haut") + '<span></span>' + btn("nudge", "l", "Gauche") + btn("nudge", "d", "Bas") + btn("nudge", "r", "Droite") + "</div>";
+    h += '<div class="ax-tip">Glissez l\'élément avec le doigt ou la souris. Flèches du clavier : 1 mm, avec Maj : 10 mm.</div></div>';
+    h += '<div class="ax-sec"><h3>Pivoter</h3><div class="ax-row">' + btn("rotb", "-90", "-90°") + btn("rotb", "-15", "-15°") + btn("rotb", "0", "0°") + btn("rotb", "15", "+15°") + btn("rotb", "90", "+90°") + "</div>";
+    h += '<label>Angle <span id="ax-rotv">' + Math.round(c.rot) + '°</span><input type="range" data-k="rot" min="-180" max="180" value="' + Math.round(c.rot) + '"></label><div class="ax-tip">Ou tirez la poignée ronde au-dessus de l\'élément (Maj : par pas de 15°).</div></div>';
+    h += '<div class="ax-sec"><h3>Position et taille</h3><div class="ax-grid2"><label>X<input type="number" data-k="x" value="' + Math.round(c.x) + '"></label><label>Y<input type="number" data-k="y" value="' + Math.round(c.y) + '"></label><label>Largeur<input type="number" data-k="w" min="4" value="' + Math.round(c.w) + '"></label><label>Hauteur<input type="number" data-k="h" min="4" value="' + Math.round(c.h) + '"></label></div>';
+    if (c.type === "text") h += btn("edit", "1", "Écrire directement sur l\'affiche");
+    return h + "</div>";
+  }
   function drawPanel() {
     var c = cur(), h = "";
     if (c) {
       var col = S.mode === "stroke" ? c.stroke : c.fill;
-      h += "<h3>Propriétés · " + esc(c.nom) + '</h3><div class="ax-row">' + btn("mode", "fill", c.type === "text" ? "Couleur du texte" : "Remplissage", S.mode === "fill") + btn("mode", "stroke", "Contour", S.mode === "stroke") + "</div>";
+      h += "<h3>Propriétés · " + esc(c.nom) + "</h3>" + movePanel(c) + '<div class="ax-row">' + btn("mode", "fill", c.type === "text" ? "Couleur du texte" : "Remplissage", S.mode === "fill") + btn("mode", "stroke", "Contour", S.mode === "stroke") + "</div>";
       h += '<div class="ax-pal">' + PAL.map(function (p) { return '<button data-a="col" data-v="' + p + '" aria-label="' + p + '" class="' + (p.toLowerCase() === String(col).toLowerCase() ? "on" : "") + '" style="background:' + p + '"></button>'; }).join("") + "</div>";
       h += '<label style="flex-direction:row;align-items:center;gap:10px">Autre couleur <input type="color" data-k="col" value="' + col + '" style="width:56px;height:34px;border:1px solid #cfc7b3;border-radius:8px;padding:2px;background:#fff"></label>';
       h += '<div class="ax-grid2"><label>Épaisseur du contour<input type="number" data-k="sw" min="0" max="40" value="' + c.sw + '"></label><label>Rotation (degrés)<input type="number" data-k="rot" min="-180" max="180" value="' + c.rot + '"></label></div>';
@@ -1316,6 +1342,9 @@ if(window.matchMedia&&matchMedia("(hover:hover)").matches){var t;d.addEventListe
     else if (a === "front" && c) { push(); var i = S.objs.indexOf(c); S.objs.splice(i, 1); if (v === "1") S.objs.push(c); else S.objs.unshift(c); all(); }
     else if (a === "dup" && c) { push(); var n = clone(c); n.id = "o" + (S.n++); n.x += 20; n.y += 20; n.nom += " copie"; S.objs.push(n); S.sel = n.id; all(); }
     else if (a === "del" && c) { push(); S.objs.splice(S.objs.indexOf(c), 1); S.sel = null; all(); }
+    else if (a === "nudge" && c) mut(function (o) { var s = 4; if (v === "l") o.x -= s; if (v === "r") o.x += s; if (v === "u") o.y -= s; if (v === "d") o.y += s; });
+    else if (a === "rotb" && c) mut(function (o) { var n = parseFloat(v); o.rot = n === 0 ? 0 : ((o.rot + n + 540) % 360) - 180; });
+    else if (a === "edit" && c) editText(c.id);
     else if (a === "png") exportPng();
     else if (a === "pdf") exportPdf();
     else if (a === "pub") publier();
@@ -1324,35 +1353,80 @@ if(window.matchMedia&&matchMedia("(hover:hover)").matches){var t;d.addEventListe
     var t = e.target, k = t.getAttribute && t.getAttribute("data-k"), c = cur(); if (!k || !c) return;
     if (k === "col") { if (S.mode === "stroke") { c.stroke = t.value; if (!c.sw) c.sw = 2; } else c.fill = t.value; }
     else if (k === "text") c.text = t.value;
-    else { var n = parseFloat(t.value); if (!isFinite(n)) n = 0; c[k] = n; if (k === "op") { var sp = document.getElementById("ax-opv"); if (sp) sp.textContent = n + " %"; } }
+    else { var n = parseFloat(t.value); if (!isFinite(n)) n = 0; c[k] = n; if (k === "op") { var sp = document.getElementById("ax-opv"); if (sp) sp.textContent = n + " %"; } if (k === "rot") { var sr = document.getElementById("ax-rotv"); if (sr) sr.textContent = n + "°"; } }
     drawSheet();
   });
   root.addEventListener("change", function (e) { var k = e.target.getAttribute && e.target.getAttribute("data-k"); if (k) { push(); past.pop(); drawPanel(); } });
 
   /* ---------- glisser / redimensionner ---------- */
   root.addEventListener("pointerdown", function (e) {
-    var h = e.target.closest("[data-h]"), o = e.target.closest(".ax-o");
-    if (!h && !o) { if (e.target.closest("#ax-sheet") || e.target.id === "ax-stage") { if (S.sel) { S.sel = null; all(); } } return; }
+    var rh = e.target.closest("[data-r]"), h = e.target.closest("[data-h]"), o = e.target.closest(".ax-o");
+    if (rh) {
+      var cc = cur(); if (!cc) return; snap = clone(S.objs);
+      drag = { kind: "rot", id: cc.id, moved: false }; e.preventDefault(); return;
+    }
+    if (!h && !o) { if (e.target.closest("#ax-sheet") || e.target.id === "ax-stage" || e.target.closest(".ax-wrap")) { if (S.sel) { S.sel = null; all(); } } return; }
     var c = h ? cur() : null; var id = h ? (c && c.id) : o.getAttribute("data-id"); if (!id) return;
     var ob = S.objs.filter(function (x) { return x.id === id; })[0];
     snap = clone(S.objs);
-    drag = { kind: h ? "resize" : "move", id: id, sx: e.clientX, sy: e.clientY, ox: ob.x, oy: ob.y, ow: ob.w, oh: ob.h, moved: false };
+    var dir = h ? h.getAttribute("data-h") : "";
+    drag = { kind: h ? "resize" : "move", id: id, sx: e.clientX, sy: e.clientY, ox: ob.x, oy: ob.y, ow: ob.w, oh: ob.h, hx: dir.indexOf("e") > -1 ? 1 : -1, hy: dir.indexOf("s") > -1 ? 1 : -1, moved: false };
     if (!h && S.sel !== id) { S.sel = id; drawSheet(); drawPanel(); }
     e.preventDefault();
   });
   window.addEventListener("pointermove", function (e) {
     if (!drag) return;
     var ob = S.objs.filter(function (x) { return x.id === drag.id; })[0]; if (!ob) return;
+    if (drag.kind === "rot") {
+      var sh = document.getElementById("ax-sheet"); if (!sh) return; var r = sh.getBoundingClientRect();
+      var cx = r.left + (ob.x + ob.w / 2) * S.zoom, cy = r.top + (ob.y + ob.h / 2) * S.zoom;
+      var ang = Math.atan2(e.clientY - cy, e.clientX - cx) * 180 / Math.PI + 90; ang = ((ang + 540) % 360) - 180;
+      if (e.shiftKey) ang = Math.round(ang / 15) * 15; else { var m = Math.round(ang / 45) * 45; if (Math.abs(ang - m) < 3) ang = m; }
+      ob.rot = Math.round(ang); drag.moved = true; drawSheet(); return;
+    }
     var dx = (e.clientX - drag.sx) / S.zoom, dy = (e.clientY - drag.sy) / S.zoom;
     if (Math.abs(dx) + Math.abs(dy) > 2) drag.moved = true;
     if (drag.kind === "move") { ob.x = Math.round(drag.ox + dx); ob.y = Math.round(drag.oy + dy); }
-    else { ob.w = Math.max(10, Math.round(drag.ow + dx)); ob.h = Math.max(4, Math.round(drag.oh + dy)); }
+    else {
+      var rr = ob.rot * Math.PI / 180, co = Math.cos(rr), si = Math.sin(rr);
+      var lx = dx * co + dy * si, ly = -dx * si + dy * co;
+      var nw = Math.max(10, Math.round(drag.ow + drag.hx * lx)), nh = Math.max(4, Math.round(drag.oh + drag.hy * ly));
+      var sx = drag.hx * (nw - drag.ow) / 2, sy = drag.hy * (nh - drag.oh) / 2;
+      var ncx = drag.ox + drag.ow / 2 + sx * co - sy * si, ncy = drag.oy + drag.oh / 2 + sx * si + sy * co;
+      ob.w = nw; ob.h = nh; ob.x = Math.round(ncx - nw / 2); ob.y = Math.round(ncy - nh / 2);
+    }
     drawSheet();
   });
   window.addEventListener("pointerup", function () {
     if (!drag) return; var m = drag.moved; drag = null;
     if (m && snap) { past.push(snap); fut = []; }
     snap = null; drawPanel();
+  });
+  function editText(id) {
+    var o = S.objs.filter(function (x) { return x.id === id; })[0], wrap = document.querySelector("#atelier-sec .ax-wrap"); if (!o || !o.type || o.type !== "text" || !wrap) return;
+    var ta = document.createElement("textarea"); ta.className = "ax-ed"; ta.value = o.text;
+    ta.style.cssText = objStyle(o, S.zoom) + ";overflow:auto;white-space:pre-wrap;"; ta.classList.add("ax-ed"); ta.style.background = "rgba(255,255,255,.15)";
+    var done = false;
+    function fin(ok) { if (done) return; done = true; if (ok && ta.value !== o.text) { push(); o.text = ta.value; } ta.remove(); all(); }
+    ta.addEventListener("blur", function () { fin(true); });
+    ta.addEventListener("keydown", function (e) { if (e.key === "Escape") { e.preventDefault(); fin(false); } e.stopPropagation(); });
+    ta.addEventListener("pointerdown", function (e) { e.stopPropagation(); });
+    wrap.appendChild(ta); ta.focus(); ta.select();
+  }
+  root.addEventListener("dblclick", function (e) { var o = e.target.closest(".ax-o"); if (!o) return; var id = o.getAttribute("data-id"); S.sel = id; all(); editText(id); });
+  document.addEventListener("keydown", function (e) {
+    var tg = e.target; if (tg && (tg.tagName === "INPUT" || tg.tagName === "TEXTAREA" || tg.isContentEditable)) return;
+    var c = cur(), mod = e.ctrlKey || e.metaKey, k = e.key;
+    if (mod && (k === "z" || k === "Z")) { e.preventDefault(); var bt = document.querySelector('#atelier-sec [data-a="' + (e.shiftKey ? "redo" : "undo") + '"]'); if (bt) bt.click(); return; }
+    if (mod && (k === "y" || k === "Y")) { e.preventDefault(); var b2 = document.querySelector('#atelier-sec [data-a="redo"]'); if (b2) b2.click(); return; }
+    if (!c) return;
+    if (mod && (k === "d" || k === "D")) { e.preventDefault(); var b3 = document.querySelector('#atelier-sec [data-a="dup"]'); if (b3) b3.click(); return; }
+    if (k === "Delete" || k === "Backspace") { e.preventDefault(); var b4 = document.querySelector('#atelier-sec [data-a="del"]'); if (b4) b4.click(); return; }
+    if (k === "Escape") { S.sel = null; all(); return; }
+    if (k === "Enter" && c.type === "text") { e.preventDefault(); editText(c.id); return; }
+    var s = e.shiftKey ? 40 : 4, mv = false;
+    if (k === "ArrowLeft") { c.x -= s; mv = true; } else if (k === "ArrowRight") { c.x += s; mv = true; } else if (k === "ArrowUp") { c.y -= s; mv = true; } else if (k === "ArrowDown") { c.y += s; mv = true; }
+    if (mv) { e.preventDefault(); drawSheet(); clearTimeout(window.__axk); window.__axk = setTimeout(function () { drawPanel(); }, 250); }
   });
 
   /* ---------- export ---------- */
