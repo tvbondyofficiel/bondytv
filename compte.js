@@ -1,3 +1,4 @@
+(function(){var st=document.createElement("style");st.textContent="@media(max-width:899px){html body .bar .mini{gap:12px!important}html body .bar .mini img[src*=\"logo-bondytv-camera\"]{width:auto!important;height:auto!important;max-height:40px!important;max-width:26vw!important}html body .bar .mini img[src*=\"/images/logo.png\"]{width:auto!important;height:auto!important;max-height:30px!important;max-width:34vw!important}}";document.head.appendChild(st)})();
 /* Espace de connexion du site : « Se connecter » ou, une fois connecté, le nom de la personne avec ses raccourcis. */
 (function () {
   var nav = document.querySelector('nav[aria-label="Navigation du magazine"]');
