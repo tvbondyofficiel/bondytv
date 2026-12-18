@@ -1261,23 +1261,22 @@ html{overflow-x:clip}
 .ar-sec.une{column-span:all!important}
 .ar-sec.une .art{max-width:none!important;grid-template-columns:none!important}
 .ar-grid .art{display:block!important;min-height:0!important;background:#fff;border:0!important;border-top:5px solid var(--rc,#1d4ed8)!important;border-radius:3px!important;margin-bottom:16px;box-shadow:0 2px 10px rgba(11,27,61,.08)!important}
-.ar-grid .art .vis,.ar-grid .art .vis.has-img,.ar-grid .art .vis.has-icon,.ar-grid .art .vis.has-play,.ar-grid .art .vis.has-logo,.ar-grid .art .vis.has-ill,.ar-grid .art .vis.has-video{display:block!important;position:relative;width:100%!important;height:200px!important;min-height:0!important;aspect-ratio:auto!important;padding:0!important;background:#dbe7ff}
-.ar-grid .art .vis.has-img img{position:absolute!important;inset:0;width:100%!important;height:100%!important;object-fit:cover!important;object-position:50% 40%!important;filter:none!important}
+.ar-grid .art .vis,.ar-grid .art .vis.has-img,.ar-grid .art .vis.has-icon,.ar-grid .art .vis.has-play,.ar-grid .art .vis.has-logo,.ar-grid .art .vis.has-ill,.ar-grid .art .vis.has-video{display:block!important;position:relative;width:100%!important;height:230px!important;min-height:0!important;aspect-ratio:auto!important;padding:0!important;background:#e4ecfb}
+.ar-grid .art .vis.has-img img{position:absolute!important;inset:0;width:100%!important;height:100%!important;object-fit:contain!important;object-position:50% 50%!important;filter:none!important}
 .ar-grid .art .txt{padding:14px 16px 18px!important;gap:8px!important;justify-content:flex-start!important}
 .ar-grid .art .tag{background:var(--rc,#1d4ed8)!important;color:#fff!important;font-size:12px!important;padding:4px 10px!important;border-radius:0!important;letter-spacing:2px!important;text-transform:uppercase;max-width:none;white-space:normal}
 .ar-grid .art h3{font-size:26px!important;line-height:1.05!important;-webkit-line-clamp:5!important;border:0!important;padding:0!important;text-transform:uppercase}
 .ar-grid .art .chapo{display:-webkit-box!important;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;font-size:15px;line-height:1.4;color:#27365a;margin:0}
 .ar-grid .art .more-link{font-size:15px!important;font-weight:600}
 .une-ft{max-width:1200px;margin:0 auto 38px;display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:24px;padding:0 16px;box-sizing:border-box}
-.une-ft .big{position:relative;display:block;min-height:500px;background:#0d2a6b;color:#fff;text-decoration:none;overflow:hidden}
-.une-ft .big img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:none!important}
-.une-ft .big:after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(8,24,70,.94) 0%,rgba(8,24,70,.5) 45%,rgba(8,24,70,0) 75%)}
-.une-ft .big div{position:absolute;left:0;right:0;bottom:0;padding:26px;z-index:2}
+.une-ft .big{position:relative;display:flex;flex-direction:column;background:#0d2a6b;color:#fff;text-decoration:none;overflow:hidden}
+.une-ft .big img{display:block;width:100%;height:380px;object-fit:contain;background:#081846;filter:none!important}
+.une-ft .big div{padding:22px 26px 26px}
 .une-ft .big strong{display:block;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:clamp(30px,4.4vw,50px);line-height:1;text-transform:uppercase;margin:12px 0 8px}
 .une-ft .big span.c{font-size:17px;color:#e3ecff}
 .une-ft .side{display:flex;flex-direction:column;gap:16px}
 .une-ft .sd{display:grid;grid-template-columns:140px minmax(0,1fr);background:#fff;color:#0b1b3d;text-decoration:none;min-height:140px;flex:1}
-.une-ft .sd img{width:140px;height:100%;object-fit:cover;display:block;filter:none!important}
+.une-ft .sd img{width:140px;height:100%;object-fit:contain;background:#e4ecfb;display:block;filter:none!important}
 .une-ft .sd div{padding:12px 16px;border-left:4px solid var(--rc,#1d4ed8)}
 .une-ft .sd strong{display:block;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:22px;line-height:1.05;text-transform:uppercase;margin-top:8px}
 .une-ft .tg{display:inline-block;background:var(--rc,#1d4ed8);color:#fff;font-size:12px;font-weight:600;letter-spacing:2px;text-transform:uppercase;padding:4px 10px}
