@@ -478,7 +478,6 @@ window.addEventListener("scroll",function(){document.querySelectorAll("nav detai
 var G=[[["/articles.html","Articles"],["/fables.html","Les fables du mois"],["/tribune.html","Tribune des élus"]],
 [["/magazine/n2.html","Le magazine"],["/numeros.html","Numéros PDF"]],
 [["/videos.html","Vidéos"],["/bref.html","Bondy en bref"]],
-[["/annonces.html","Annonces"],["/besoins.html","Petites annonces"]],
 [["/annuaire.html","Annuaire"],["/associations.html","Associations"],["/adresses.html","Adresses utiles"]]];
 var p=location.pathname.replace(/\/index\.html$/,"/");if(!/\.html$/.test(p)&&p!=="/")p+=".html";
 var g=null;G.forEach(function(x){x.forEach(function(y){if(y[0]===p)g=x})});
