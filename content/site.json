@@ -501,6 +501,76 @@
     "introduction": "La ville, ses lieux, ses lumières. Une image vaut mille mots : regardez, partagez, réagissez.",
     "photos": [
       {
+        "image": "/images/bondy-parc-chemin-soleil.jpg",
+        "date": "2026-12-18",
+        "titre": "Le chemin du parc au soleil",
+        "legende": "Le chemin du parc au soleil",
+        "description": "Le chemin du parc au soleil"
+      },
+      {
+        "image": "/images/bondy-parc-pelouse-platanes.jpg",
+        "date": "2026-12-18",
+        "titre": "La pelouse et les platanes",
+        "legende": "La pelouse et les platanes",
+        "description": "La pelouse et les platanes"
+      },
+      {
+        "image": "/images/bondy-parc-jeux-dodecaedres.jpg",
+        "date": "2026-12-18",
+        "titre": "Les structures d’escalade du parc",
+        "legende": "Les structures d’escalade du parc",
+        "description": "Les structures d’escalade du parc"
+      },
+      {
+        "image": "/images/bondy-parc-passerelle-cloture.jpg",
+        "date": "2026-12-18",
+        "titre": "La passerelle derrière la clôture",
+        "legende": "La passerelle derrière la clôture",
+        "description": "La passerelle derrière la clôture"
+      },
+      {
+        "image": "/images/bondy-parc-pins-allee.jpg",
+        "date": "2026-12-18",
+        "titre": "Les pins de l’allée",
+        "legende": "Les pins de l’allée",
+        "description": "Les pins de l’allée"
+      },
+      {
+        "image": "/images/bondy-parc-cloture.jpg",
+        "date": "2026-12-18",
+        "titre": "La clôture du parc",
+        "legende": "La clôture du parc",
+        "description": "La clôture du parc"
+      },
+      {
+        "image": "/images/bondy-rue-piste-cyclable.jpg",
+        "date": "2026-12-18",
+        "titre": "La piste cyclable",
+        "legende": "La piste cyclable",
+        "description": "La piste cyclable"
+      },
+      {
+        "image": "/images/bondy-rue-passage-pieton.jpg",
+        "date": "2026-12-18",
+        "titre": "Le passage piéton",
+        "legende": "Le passage piéton",
+        "description": "Le passage piéton"
+      },
+      {
+        "image": "/images/bondy-rue-pavillons.jpg",
+        "date": "2026-12-18",
+        "titre": "Une rue de pavillons",
+        "legende": "Une rue de pavillons",
+        "description": "Une rue de pavillons"
+      },
+      {
+        "image": "/images/bondy-rue-carrefour.jpg",
+        "date": "2026-12-18",
+        "titre": "Le carrefour et la résidence",
+        "legende": "Le carrefour et la résidence",
+        "description": "Le carrefour et la résidence"
+      },
+      {
         "image": "/images/parc-jeux.jpg",
         "date": "",
         "titre": "L’aire de jeux du parc",
