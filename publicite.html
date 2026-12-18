@@ -593,7 +593,79 @@ html body .bar nav .cpt>summary:hover{background:#0e2a66;color:#fff!important}
 html body .bar nav .dd-m{border:1px solid #e3ecfc!important;border-radius:12px;box-shadow:0 16px 40px rgba(18,20,28,.14)!important;padding:8px!important;min-width:230px}html body .bar nav .dd-m a{border-radius:8px;padding:11px 14px!important}html body .bar nav .dd-m a[aria-current="page"]{background:#eef3fc}
 @media(min-width:1360px){html body .bar nav{gap:6px 20px!important}html body .bar nav>a:not(.cpt),html body .bar nav .dd>summary{font-size:15px!important}}
 </style>
-<style id="brest">@media(max-width:899px){html body .bar{flex-wrap:wrap}html body .bar nav{display:flex!important;flex-wrap:nowrap!important;overflow:visible;width:100%;gap:0!important;justify-content:space-between;padding-bottom:4px}html body .bar nav::-webkit-scrollbar{display:none}html body .bar nav>*{flex:none!important;white-space:nowrap;margin:0!important}html body .bar nav .dd-m{position:fixed!important;left:12px!important;right:12px!important;top:var(--ddtop,150px)!important;width:auto!important;max-width:none!important;z-index:300;border-radius:14px;max-height:70vh;overflow-y:auto}html body .bar nav .dd:not([open])>summary:hover{color:inherit}html body .bar{position:relative}html body .bar nav .cpt{position:absolute!important;top:14px;right:2px;z-index:60}html body .bar nav .cpt>summary{min-height:38px!important;font-size:14px!important}html body .bar nav>a:not(.nav-ecrire),html body .bar nav .dd:not(.cpt)>summary{font-size:clamp(12.5px,3.8vw,14.5px)!important;padding:0 4px!important}html body .bar nav .cpt .cp-n{max-width:84px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}html body .bar .mini{max-width:calc(100% - 140px)}}img[src*="/images/logo.png"],img[src*="logo-bondytv-camera"]{filter:hue-rotate(185deg) saturate(1.25)}</style></head>
+<style id="brest">@media(max-width:899px){html body .bar{flex-wrap:wrap}html body .bar nav{display:flex!important;flex-wrap:nowrap!important;overflow:visible;width:100%;gap:0!important;justify-content:space-between;padding-bottom:4px}html body .bar nav::-webkit-scrollbar{display:none}html body .bar nav>*{flex:none!important;white-space:nowrap;margin:0!important}html body .bar nav .dd-m{position:fixed!important;left:12px!important;right:12px!important;top:var(--ddtop,150px)!important;width:auto!important;max-width:none!important;z-index:300;border-radius:14px;max-height:70vh;overflow-y:auto}html body .bar nav .dd:not([open])>summary:hover{color:inherit}html body .bar{position:relative}html body .bar nav .cpt{position:absolute!important;top:14px;right:2px;z-index:60}html body .bar nav .cpt>summary{min-height:38px!important;font-size:14px!important}html body .bar nav>a:not(.nav-ecrire),html body .bar nav .dd:not(.cpt)>summary{font-size:clamp(12.5px,3.8vw,14.5px)!important;padding:0 4px!important}html body .bar nav .cpt .cp-n{max-width:84px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}html body .bar .mini{max-width:calc(100% - 140px)}}img[src*="/images/logo.png"],img[src*="logo-bondytv-camera"]{filter:hue-rotate(185deg) saturate(1.25)}</style><style id="pb-css">
+html{overflow-x:clip}.pb{--pbn:#0d2a6b;--pbb:#3e76d9;--pbd:#08184a;--pbs:#9db8ff;margin-top:0}
+.pb *{box-sizing:border-box}
+.pb-hero{position:relative;width:100vw;margin-left:calc(50% - 50vw);height:620px;overflow:hidden;background:var(--pbd);margin-top:14px}
+.pb-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pb-hero:after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,#08184a 0%,rgba(8,24,74,.93) 38%,rgba(13,42,107,.55) 66%,rgba(13,42,107,.2) 100%)}
+.pb-in{position:relative;z-index:2;max-width:1120px;height:100%;margin:0 auto;padding:0 24px}
+.pb-l{position:absolute;left:24px;top:84px;width:640px;color:#fff}
+.pb-k{display:inline-block;background:var(--pbb);padding:7px 16px;font:700 15px/1 'Barlow Condensed',sans-serif;letter-spacing:5px;text-transform:uppercase}
+.pb-l h1{margin:22px 0 0;font:700 168px/.82 'Barlow Condensed',sans-serif;text-transform:uppercase;color:#fff}
+.pb-l h1 em{font-style:normal;color:#9db8ff!important;background:none!important;padding:0}
+.pb-r{margin-top:26px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.pb-r span{font-size:17px;color:#dbe7ff;font-weight:600}
+.pb a.pb-b1,.pb-who a,.pb-free a,.pb-cta a{display:inline-block;text-decoration:none;font:700 16px/1 'Barlow',sans-serif;letter-spacing:.1em;text-transform:uppercase}
+.pb a.pb-b1{background:#fff;color:var(--pbn);padding:17px 32px}
+.pb-f1,.pb-f2{position:absolute;background:#fff;box-shadow:0 30px 60px rgba(0,0,0,.5)}
+.pb-f1 img,.pb-f2 img{display:block;width:100%;height:auto}
+.pb-f2{right:70px;top:46px;width:330px;transform:rotate(5deg);padding:12px}
+.pb-f1{right:340px;top:150px;width:270px;transform:rotate(-6deg);padding:10px}
+.pb-tick{background:var(--pbb);color:#fff;overflow:hidden;white-space:nowrap;width:100vw;margin-left:calc(50% - 50vw);padding:16px 0}
+.pb-tick>div{display:inline-block;animation:pbm 38s linear infinite}
+.pb-tick span{margin:0 26px;font:700 28px/1 'Barlow Condensed',sans-serif;letter-spacing:.08em;text-transform:uppercase}
+.pb-tick i{display:inline-block;width:12px;height:12px;background:var(--pbn)}
+@keyframes pbm{to{transform:translateX(-33.33%)}}
+@media(prefers-reduced-motion:reduce){.pb-tick>div{animation:none}}
+.pb-w{padding:0 0 40px}
+.pb-who{display:grid;grid-template-columns:1.25fr 1fr;margin-top:70px;box-shadow:0 24px 50px rgba(13,42,107,.14)}
+.pb-n{background:var(--pbn);color:#fff;padding:46px 48px}
+.pb-o{background:#fff;padding:46px 44px;border-top:6px solid var(--pbb)}
+.pb-who small,.pb-st small{display:block;font:700 15px/1 'Barlow Condensed',sans-serif;letter-spacing:5px;text-transform:uppercase}
+.pb-n small{color:var(--pbs)}.pb-o small,.pb-st small{color:var(--pbb)}
+.pb-n h2{margin:10px 0 0;font:700 72px/.92 'Barlow Condensed',sans-serif;text-transform:uppercase;color:#fff}
+.pb-o h2{margin:10px 0 0;font:700 46px/.98 'Barlow Condensed',sans-serif;text-transform:uppercase;color:var(--pbn)}
+.pb-n p{margin:18px 0 0;font-size:19px;line-height:1.5;color:#dbe7ff;max-width:520px}.pb-n p b{color:#fff}
+.pb-o p{margin:16px 0 22px;font-size:19px;line-height:1.5;color:#2a3a63}
+.pb-who a{border:2px solid var(--pbn);color:var(--pbn);padding:13px 26px;font-size:15px}
+.pb-th{margin:84px 0 30px;display:flex;align-items:flex-end;justify-content:space-between;gap:20px;border-bottom:4px solid var(--pbn);padding-bottom:12px}
+.pb-th h2{margin:0;font:700 76px/.9 'Barlow Condensed',sans-serif;text-transform:uppercase;color:var(--pbn)}
+.pb-th span{font:700 26px/1 'Barlow Condensed',sans-serif;color:var(--pbb);letter-spacing:.06em;text-transform:uppercase}
+.pb-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px;align-items:start;padding:10px 6px 0}
+.pb-fl{display:block;background:#fff;padding:14px 14px 0;box-shadow:0 24px 50px rgba(13,42,107,.22);border-top:6px solid var(--pbb);color:inherit;text-decoration:none}
+.pb-g>:nth-child(3n+1).pb-fl{transform:rotate(-1.5deg)}.pb-g>:nth-child(3n+2).pb-fl{transform:rotate(1deg)}.pb-g>:nth-child(3n).pb-fl{transform:rotate(-1deg)}
+.pb-fl>img{display:block;width:100%;height:auto}
+.pb-cap{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 4px 16px}
+.pb-cap span{font:700 26px/1 'Barlow Condensed',sans-serif;text-transform:uppercase;color:var(--pbn)}
+.pb-cap small{font-size:14px;color:var(--pbb);font-weight:700;text-align:right}
+.pb-tx{padding:26px 14px;color:var(--pbn)}.pb-tx h3{margin:0;font:700 34px/1 'Barlow Condensed',sans-serif;text-transform:uppercase}.pb-tx em{font-style:normal;font-weight:700;color:var(--pbb);display:block;margin-bottom:6px}.pb-tx p{margin:8px 0 0}
+.pb-free{background:linear-gradient(155deg,var(--pbb),var(--pbn));color:#fff;padding:12px;box-shadow:0 24px 50px rgba(13,42,107,.22)}
+.pb-free>div{border:2px dashed rgba(255,255,255,.7);min-height:440px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:26px;position:relative}
+.pb-free em{position:absolute;left:18px;top:14px;font:700 20px/1 'Barlow Condensed',sans-serif;letter-spacing:4px;text-transform:uppercase;font-style:normal;color:#dbe7ff}
+.pb-plus{width:70px;height:70px;border-radius:50%;background:#fff;margin-bottom:20px;position:relative}
+.pb-plus:before,.pb-plus:after{content:"";position:absolute;left:50%;top:50%;background:var(--pbn);transform:translate(-50%,-50%)}
+.pb-plus:before{width:30px;height:3px}.pb-plus:after{width:3px;height:30px}
+.pb-free b{font:700 76px/.9 'Barlow Condensed',sans-serif;text-transform:uppercase;display:block}.pb-free b i{font-style:normal;color:#cfe0ff!important}
+.pb-free p{margin:16px 0 0;color:#eaf1ff;font-size:17px;line-height:1.4}
+.pb-free a{margin-top:22px;background:#fff;color:var(--pbn);padding:14px 28px;font-size:15px}
+.pb-st{margin-top:84px}
+.pb-st h2{margin:6px 0 26px;font:700 62px/.92 'Barlow Condensed',sans-serif;text-transform:uppercase;color:var(--pbn)}
+.pb-st>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.pb-st>div>div{background:#fff;border:1px solid #cfdaf0;padding:30px 30px 34px;position:relative;overflow:hidden}
+.pb-st b{display:block;position:relative;font:700 34px/1 'Barlow Condensed',sans-serif;text-transform:uppercase;color:var(--pbn);max-width:75%}
+.pb-st p{position:relative;margin:10px 0 0;font-size:17px;line-height:1.5;color:#2a3a63}
+.pb-st u{position:absolute;right:10px;top:-10px;font:700 120px/1 'Barlow Condensed',sans-serif;color:#e3ecfd;text-decoration:none}
+.pb-cta{margin-top:84px;position:relative;overflow:hidden;background:var(--pbn)}
+.pb-cta>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 80%;opacity:.35}
+.pb-cta>div{position:relative;padding:64px 56px;display:flex;justify-content:space-between;align-items:center;gap:30px;color:#fff}
+.pb-cta h2{margin:0;font:700 68px/.92 'Barlow Condensed',sans-serif;text-transform:uppercase;color:#fff}
+.pb-cta p{margin:14px 0 0;color:#dbe7ff;font-size:18px}
+.pb-cta a{flex:none;background:#fff;color:var(--pbn);padding:18px 36px;font-size:17px}
+@media(max-width:980px){.pb-hero{height:auto;padding-bottom:36px}.pb-in{height:auto}.pb-l{position:relative;left:0;top:0;width:auto;padding:46px 0 0}.pb-l h1{font-size:clamp(84px,22vw,150px)}.pb-f1,.pb-f2{display:none}.pb-who{grid-template-columns:1fr}.pb-n,.pb-o{padding:34px 26px}.pb-n h2{font-size:52px}.pb-th{flex-direction:column;align-items:flex-start}.pb-th h2{font-size:52px}.pb-g{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}.pb-st>div{grid-template-columns:1fr}.pb-cta>div{flex-direction:column;align-items:flex-start;padding:40px 26px}.pb-cta h2{font-size:48px}}
+@media(max-width:560px){.pb-g{grid-template-columns:1fr}.pb-st h2{font-size:46px}.pb-tick span{font-size:22px}}
+</style>
+</head>
 <body>
 <div class="wrap">
   <div class="bar">
@@ -741,17 +813,24 @@ html body .bar nav .dd-m{border:1px solid #e3ecfc!important;border-radius:12px;b
       var mail = pr.email ? "mailto:" + esc(pr.email) + "?subject=" + encodeURIComponent("Publicité dans Bondy TV Magazine") : "";
       var contact = (mail ? '<a href="' + mail + '">E-mail</a>' : "") + (pr.telephone_lien ? '<a class="alt" href="tel:' + esc(pr.telephone_lien) + '">' + esc(pr.telephone) + '</a>' : "");
       var tt = esc(pp.titre || "Votre publicité ici").split(" "), lw = tt.pop();
-      var html = '<div class="pubpage"><div class="mention"><span>' + esc(pp.etiquette || "Publicité") + '</span><a href="/edito.html">Passer à l\'édito →</a></div>';
-      html += '<div class="pg-head"><h1>' + tt.join(" ") + ' <em>' + lw + '</em></h1></div><div class="hs-inv" style="--bgi:url(/images/bondytv-ville.jpg)"><div><h2>Une case pour vous</h2><p>Les cases sont gratuites pour les commerces qui démarrent à Bondy. Écrivez-nous pour prendre la vôtre.</p></div><a class="hs-btn" href="' + (mail || "/ecrire.html") + '">Prendre une case</a></div><h2 class="hs-t">Les cases du magazine</h2><div class="pg-pour"><b>Pour qui sont les cases gratuites ?</b><p>Pour les commerces et entreprises <strong>qui démarrent</strong> à Bondy, ouverts depuis moins d\'un an : un coup de pouce pour se faire connaître.</p><p>Vous êtes installé depuis plus longtemps ? Écrivez-nous : une présence reste possible, <strong>sur arrangement</strong>.</p></div><div class="a5s">';
+      var hl = ems.filter(function (x) { return x && x.image; }), H1 = hl[0], H2 = hl[1], ml = mail || "/ecrire.html";
+      var html = '<div class="pb"><section class="pb-hero"><img class="pb-bg" src="/images/pub-hero.jpg" alt=""><div class="pb-in"><div class="pb-l"><span class="pb-k">' + esc(pp.etiquette || "Publicité") + ' · Bondy</span><h1>Votre<br>pub <em>ici</em></h1><div class="pb-r"><a class="pb-b1" href="' + ml + '">Prendre une case</a><span>C\'est gratuit pour démarrer</span></div></div>' + (H2 ? '<div class="pb-f2"><img src="' + esc(H2.image) + '" alt=""></div>' : "") + (H1 ? '<div class="pb-f1"><img src="' + esc(H1.image) + '" alt=""></div>' : "") + '</div></section>';
+      html += '<div class="pb-tick"><div>' + [1, 2, 3].map(function () { return '<span>Gratuit pour démarrer</span><i></i><span>Vos voisins vous lisent</span><i></i><span>Bondy</span><i></i><span>Une case pour vous</span><i></i>'; }).join("") + '</div></div>';
+      html += '<div class="pb-w"><div class="pb-who"><div class="pb-n"><small>Les cases gratuites</small><h2>Pour ceux qui<br>démarrent</h2><p>Commerces et entreprises ouverts <b>depuis moins d\'un an</b> à Bondy : un coup de pouce pour se faire connaître.</p></div><div class="pb-o"><small>Déjà installé ?</small><h2>Une présence reste possible</h2><p>Installé depuis plus longtemps ? Écrivez-nous : <b>sur arrangement</b>.</p><a href="' + ml + '">Nous écrire</a></div></div>';
+      html += '<div class="pb-th"><h2>Les cases<br>du magazine</h2><span>' + ems.length + ' en ligne · ' + Math.max(total - ems.length, 0) + ' libres</span></div><div class="pb-g">';
       for (var k = 0; k < total; k++) {
         var e = ems[k];
-        if (!e) { html += '<div class="a5 free"><b><span>Votre</span> <span>pub</span> <span>ici</span></b><span>Pour votre commerce, pour vous aider à démarrer.</span><a class="gratuit" href="' + (mail || "/ecrire.html") + '">C\'est gratuit</a></div>'; continue; }
+        if (!e) { html += '<div class="pb-free"><div><em>Case ' + (k + 1) + '</em><span class="pb-plus"></span><b>Votre<br>pub<br><i>ici</i></b><p>Pour votre commerce,<br>pour vous aider à démarrer.</p><a href="' + ml + '">C\'est gratuit</a></div></div>'; continue; }
         var u = e.lien ? safeUrl(e.lien) : "", inner;
         if (e.image) inner = '<img src="' + esc(e.image) + '" alt="' + esc(e.image_description || e.nom) + '" loading="lazy">';
-        else inner = '<div class="tx">' + (e.activite ? '<em>' + esc(e.activite) + '</em>' : "") + '<h2>' + esc(e.nom) + '</h2>' + (e.texte ? '<p>' + esc(e.texte) + '</p>' : "") + (e.telephone ? '<strong>' + esc(e.telephone) + '</strong>' : "") + (u ? '<span class="go">Découvrir</span>' : "") + '</div>';
-        html += u ? '<a class="a5 on" href="' + esc(u) + '" target="_blank" rel="noopener sponsored">' + inner + '</a>' : '<div class="a5 on">' + inner + '</div>';
+        else inner = '<div class="pb-tx">' + (e.activite ? '<em>' + esc(e.activite) + '</em>' : "") + '<h3>' + esc(e.nom) + '</h3>' + (e.texte ? '<p>' + esc(e.texte) + '</p>' : "") + (e.telephone ? '<strong>' + esc(e.telephone) + '</strong>' : "") + '</div>';
+        var cap = '<div class="pb-cap"><span>' + esc(e.nom || "") + '</span><small>' + esc(e.activite || "") + '</small></div>';
+        html += (u ? '<a class="pb-fl" href="' + esc(u) + '" target="_blank" rel="noopener sponsored">' : '<div class="pb-fl">') + inner + cap + (u ? '</a>' : '</div>');
       }
-      html += '</div>' + (pp.tarif ? '<p class="tarif">' + esc(pp.tarif) + '</p>' : "") + '<div class="suite"><span></span><a class="btn-all" href="/edito.html">Lire l\'édito</a></div></div>';
+      html += '</div>' + (pp.tarif ? '<p class="tarif">' + esc(pp.tarif) + '</p>' : "");
+      html += '<div class="pb-st"><small>Comment ça marche</small><h2>Trois étapes, c\'est tout</h2><div><div><b>Écrivez-nous</b><p>Dites-nous quel commerce vous démarrez à Bondy.</p><u>1</u></div><div><b>Préparez votre affiche</b><p>Faites-la vous-même dans l\'Atelier d\'affiches, ou envoyez la vôtre.</p><u>2</u></div><div><b>Votre case paraît</b><p>Votre publicité apparaît dans le magazine, vue par les Bondynois.</p><u>3</u></div></div></div>';
+      html += '<div class="pb-cta"><img src="/images/pub-hero.jpg" alt=""><div><div><h2>Un commerce qui<br>démarre à Bondy ?</h2><p>Écrivez-nous, nous vous répondons vite.</p></div><a href="' + ml + '">Nous écrire</a></div></div>';
+      html += '<div class="suite"><span></span><a class="btn-all" href="/edito.html">Lire l\'édito</a></div></div></div>';
       var ut = (d.bonnes_infos || {}).utiles || {};
       if ((ut.items || []).length) html = html.replace(/<div class="suite">/, '<section class="bi-mini" id="infos"><h2>' + esc(ut.titre || "Infos utiles") + '</h2><div class="bi-mini-grid">' + ut.items.map(function (i) { return '<div><h3>' + esc(i.titre) + '</h3><p>' + esc(i.texte).replace(/\n/g, "<br>") + '</p></div>'; }).join("") + '</div>' + (ut.note ? '<p class="note">' + esc(ut.note) + '</p>' : "") + '</section><div class="suite">');
       document.getElementById("pub").innerHTML = html;
