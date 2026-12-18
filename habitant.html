@@ -440,17 +440,17 @@ $("oubli").addEventListener("click",function(ev){ev.preventDefault();var m=$("ml
 </script>
 <script>
 (function(){var $=function(i){return document.getElementById(i)};
-var q=location.search;if(/espace=(pro|videgrenier)/.test(q))return;
+var q=location.search;if(/espace=videgrenier/.test(q))return;
 document.querySelector('label[for="id"]').textContent="E-mail ou téléphone";$("id").placeholder="contact@exemple.fr";
 document.querySelector('label[for="code"]').textContent="Mot de passe";$("code").placeholder="";$("code").autocapitalize="none";
 $("lg-lead").textContent="Connectez-vous avec votre e-mail (ou votre numéro de téléphone) et votre mot de passe.";
 $("oubli").hidden=false;$("hs-box").hidden=false;$("lg-box").hidden=true;
-var ER={nom:"Écrivez votre prénom et nom.",majeur:"Le site est réservé aux personnes de 18 ans ou plus.",bondy:"Cochez la case : ce compte est réservé aux habitants de Bondy.",email:"Écrivez une adresse e-mail valide.",tel:"Écrivez un numéro de téléphone valide.",mdp:"Le mot de passe doit avoir 8 caractères au moins.",existe:"Un compte existe déjà avec cet e-mail ou ce numéro. Connectez-vous.",trop_de_tentatives:"Trop d'essais. Réessayez plus tard."};
+var ER={metier:"Écrivez votre métier (2 lettres au moins).",nom:"Écrivez votre prénom et nom.",majeur:"Le site est réservé aux personnes de 18 ans ou plus.",bondy:"Cochez la case : ce compte est réservé aux habitants de Bondy.",email:"Écrivez une adresse e-mail valide.",tel:"Écrivez un numéro de téléphone valide.",mdp:"Le mot de passe doit avoir 8 caractères au moins.",existe:"Un compte existe déjà avec cet e-mail ou ce numéro. Connectez-vous.",trop_de_tentatives:"Trop d'essais. Réessayez plus tard."};
 $("hs").addEventListener("submit",function(ev){ev.preventDefault();var m=$("h-m"),b=$("h-go");b.disabled=true;m.textContent="Création du compte…";m.className="msg";
- var body={profil:"habitant",structure:$("h-nom").value,email:$("h-em").value,tel:$("h-tel").value,mdp:$("h-mdp").value,bondy:$("h-ok").checked,majeur:$("h-18").checked,annuaire:$("h-an").checked};
+ var W=window.HB_WHO||"habitant",mt=$("h-metier")?$("h-metier").value:"";if(W==="autoentrepreneur"&&mt.trim().length<2){b.disabled=false;m.textContent=ER.metier;m.className="msg err";return}var body={profil:W,structure:$("h-nom").value,email:$("h-em").value,tel:$("h-tel").value,mdp:$("h-mdp").value,metier:mt,bondy:$("h-ok").checked,majeur:$("h-18").checked,annuaire:W==="habitant"&&$("h-an").checked};
  fetch("/api/inscription",{method:"POST",credentials:"same-origin",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)}).then(function(r){return r.json().catch(function(){return{}})}).then(function(j){
   if(!j.ok){b.disabled=false;m.textContent=ER[j.error]||"La création n'a pas marché. Réessayez.";m.className="msg err";return}
-  try{var f=new FormData();f.append("access_key","a10cef59-fca0-479e-81ab-13a661ab12b5");f.append("subject","Nouveau compte citoyen : "+body.structure);f.append("message","Compte créé sur bondytv.com\nNom : "+body.structure+"\nE-mail : "+body.email+"\nTéléphone : "+body.tel);fetch("https://api.web3forms.com/submit",{method:"POST",body:f}).catch(function(){})}catch(x){}
+  try{var f=new FormData();f.append("access_key","a10cef59-fca0-479e-81ab-13a661ab12b5");f.append("subject","Nouveau compte "+body.profil+" : "+body.structure);f.append("message","Compte créé sur bondytv.com\nNom : "+body.structure+"\nE-mail : "+body.email+"\nTéléphone : "+body.tel);fetch("https://api.web3forms.com/submit",{method:"POST",body:f}).catch(function(){})}catch(x){}
   location.reload()}).catch(function(){b.disabled=false;m.textContent="La création n'a pas marché. Réessayez.";m.className="msg err"})});
 })();
 </script>
@@ -464,7 +464,7 @@ var hb=document.getElementById("hs-box"),lg=document.getElementById("login");if(
 function go(){if(hb.hidden)return false;if(document.getElementById("hb-band"))return true;
 var fl=document.getElementById("fl"),hs=document.getElementById("hs"),h1=document.getElementById("lg-h1"),ld=document.getElementById("lg-lead");if(!fl||!hs)return true;
 var band=document.createElement("div");band.id="hb-band";
-band.innerHTML='<div class="in"><div class="lf"><div class="kk">ESPACE HABITANTS</div><div class="tt">Rejoignez <span>Bondy TV</span></div><p class="sb">Un compte gratuit, en moins d’une minute.</p><div class="li"><i></i>Écrire un article</div><div class="li"><i></i>Déposer une annonce ou un événement</div><div class="li"><i></i>Être dans l’annuaire des Bondynois</div></div><div id="hb-card"><div id="hb-tabs"><button type="button" id="hb-t1" class="on">Créer mon compte</button><button type="button" id="hb-t2">Me connecter</button></div><div class="pn" id="hb-p1"></div><div class="pn" id="hb-p2" hidden></div></div></div>';
+band.innerHTML='<div class="in"><div class="lf"><div class="kk">ESPACE BONDY TV</div><div class="tt">Rejoignez <span>Bondy TV</span></div><p class="sb">Un compte gratuit, en moins d’une minute.</p><div class="li"><i></i>Écrire un article</div><div class="li"><i></i>Déposer une annonce ou un événement</div><div class="li"><i></i>Être dans l’annuaire des Bondynois</div></div><div id="hb-card"><div id="hb-tabs"><button type="button" id="hb-t1" class="on">Créer mon compte</button><button type="button" id="hb-t2">Me connecter</button></div><div class="pn" id="hb-p1"></div><div class="pn" id="hb-p2" hidden></div></div></div>';
 lg.insertBefore(band,h1);
 document.getElementById("hb-p1").appendChild(hs);document.getElementById("hb-p2").appendChild(fl);
 h1.hidden=true;ld.hidden=true;hb.querySelector("h2").hidden=true;var bx=hb.querySelector(".box");if(bx)bx.hidden=true;
@@ -475,10 +475,27 @@ var lo=document.getElementById("h-ok").parentNode,l18=document.getElementById("h
 lo.style.display=l18.style.display="none";
 var c=document.createElement("label");c.className="ck";c.innerHTML='<input type="checkbox" id="h-both"><span>J’habite à Bondy et j’ai 18 ans ou plus.</span>';lo.parentNode.insertBefore(c,lo);
 document.getElementById("h-both").addEventListener("change",function(){document.getElementById("h-ok").checked=document.getElementById("h-18").checked=this.checked});
+var chips=document.createElement("div");chips.id="hb-who";chips.innerHTML='<div class="wl">Vous êtes</div><div class="wr"><button type="button" data-w="habitant" class="on">Habitant</button><button type="button" data-w="association">Association</button><button type="button" data-w="commerce">Commerce</button><button type="button" data-w="autoentrepreneur">Artisan, auto-entrepreneur</button></div>';
+hs.insertBefore(chips,hs.firstChild);
+var mw=document.createElement("div");mw.id="hb-metier-w";mw.hidden=true;mw.innerHTML='<label for="h-metier">Votre métier (ex. carreleur, peintre, coiffeuse)</label><input id="h-metier" maxlength="60" type="text">';
+var nl=document.querySelector('label[for="h-nom"]');var nin=document.getElementById("h-nom");nin.parentNode.insertBefore(mw,nin.nextSibling);
+var NL={habitant:"Prénom et nom",association:"Nom de l’association",commerce:"Nom du commerce",autoentrepreneur:"Votre nom ou votre enseigne"};
+function who(w){window.HB_WHO=w;chips.querySelectorAll("button").forEach(function(b){b.className=b.getAttribute("data-w")===w?"on":""});nl.textContent=NL[w];mw.hidden=w!=="autoentrepreneur";
+var cb=document.getElementById("h-both");if(cb)cb.nextSibling.textContent=w==="habitant"?"J’habite à Bondy et j’ai 18 ans ou plus.":"J’ai 18 ans ou plus.";lan.hidden=w!=="habitant";if(w!=="habitant")document.getElementById("h-an").checked=false}
+chips.addEventListener("click",function(e){var b=e.target.closest("button");if(b)who(b.getAttribute("data-w"))});
 lan.className="ck sm";lan.removeAttribute("style");lan.querySelector("span").textContent="Je veux apparaître dans l’annuaire des Bondynois (facultatif).";
+var qt=(/[?&]type=(association|commerce|autoentrepreneur)(?:&|$)/.exec(location.search)||[])[1]||"habitant";who(qt);
 function tab(n){document.getElementById("hb-p1").hidden=n!==1;document.getElementById("hb-p2").hidden=n!==2;document.getElementById("hb-t1").className=n===1?"on":"";document.getElementById("hb-t2").className=n===2?"on":""}
-document.getElementById("hb-t1").onclick=function(){tab(1)};document.getElementById("hb-t2").onclick=function(){tab(2)};
+document.getElementById("hb-t1").onclick=function(){tab(1)};document.getElementById("hb-t2").onclick=function(){tab(2)};if(/espace=pro/.test(location.search)&&!/creer=1/.test(location.search))tab(2);
 return true}
 var n=0,t=setInterval(function(){if(go()||++n>40)clearInterval(t)},150);
 }catch(e){}})();</script>
+<style id="hb-who-css">
+#hb-who{margin:0 0 14px}
+#hb-who .wl{font:700 13px "Barlow Condensed",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#0d2a6b;margin-bottom:8px}
+#hb-who .wr{display:flex;flex-wrap:wrap;gap:8px}
+html body #hb-who .wr button:not(#_z){padding:9px 14px!important;min-height:0!important;border:1.5px solid #0d2a6b!important;background:#fff!important;color:#0d2a6b!important;font:600 15px Barlow,sans-serif!important;letter-spacing:0!important;text-transform:none!important;border-radius:999px!important;width:auto!important;cursor:pointer}
+html body #hb-who .wr button.on:not(#_z){background:#0d2a6b!important;color:#fff!important}
+#hb-metier-w[hidden]{display:none}
+</style>
 </body></html>
