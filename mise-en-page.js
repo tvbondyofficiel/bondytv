@@ -489,3 +489,17 @@ var d=document.createElement("div");d.className="subtabs";d.setAttribute("role",
 d.innerHTML=g.map(function(y){return '<a href="'+y[0]+'"'+(y[0]===p?' aria-current="page"':'')+'>'+y[1]+'</a>'}).join("");
 var bar=document.querySelector(".bar");if(bar)bar.parentNode.insertBefore(d,bar.nextSibling);
 }catch(e){}})();
+
+/* bandeau photo de Bondy en haut des pages de rubrique */
+(function(){try{
+var C={"/videos.html":["parc","VIDÉOS · BONDY","Bondy en mouvement"],"/bref.html":["allee","EN BREF · BONDY","Bondy en bref"],"/annuaire.html":["marche","ANNUAIRE · BONDY","Les Bondynois à portée de main"],"/associations.html":["immeubles","ASSOCIATIONS · BONDY","Les associations qui font Bondy"],"/adresses.html":["rue","ADRESSES UTILES · BONDY","Toutes les adresses de la ville"],"/temoigner.html":["reflets","BONDY RACONTE","Racontez votre Bondy"],"/besoins.html":["route","PETITES ANNONCES · BONDY","Les annonces des Bondynois"],"/atelier.html":["allee","ATELIER D’AFFICHES","Faites votre affiche"],"/communaute.html":["parc","COMMUNAUTÉ · BONDY","La communauté de Bondy"],"/fables.html":["reflets","FABLES DU MOIS","Les fables de Bondy"],"/tribune.html":["immeubles","TRIBUNE DES ÉLUS","La parole aux élus"],"/numeros.html":["route","LE MAGAZINE","Tous les numéros"]};
+var p=location.pathname.replace(/\/index\.html$/,"/");if(!/\.html$/.test(p)&&p!=="/")p+=".html";
+var c=C[p];if(!c||document.querySelector(".pg-hero"))return;
+var bar=document.querySelector(".bar");if(!bar)return;
+var st=document.createElement("style");
+st.textContent="html{overflow-x:clip}.pg-hero{position:relative;width:100vw;margin-left:calc(50% - 50vw);height:clamp(220px,26vw,330px);overflow:hidden;background:#0d2a6b;margin-top:14px}.pg-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:none!important}.pg-hero:after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(8,24,70,.9),rgba(8,24,70,.3) 65%,rgba(8,24,70,.05))}.pg-hero div{position:absolute;left:0;right:0;bottom:0;z-index:2;max-width:1120px;margin:0 auto;padding:0 24px 24px;box-sizing:border-box;color:#fff}.pg-hero small{display:block;font:700 14px/1 'Barlow Condensed',sans-serif;letter-spacing:5px}.pg-hero b{display:block;font:700 clamp(32px,5.4vw,64px)/.98 'Barlow Condensed',sans-serif;text-transform:uppercase;margin-top:8px}";
+document.head.appendChild(st);
+var h=document.createElement("div");h.className="pg-hero";
+h.innerHTML='<img src="/images/hero/'+c[0]+'.jpg" alt="" width="1600" height="520"><div><small>'+c[1]+'</small><b>'+c[2]+'</b></div>';
+var after=document.querySelector(".subtabs")||bar;after.parentNode.insertBefore(h,after.nextSibling);
+}catch(e){}})();
