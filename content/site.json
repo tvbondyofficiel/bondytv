@@ -501,6 +501,41 @@
     "introduction": "La ville, ses lieux, ses lumières. Une image vaut mille mots : regardez, partagez, réagissez.",
     "photos": [
       {
+        "image": "/images/parc-jeux.jpg",
+        "date": "",
+        "titre": "L’aire de jeux du parc",
+        "legende": "",
+        "description": "Des structures d’escalade en forme de grosses boules argentées, au milieu d’une aire de jeux colorée, sous les pins"
+      },
+      {
+        "image": "/images/parc-poteaux.jpg",
+        "date": "",
+        "titre": "Le chemin aux poteaux de bois",
+        "legende": "",
+        "description": "Un grillage tenu par des poteaux de bois le long d’un talus, avec des arbres sans feuilles et une allée au loin"
+      },
+      {
+        "image": "/images/parc-passerelle.jpg",
+        "date": "",
+        "titre": "La passerelle du parc",
+        "legende": "",
+        "description": "Une allée qui longe des poteaux de bois et mène à une passerelle métallique entre les arbres"
+      },
+      {
+        "image": "/images/parc-pont.jpg",
+        "date": "",
+        "titre": "Vers la passerelle",
+        "legende": "",
+        "description": "Une allée droite qui mène à une passerelle, entre des arbres sans feuilles et des poteaux de bois"
+      },
+      {
+        "image": "/images/parc-pins.jpg",
+        "date": "",
+        "titre": "Les pins du parc",
+        "legende": "",
+        "description": "De gros pins verts au bord d’une allée, sous un ciel bleu et nuageux"
+      },
+      {
         "image": "/images/parc-hiver-allee.jpg",
         "date": "",
         "titre": "L’allée du parc en hiver",
