@@ -860,7 +860,7 @@ el.innerHTML=L.map(function(e){var dt=e.date.split("-");return '<a class="bil" h
     <p class="found-all"><a href="/essentiel.html">Tout l’essentiel de Bondy TV →</a></p>
   </section>
   <h2 class="fbt">Se connecter ou créer son compte</h2>
-  <p class="fbtn"><a class="btn-acc hab" href="/habitants.html">Habitants</a><a class="btn-all" href="/pro.html">Commerçants, associations et auto-entrepreneurs</a></p>
+  <p class="fbtn"><a class="btn-acc hab" href="/habitants.html">Habitants</a><a class="btn-all" href="/habitant.html">Créer mon compte</a></p>
   <section class="getapp" id="getapp" hidden>
     <div class="getapp-t"><b>Installer l'appli Bondy TV</b><span>Sur votre ordinateur ou votre téléphone, comme une vraie application. Un seul geste, gratuit.</span></div>
     <button type="button" class="getapp-b" id="instbtn">Installer l'appli</button>
@@ -1037,7 +1037,7 @@ el.innerHTML=L.map(function(e){var dt=e.date.split("-");return '<a class="bil" h
     var ed = (d.articles || []).filter(function (x) { return x.id === "edito"; })[0];
     if (ed && document.getElementById("edito")) {
       var ph = (ed.image && ed.visuel === "image") ? '<figure class="edito-photo"><img src="' + esc(ed.image) + '" alt="' + esc(ed.image_description) + '"><figcaption><strong>' + esc((ed.credit || "").split(",")[0]) + '</strong><span>' + esc((ed.credit || "").split(",").slice(1).join(",").trim()) + '</span></figcaption></figure>' : "";
-      document.getElementById("edito").innerHTML = '<div class="edito-page"><div><div class="tag">' + esc(ed.etiquette || "Édito") + '</div><h1>' + esc(ed.titre) + '</h1>' + (ed.chapo ? '<p class="lede">' + inline(ed.chapo) + '</p>' : "") + '<div class="corps">' + md(ed.texte) + '</div><p class="fbtn"><a class="btn-all" href="/pro.html">Commerçants, associations et auto-entrepreneurs</a><a class="btn-all" href="/sommaire.html">Voir le sommaire</a></p></div>' + ph + '</div>';
+      document.getElementById("edito").innerHTML = '<div class="edito-page"><div><div class="tag">' + esc(ed.etiquette || "Édito") + '</div><h1>' + esc(ed.titre) + '</h1>' + (ed.chapo ? '<p class="lede">' + inline(ed.chapo) + '</p>' : "") + '<div class="corps">' + md(ed.texte) + '</div><p class="fbtn"><a class="btn-all" href="/habitant.html">Créer mon compte</a><a class="btn-all" href="/sommaire.html">Voir le sommaire</a></p></div>' + ph + '</div>';
     }
     var list = arts.filter(function (x) { return x.id !== "edito"; });
     var toc = arts.map(function (a) { return '<li><a href="' + (a.id === "edito" ? "/edito.html" : "/article/" + esc(a.id)) + '">' + esc(a.titre) + (a.rubrique ? " <em>" + esc(a.rubrique) + "</em>" : "") + "</a></li>"; }).join("");
@@ -1069,7 +1069,7 @@ el.innerHTML=L.map(function(e){var dt=e.date.split("-");return '<a class="bil" h
       var inner = ICONS[k] || esc(r.reseau);
       return '<a href="' + esc(safeUrl(r.adresse)) + '" target="_blank" rel="noopener" aria-label="Bondy TV sur ' + esc(r.reseau) + '" title="' + esc(r.reseau) + '">' + inner + "</a>";
     }).join("");
-    $("pied").innerHTML = "<span>" + esc(pied.gauche) + '</span><div class="follow"><span class="follow-t">Suivez-nous sur</span><nav class="social" aria-label="Réseaux sociaux de Bondy TV">' + soc + "</nav></div><span>" + esc(pied.droite) + ' · <a href="/habitants.html">Espace habitants</a> · <a href="/pro.html">Espace pro</a> · <a href="/publicite.html">Votre pub</a> · <a href="/confidentialite.html">Confidentialité</a></span>';
+    $("pied").innerHTML = "<span>" + esc(pied.gauche) + '</span><div class="follow"><span class="follow-t">Suivez-nous sur</span><nav class="social" aria-label="Réseaux sociaux de Bondy TV">' + soc + "</nav></div><span>" + esc(pied.droite) + ' · <a href="/habitants.html">Espace habitants</a> · <a href="/publicite.html">Votre pub</a> · <a href="/confidentialite.html">Confidentialité</a></span>';
 
     behaviours();
     if (location.hash) {

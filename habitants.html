@@ -759,7 +759,7 @@ html body .bar nav .dd-m{border:1px solid #e3ecfc!important;border-radius:12px;b
       var inner = ICONS[k] || esc(r.reseau);
       return '<a href="' + esc(safeUrl(r.adresse)) + '" target="_blank" rel="noopener" aria-label="Bondy TV sur ' + esc(r.reseau) + '" title="' + esc(r.reseau) + '">' + inner + "</a>";
     }).join("");
-    $("pied").innerHTML = "<span>" + esc(pied.gauche) + '</span><div class="follow"><span class="follow-t">Suivez-nous sur</span><nav class="social" aria-label="Réseaux sociaux de Bondy TV">' + soc + "</nav></div><span>" + esc(pied.droite) + ' · <a href="/habitants.html">Espace habitants</a> · <a href="/pro.html">Espace pro</a> · <a href="/publicite.html">Votre pub</a> · <a href="/confidentialite.html">Confidentialité</a></span>';
+    $("pied").innerHTML = "<span>" + esc(pied.gauche) + '</span><div class="follow"><span class="follow-t">Suivez-nous sur</span><nav class="social" aria-label="Réseaux sociaux de Bondy TV">' + soc + "</nav></div><span>" + esc(pied.droite) + ' · <a href="/habitants.html">Espace habitants</a> · <a href="/publicite.html">Votre pub</a> · <a href="/confidentialite.html">Confidentialité</a></span>';
 
     behaviours();
     if (location.hash) {
