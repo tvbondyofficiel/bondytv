@@ -874,7 +874,7 @@ html body .bar nav .dd-m{border:1px solid #e3ecfc!important;border-radius:12px;b
         }).join("") + "</div>";
       }
       var MAPS = "https://www.google.com/maps/search/?api=1&query=";
-      document.getElementById("vid").innerHTML = '<div class="ph-head" id="adresses"><h1>Adresses <em>utiles</em></h1><p>Pharmacies, urgences, services publics, comptables : tout est rangé par thème pour s\'y retrouver vite.</p></div><div class="bs-bar"><input id="ad-q" type="search" placeholder="Un mot : pharmacie, mairie, comptable, poste…" aria-label="Rechercher une adresse"></div>' + adTiles() + '<div id="ad-l"></div><p class="bs-co">Vous avez une adresse à ajouter, ou une information à corriger ? Écrivez-nous depuis <a href="/habitant.html">votre espace</a>.</p>';
+      document.getElementById("vid").innerHTML = '<div class="ph-head" id="adresses"><h1>Adresses <em>utiles</em></h1><p>Pharmacies, urgences, services publics, comptables : tout est rangé par thème pour s\'y retrouver vite.</p></div><div class="bs-bar"><input id="ad-q" type="search" placeholder="Un mot : pharmacie, mairie, comptable, poste…" aria-label="Rechercher une adresse"></div>' + '<div class="ad-side">' + adTiles() + '<div class="ad-garde"><small>LA NUIT, LE DIMANCHE</small><b>Pharmacie de garde</b><p>Elle change chaque nuit et chaque jour férié. Le plus simple : monpharmacien-idf.fr ou le 3237.</p><a href="https://www.monpharmacien-idf.fr" target="_blank" rel="noopener">Trouver la garde</a></div></div>' + '<div class="ad-urg"><div class="ut">URGENCES · APPEL GRATUIT, 24 H SUR 24</div><div class="un"><a href="tel:15"><b>15</b><span>SAMU</span></a><a href="tel:17"><b>17</b><span>Police</span></a><a href="tel:18"><b>18</b><span>Pompiers</span></a><a href="tel:112"><b>112</b><span>Europe</span></a></div><div class="uf">Sourds et malentendants <a href="tel:114">114</a> &nbsp;·&nbsp; Violences faites aux femmes <a href="tel:3919">3919</a> &nbsp;·&nbsp; Enfance en danger <a href="tel:119">119</a></div></div>' + '<div id="ad-l"></div>' + '<div class="ad-cta"><div><b>Une adresse à ajouter ?</b><span>Une information à corriger ? Écrivez-nous depuis votre espace.</span></div><a href="/habitant.html">Proposer une adresse</a></div>';
       function adDraw() {
         var q = document.getElementById("ad-q").value.trim().toLowerCase(), n = 0;
         var h = AD.map(function (c) {
@@ -1164,18 +1164,13 @@ html body .ad-cta a{background:#3e76d9;color:#fff;padding:14px 26px;font-weight:
 @media(min-width:1000px){
 html body #vid{display:grid;grid-template-columns:290px minmax(0,1fr);column-gap:34px;align-items:start}
 html body #vid .bs-bar{grid-column:1/-1;grid-row:1}
-html body #vid .ad-side{grid-column:1;grid-row:2 / span 2;position:sticky;top:14px}
+html body #vid .ad-side{grid-column:1;grid-row:2 / span 2}
 html body .ad-tiles{grid-template-columns:minmax(0,1fr);gap:8px}
 html body #vid .ad-urg{grid-column:2;grid-row:2}
 html body #vid #ad-l{grid-column:2;grid-row:3}
 html body #vid .ad-cta{grid-column:1/-1;grid-row:4}}
 @media(max-width:699px){html body .ad-t:not(#_z) svg{display:none}html body .ad-t:not(#_z){padding:10px 10px 10px 12px;gap:6px}html body .ad-t:not(#_z) b{font-size:15px;overflow-wrap:anywhere}html body .ad-t:not(#_z) i{font-size:11px;padding:2px 7px}}
 </style>
-<script id="ad-maq-js">(function(){var t=0;function go(){var v=document.getElementById("vid"),tl=v&&v.querySelector(".ad-tiles"),l=document.getElementById("ad-l");if(!tl||!l){if(++t<80)setTimeout(go,200);return}
-if(v.querySelector(".ad-side"))return;
-var side=document.createElement("div");side.className="ad-side";tl.parentNode.insertBefore(side,tl);side.appendChild(tl);
-var g=document.createElement("div");g.className="ad-garde";g.innerHTML='<small>LA NUIT, LE DIMANCHE</small><b>Pharmacie de garde</b><p>Elle change chaque nuit et chaque jour férié. Le plus simple : monpharmacien-idf.fr ou le 3237.</p><a href="https://www.monpharmacien-idf.fr" target="_blank" rel="noopener">Trouver la garde</a>';side.appendChild(g);
-var u=document.createElement("div");u.className="ad-urg";u.innerHTML='<div class="ut">URGENCES · APPEL GRATUIT, 24 H SUR 24</div><div class="un"><a href="tel:15"><b>15</b><span>SAMU</span></a><a href="tel:17"><b>17</b><span>Police</span></a><a href="tel:18"><b>18</b><span>Pompiers</span></a><a href="tel:112"><b>112</b><span>Europe</span></a></div><div class="uf">Sourds et malentendants <a href="tel:114">114</a> &nbsp;·&nbsp; Violences faites aux femmes <a href="tel:3919">3919</a> &nbsp;·&nbsp; Enfance en danger <a href="tel:119">119</a></div>';l.parentNode.insertBefore(u,l);
-var co=v.querySelector(".bs-co");var c=document.createElement("div");c.className="ad-cta";c.innerHTML='<div><b>Une adresse à ajouter ?</b><span>Une information à corriger ? Écrivez-nous depuis votre espace.</span></div><a href="/habitant.html">Proposer une adresse</a>';if(co){co.parentNode.insertBefore(c,co);co.style.display="none"}else v.appendChild(c)}go()})();</script>
+
 </body>
 </html>
