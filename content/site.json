@@ -501,6 +501,20 @@
     "introduction": "La ville, ses lieux, ses lumières. Une image vaut mille mots : regardez, partagez, réagissez.",
     "photos": [
       {
+        "image": "/images/parc-hiver-allee.jpg",
+        "date": "",
+        "titre": "L’allée du parc en hiver",
+        "legende": "",
+        "description": "Une allée entre deux pelouses couvertes de feuilles mortes, avec le soleil qui perce les nuages derrière les immeubles"
+      },
+      {
+        "image": "/images/parc-hiver-arbres.jpg",
+        "date": "",
+        "titre": "Les arbres du parc",
+        "legende": "",
+        "description": "Trois grands arbres sans feuilles sur une pelouse couverte de feuilles brunes, sous un ciel bleu et nuageux"
+      },
+      {
         "image": "/images/bondy-n2-h.jpg",
         "date": "",
         "titre": "Le canal",
