@@ -689,7 +689,7 @@ html body .bar nav .cpt>summary:hover{background:#0e2a66;color:#fff!important}
 html body .bar nav .dd-m{border:1px solid #e3ecfc!important;border-radius:12px;box-shadow:0 16px 40px rgba(18,20,28,.14)!important;padding:8px!important;min-width:230px}html body .bar nav .dd-m a{border-radius:8px;padding:11px 14px!important}html body .bar nav .dd-m a[aria-current="page"]{background:#eef3fc}
 @media(min-width:1360px){html body .bar nav{gap:6px 20px!important}html body .bar nav>a:not(.cpt),html body .bar nav .dd>summary{font-size:15px!important}}
 </style>
-<style>.ad-tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,160px),1fr));gap:12px;margin:22px 0 30px}.ad-t{display:flex;flex-direction:column;justify-content:space-between;gap:18px;min-height:128px;box-sizing:border-box;padding:16px;border-radius:18px;text-decoration:none!important;border:0!important}.ad-t:hover{filter:brightness(1.06);transform:translateY(-2px)}.ad-ti{display:flex;justify-content:space-between;align-items:flex-start}.ad-ti i{font:600 13px/1 var(--body,Arial);font-style:normal;padding:4px 10px;border-radius:20px;border:1px solid}.ad-t b{font:700 22px/1.02 "Barlow Condensed",Arial Narrow,sans-serif;text-transform:uppercase;overflow-wrap:anywhere}#ad-l section{scroll-margin-top:90px}</style><style>#ad-l .ag-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}#ad-l .ag{margin:0;min-height:0;padding:0!important;display:block!important}#ad-l .ag-c{margin:0!important}#ad-l .ag-c{padding:14px 16px}#ad-l .ag h3{font-size:16px;line-height:1.2;margin:0 0 6px}#ad-l .ag p{margin:4px 0;font-size:14.5px}#ad-l .ag-b{padding:8px 12px;font-size:13px;margin:2px 4px 2px 0;display:inline-block}</style>
+<style>.adr-tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,160px),1fr));gap:12px;margin:22px 0 30px}.adr-t{display:flex;flex-direction:column;justify-content:space-between;gap:18px;min-height:128px;box-sizing:border-box;padding:16px;border-radius:18px;text-decoration:none!important;border:0!important}.adr-t:hover{filter:brightness(1.06);transform:translateY(-2px)}.adr-ti{display:flex;justify-content:space-between;align-items:flex-start}.adr-ti i{font:600 13px/1 var(--body,Arial);font-style:normal;padding:4px 10px;border-radius:20px;border:1px solid}.adr-t b{font:700 22px/1.02 "Barlow Condensed",Arial Narrow,sans-serif;text-transform:uppercase;overflow-wrap:anywhere}#adr-l section{scroll-margin-top:90px}</style><style>#adr-l .ag-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}#adr-l .ag{margin:0;min-height:0;padding:0!important;display:block!important}#adr-l .ag-c{margin:0!important}#adr-l .ag-c{padding:14px 16px}#adr-l .ag h3{font-size:16px;line-height:1.2;margin:0 0 6px}#adr-l .ag p{margin:4px 0;font-size:14.5px}#adr-l .ag-b{padding:8px 12px;font-size:13px;margin:2px 4px 2px 0;display:inline-block}</style>
 <style id="brest">@media(max-width:899px){html body .bar{flex-wrap:wrap}html body .bar nav{display:flex!important;flex-wrap:nowrap!important;overflow:visible;width:100%;gap:0!important;justify-content:space-between;padding-bottom:4px}html body .bar nav::-webkit-scrollbar{display:none}html body .bar nav>*{flex:none!important;white-space:nowrap;margin:0!important}html body .bar nav .dd-m{position:fixed!important;left:12px!important;right:12px!important;top:var(--ddtop,150px)!important;width:auto!important;max-width:none!important;z-index:300;border-radius:14px;max-height:70vh;overflow-y:auto}html body .bar nav .dd:not([open])>summary:hover{color:inherit}html body .bar{position:relative}html body .bar nav .cpt{position:absolute!important;top:14px;right:2px;z-index:60}html body .bar nav .cpt>summary{min-height:38px!important;font-size:14px!important}html body .bar nav>a:not(.nav-ecrire),html body .bar nav .dd:not(.cpt)>summary{font-size:clamp(12.5px,3.8vw,14.5px)!important;padding:0 4px!important}html body .bar nav .cpt .cp-n{max-width:84px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}html body .bar .mini{max-width:calc(100% - 140px)}}img[src*="/images/logo.png"],img[src*="logo-bondytv-camera"]{filter:hue-rotate(185deg) saturate(1.25)}</style></head>
 <body>
 <div class="wrap">
@@ -868,15 +868,15 @@ html body .bar nav .dd-m{border:1px solid #e3ecfc!important;border-radius:12px;b
       var TILES = [["urgences","Urgences et santé","#c2553b","#fff","M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"],["pharmacies","Pharmacies","#2f6bdc","#0e2a66","M10.5 20.5 3.5 13.5a4.95 4.95 0 0 1 7-7l7 7a4.95 4.95 0 0 1-7 7zM8.5 8.5l7 7"],["garde","Pharmacie de garde","#0e2a66","#fff","M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"],["publics","Services publics","#254a7a","#fff","M3 21h18M5 21V10M9 21V10M15 21V10M19 21V10M2 10l10-7 10 7z"],["poste","La Poste","#c6d2e9","#0e2a66","M3 5h18v14H3zM3 6l9 7 9-7"],["emploi","Emploi et jeunesse","#6b3a6e","#fff","M3 8h18v12H3zM8 8V5h8v3M3 13h18"],["comptables","Comptables","#fff","#0e2a66","M6 3h12v18H6zM9 7h6M9 12h.01M12 12h.01M15 12h.01M9 16h.01M12 16h.01M15 16h.01"],["droit","Avocats et notaires","#1f3a5f","#fff","M12 3v18M5 7h14M5 7l-3 8a3 3 0 0 0 6 0zM19 7l-3 8a3 3 0 0 0 6 0z"],["medecins","Médecins et dentistes","#0e2a66","#fff","M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 11c0 5.5-7 10-7 10z"],["banques","Banques","#c4cbd9","#0e2a66","M3 10l9-6 9 6M5 10v8M9 10v8M15 10v8M19 10v8M3 20h18"],["ecoles","Écoles et crèches","#e6a23c","#0e2a66","M2 9l10-5 10 5-10 5zM6 11v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"],["restaurants","Restaurants","#8339bc","#fff","M6 3v8a2 2 0 0 0 2 2v8M10 3v8M8 3v6M18 21V3c-2 1-3 4-3 8h3"],["commerces","Commerces","#d4def0","#0e2a66","M4 8h16l-1 12H5zM9 8a3 3 0 0 1 6 0"],["garages","Garages et auto","#3b3e48","#fff","M3 15l2-6h14l2 6v4H3zM7 15h.01M17 15h.01"],["beaute","Coiffeurs et beauté","#c98fa3","#0e2a66","M6 4l12 12M6 16L18 4"],["assos","Associations","#254a7a","#fff","M8 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM16 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM2 20c0-3 3-5 6-5s6 2 6 5M14 15c3 0 8 1 8 5"]];
       function adTiles() {
         var have = {}; AD.forEach(function (c) { if (c.items.length) have[c.id] = c.items.length; });
-        return '<div class="ad-tiles">' + TILES.map(function (t) {
+        return '<div class="adr-tiles">' + TILES.map(function (t) {
           var n = have[t[0]], href = n ? "#" + t[0] : "/habitant.html";
-          return '<a class="ad-t" style="background:' + t[2] + ';color:' + t[3] + '" href="' + href + '"><span class="ad-ti"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="' + t[3] + '" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + t[4] + '"/></svg><i style="border-color:' + t[3] + '">' + (n ? n : "Bientôt") + '</i></span><b>' + t[1] + "</b></a>";
+          return '<a class="adr-t" style="background:' + t[2] + ';color:' + t[3] + '" href="' + href + '"><span class="adr-ti"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="' + t[3] + '" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + t[4] + '"/></svg><i style="border-color:' + t[3] + '">' + (n ? n : "Bientôt") + '</i></span><b>' + t[1] + "</b></a>";
         }).join("") + "</div>";
       }
       var MAPS = "https://www.google.com/maps/search/?api=1&query=";
-      document.getElementById("vid").innerHTML = '<div class="ph-head" id="adresses"><h1>Adresses <em>utiles</em></h1><p>Pharmacies, urgences, services publics, comptables : tout est rangé par thème pour s\'y retrouver vite.</p></div><div class="bs-bar"><input id="ad-q" type="search" placeholder="Un mot : pharmacie, mairie, comptable, poste…" aria-label="Rechercher une adresse"></div>' + '<div class="ad-side">' + adTiles() + '<div class="ad-garde"><small>LA NUIT, LE DIMANCHE</small><b>Pharmacie de garde</b><p>Elle change chaque nuit et chaque jour férié. Le plus simple : monpharmacien-idf.fr ou le 3237.</p><a href="https://www.monpharmacien-idf.fr" target="_blank" rel="noopener">Trouver la garde</a></div></div>' + '<div class="ad-urg"><div class="ut">URGENCES · APPEL GRATUIT, 24 H SUR 24</div><div class="un"><a href="tel:15"><b>15</b><span>SAMU</span></a><a href="tel:17"><b>17</b><span>Police</span></a><a href="tel:18"><b>18</b><span>Pompiers</span></a><a href="tel:112"><b>112</b><span>Europe</span></a></div><div class="uf">Sourds et malentendants <a href="tel:114">114</a> &nbsp;·&nbsp; Violences faites aux femmes <a href="tel:3919">3919</a> &nbsp;·&nbsp; Enfance en danger <a href="tel:119">119</a></div></div>' + '<div id="ad-l"></div>' + '<div class="ad-cta"><div><b>Une adresse à ajouter ?</b><span>Une information à corriger ? Écrivez-nous depuis votre espace.</span></div><a href="/habitant.html">Proposer une adresse</a></div>';
+      document.getElementById("vid").innerHTML = '<div class="ph-head" id="adresses"><h1>Adresses <em>utiles</em></h1><p>Pharmacies, urgences, services publics, comptables : tout est rangé par thème pour s\'y retrouver vite.</p></div><div class="bs-bar"><input id="adr-q" type="search" placeholder="Un mot : pharmacie, mairie, comptable, poste…" aria-label="Rechercher une adresse"></div>' + '<div class="adr-side">' + adTiles() + '<div class="adr-garde"><small>LA NUIT, LE DIMANCHE</small><b>Pharmacie de garde</b><p>Elle change chaque nuit et chaque jour férié. Le plus simple : monpharmacien-idf.fr ou le 3237.</p><a href="https://www.monpharmacien-idf.fr" target="_blank" rel="noopener">Trouver la garde</a></div></div>' + '<div class="adr-urg"><div class="ut">URGENCES · APPEL GRATUIT, 24 H SUR 24</div><div class="un"><a href="tel:15"><b>15</b><span>SAMU</span></a><a href="tel:17"><b>17</b><span>Police</span></a><a href="tel:18"><b>18</b><span>Pompiers</span></a><a href="tel:112"><b>112</b><span>Europe</span></a></div><div class="uf">Sourds et malentendants <a href="tel:114">114</a> &nbsp;·&nbsp; Violences faites aux femmes <a href="tel:3919">3919</a> &nbsp;·&nbsp; Enfance en danger <a href="tel:119">119</a></div></div>' + '<div id="adr-l"></div>' + '<div class="adr-cta"><div><b>Une adresse à ajouter ?</b><span>Une information à corriger ? Écrivez-nous depuis votre espace.</span></div><a href="/habitant.html">Proposer une adresse</a></div>';
       function adDraw() {
-        var q = document.getElementById("ad-q").value.trim().toLowerCase(), n = 0;
+        var q = document.getElementById("adr-q").value.trim().toLowerCase(), n = 0;
         var h = AD.map(function (c) {
           var L = c.items.filter(function (x) { return !q || (c.titre + " " + x.nom + " " + x.adresse + " " + x.note).toLowerCase().indexOf(q) >= 0; });
           if (!L.length) return ""; n += L.length;
@@ -886,9 +886,9 @@ html body .bar nav .dd-m{border:1px solid #e3ecfc!important;border-radius:12px;b
             return '<article class="ag"><div class="ag-c"><h3>' + esc(x.nom) + "</h3>" + (x.adresse ? '<p class="ag-m">' + esc(x.adresse) + "</p>" : "") + (x.note ? "<p>" + esc(x.note) + "</p>" : "") + "<p>" + tel + it + "</p></div></article>";
           }).join("") + "</div></section>";
         }).join("");
-        document.getElementById("ad-l").innerHTML = n ? h : '<p style="text-align:center">Aucune adresse ne correspond.</p>';
+        document.getElementById("adr-l").innerHTML = n ? h : '<p style="text-align:center">Aucune adresse ne correspond.</p>';
       }
-      document.getElementById("ad-q").addEventListener("input", adDraw);
+      document.getElementById("adr-q").addEventListener("input", adDraw);
       adDraw();
     }
 
@@ -1119,57 +1119,57 @@ if(window.matchMedia&&matchMedia("(hover:hover)").matches){var t;d.addEventListe
 html body #vid{max-width:1160px;margin:-30px auto 0;padding:0 20px;box-sizing:border-box;display:block}
 html body #vid .ph-head{display:none}
 html body #vid .bs-bar{margin:0 0 26px;position:relative;z-index:2}
-html body #vid #ad-q{width:100%;box-sizing:border-box;height:62px;border:1px solid #b9cbee;border-top:4px solid #0d2a6b;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%233e76d9' stroke-width='2'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M21 21l-5-5'/%3E%3C/svg%3E") no-repeat 20px center;padding:0 22px 0 56px;font-size:19px;border-radius:0;box-shadow:0 14px 30px rgba(13,42,107,.14)}
-html body .ad-side{margin:0 0 26px}
-html body .ad-side:before{content:"CHOISIR UN THÈME";display:block;font:700 14px "Barlow Condensed",sans-serif;letter-spacing:.35em;color:#3e76d9;margin:0 0 12px}
-html body .ad-tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0}
-html body .ad-t:not(#_z){flex-direction:row;align-items:center;gap:10px;min-height:0;padding:12px 12px 12px 14px;background:#fff!important;color:#0d2a6b!important;border:1px solid #cfdaf0!important;border-left:5px solid #3e76d9!important;border-radius:0}
-html body .ad-t:not(#_z) .ad-ti{display:contents}
-html body .ad-t:not(#_z) svg{width:22px;height:22px;stroke:#3e76d9;order:0}
-html body .ad-t:not(#_z) b{order:1;flex:1;min-width:0;font-size:16px;font:700 18px/1.05 "Barlow Condensed",sans-serif;text-transform:uppercase;color:inherit;overflow-wrap:normal;word-break:normal;hyphens:manual}
-html body .ad-t:not(#_z) i{order:2;font:700 12px/1 Barlow,sans-serif;padding:3px 9px;border-radius:20px;background:#f3f7ff;color:#3e76d9;border:0!important}
-html body .ad-t[href^="#"]:not(#_z):first-child{background:#0d2a6b!important;color:#fff!important;border-color:#0d2a6b!important;border-left-color:#3e76d9!important}
-html body .ad-t[href^="#"]:not(#_z):first-child svg{stroke:#9db8ff}
-html body .ad-t[href^="#"]:not(#_z):first-child i{background:#3e76d9;color:#fff}
-html body .ad-t:not([href^="#"]):not(#_z){opacity:.6}
-html body .ad-garde{margin-top:18px;background:#3e76d9;color:#fff;padding:22px}
-html body .ad-garde small{display:block;font:700 13px "Barlow Condensed",sans-serif;letter-spacing:.3em;color:#dbe7ff}
-html body .ad-garde b{display:block;font:700 30px/1 "Barlow Condensed",sans-serif;text-transform:uppercase;margin:8px 0 10px}
-html body .ad-garde p{margin:0;font-size:15px;line-height:1.45;color:#eaf1ff}
-html body .ad-garde a{display:inline-block;margin-top:14px;background:#fff;color:#0d2a6b;font-weight:700;padding:11px 18px;font-size:15px;text-decoration:none}
-html body .ad-urg{background:#0d2a6b;margin:0 0 34px}
-html body .ad-urg .ut{display:flex;align-items:center;gap:10px;padding:16px 22px 0;font:700 14px "Barlow Condensed",sans-serif;letter-spacing:.3em;color:#9db8ff}
-html body .ad-urg .un{display:flex;flex-wrap:wrap}
-html body .ad-urg .un a{flex:1;min-width:140px;padding:18px 22px;border-left:1px solid rgba(157,184,255,.3);color:#fff;text-decoration:none}
-html body .ad-urg .un a b{display:block;font:700 70px/.9 "Barlow Condensed",sans-serif}
-html body .ad-urg .un a span{display:block;font:700 20px "Barlow Condensed",sans-serif;text-transform:uppercase;color:#9db8ff;margin-top:6px;letter-spacing:.04em}
-html body .ad-urg .uf{padding:13px 22px;background:#0b1b3d;color:#dbe7ff;font-size:14.5px}
-html body .ad-urg .uf a{color:#fff;font-weight:700;text-decoration:none}
-html body #ad-l section{margin:0 0 44px;scroll-margin-top:90px}
-html body #ad-l .t-sub{font:700 38px/1 "Barlow Condensed",sans-serif;text-transform:uppercase;color:#0d2a6b;margin:0;padding-bottom:10px;border-bottom:3px solid #3e76d9}
-html body #ad-l .intro{margin:10px 0 16px!important;font-size:16px;color:#4a5b82}
-html body #ad-l .ag-list{max-width:none!important;margin:0!important;padding:0!important;display:grid;grid-template-columns:1fr;gap:12px}
-@media(min-width:700px){html body #ad-l .ag-list{grid-template-columns:repeat(2,1fr)}}
-html body #ad-l article.ag{background:#fff;border:1px solid #cfdaf0;border-top:4px solid #0d2a6b;box-shadow:none;display:flex!important;flex-direction:column;min-height:0;width:auto;max-width:none;margin:0}
-html body #ad-l .ag-c{padding:18px 20px!important;display:flex;flex-direction:column;gap:6px;height:100%;box-sizing:border-box}
-html body #ad-l .ag h3{font:700 24px/1.05 "Barlow Condensed",sans-serif;text-transform:uppercase;color:#0d2a6b;margin:0 0 2px}
-html body #ad-l .ag p{font-size:15.5px;line-height:1.4;color:#2a3a63;margin:0}
-html body #ad-l .ag p:last-child{margin-top:auto;padding-top:12px;display:flex;gap:8px;flex-wrap:wrap}
-html body #ad-l .ag-b{display:inline-flex;align-items:center;min-height:42px;padding:0 16px;margin:0;font-size:15px;font-weight:600;text-decoration:none;background:#3e76d9;color:#fff;border:2px solid #3e76d9;border-radius:0}
-html body #ad-l .ag-b.alt,html body #ad-l .ag-b[href*="maps"]{background:#fff;color:#0d2a6b;border-color:#0d2a6b}
-html body .ad-cta{background:#0d2a6b;color:#fff;padding:32px 36px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;border-top:5px solid #3e76d9;margin:10px 0 40px}
-html body .ad-cta b{display:block;font:700 38px/1 "Barlow Condensed",sans-serif;text-transform:uppercase}
-html body .ad-cta span{display:block;color:#dbe7ff;margin-top:8px;font-size:16px}
-html body .ad-cta a{background:#3e76d9;color:#fff;padding:14px 26px;font-weight:700;font-size:16px;text-decoration:none}
+html body #vid #adr-q{width:100%;box-sizing:border-box;height:62px;border:1px solid #b9cbee;border-top:4px solid #0d2a6b;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%233e76d9' stroke-width='2'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M21 21l-5-5'/%3E%3C/svg%3E") no-repeat 20px center;padding:0 22px 0 56px;font-size:19px;border-radius:0;box-shadow:0 14px 30px rgba(13,42,107,.14)}
+html body .adr-side{margin:0 0 26px}
+html body .adr-side:before{content:"CHOISIR UN THÈME";display:block;font:700 14px "Barlow Condensed",sans-serif;letter-spacing:.35em;color:#3e76d9;margin:0 0 12px}
+html body .adr-tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0}
+html body .adr-t:not(#_z){flex-direction:row;align-items:center;gap:10px;min-height:0;padding:12px 12px 12px 14px;background:#fff!important;color:#0d2a6b!important;border:1px solid #cfdaf0!important;border-left:5px solid #3e76d9!important;border-radius:0}
+html body .adr-t:not(#_z) .adr-ti{display:contents}
+html body .adr-t:not(#_z) svg{width:22px;height:22px;stroke:#3e76d9;order:0}
+html body .adr-t:not(#_z) b{order:1;flex:1;min-width:0;font-size:16px;font:700 18px/1.05 "Barlow Condensed",sans-serif;text-transform:uppercase;color:inherit;overflow-wrap:normal;word-break:normal;hyphens:manual}
+html body .adr-t:not(#_z) i{order:2;font:700 12px/1 Barlow,sans-serif;padding:3px 9px;border-radius:20px;background:#f3f7ff;color:#3e76d9;border:0!important}
+html body .adr-t[href^="#"]:not(#_z):first-child{background:#0d2a6b!important;color:#fff!important;border-color:#0d2a6b!important;border-left-color:#3e76d9!important}
+html body .adr-t[href^="#"]:not(#_z):first-child svg{stroke:#9db8ff}
+html body .adr-t[href^="#"]:not(#_z):first-child i{background:#3e76d9;color:#fff}
+html body .adr-t:not([href^="#"]):not(#_z){opacity:.6}
+html body .adr-garde{margin-top:18px;background:#3e76d9;color:#fff;padding:22px}
+html body .adr-garde small{display:block;font:700 13px "Barlow Condensed",sans-serif;letter-spacing:.3em;color:#dbe7ff}
+html body .adr-garde b{display:block;font:700 30px/1 "Barlow Condensed",sans-serif;text-transform:uppercase;margin:8px 0 10px}
+html body .adr-garde p{margin:0;font-size:15px;line-height:1.45;color:#eaf1ff}
+html body .adr-garde a{display:inline-block;margin-top:14px;background:#fff;color:#0d2a6b;font-weight:700;padding:11px 18px;font-size:15px;text-decoration:none}
+html body .adr-urg{background:#0d2a6b;margin:0 0 34px}
+html body .adr-urg .ut{display:flex;align-items:center;gap:10px;padding:16px 22px 0;font:700 14px "Barlow Condensed",sans-serif;letter-spacing:.3em;color:#9db8ff}
+html body .adr-urg .un{display:flex;flex-wrap:wrap}
+html body .adr-urg .un a{flex:1;min-width:140px;padding:18px 22px;border-left:1px solid rgba(157,184,255,.3);color:#fff;text-decoration:none}
+html body .adr-urg .un a b{display:block;font:700 70px/.9 "Barlow Condensed",sans-serif}
+html body .adr-urg .un a span{display:block;font:700 20px "Barlow Condensed",sans-serif;text-transform:uppercase;color:#9db8ff;margin-top:6px;letter-spacing:.04em}
+html body .adr-urg .uf{padding:13px 22px;background:#0b1b3d;color:#dbe7ff;font-size:14.5px}
+html body .adr-urg .uf a{color:#fff;font-weight:700;text-decoration:none}
+html body #adr-l section{margin:0 0 44px;scroll-margin-top:90px}
+html body #adr-l .t-sub{font:700 38px/1 "Barlow Condensed",sans-serif;text-transform:uppercase;color:#0d2a6b;margin:0;padding-bottom:10px;border-bottom:3px solid #3e76d9}
+html body #adr-l .intro{margin:10px 0 16px!important;font-size:16px;color:#4a5b82}
+html body #adr-l .ag-list{max-width:none!important;margin:0!important;padding:0!important;display:grid;grid-template-columns:1fr;gap:12px}
+@media(min-width:700px){html body #adr-l .ag-list{grid-template-columns:repeat(2,1fr)}}
+html body #adr-l article.ag{background:#fff;border:1px solid #cfdaf0;border-top:4px solid #0d2a6b;box-shadow:none;display:flex!important;flex-direction:column;min-height:0;width:auto;max-width:none;margin:0}
+html body #adr-l .ag-c{padding:18px 20px!important;display:flex;flex-direction:column;gap:6px;height:100%;box-sizing:border-box}
+html body #adr-l .ag h3{font:700 24px/1.05 "Barlow Condensed",sans-serif;text-transform:uppercase;color:#0d2a6b;margin:0 0 2px}
+html body #adr-l .ag p{font-size:15.5px;line-height:1.4;color:#2a3a63;margin:0}
+html body #adr-l .ag p:last-child{margin-top:auto;padding-top:12px;display:flex;gap:8px;flex-wrap:wrap}
+html body #adr-l .ag-b{display:inline-flex;align-items:center;min-height:42px;padding:0 16px;margin:0;font-size:15px;font-weight:600;text-decoration:none;background:#3e76d9;color:#fff;border:2px solid #3e76d9;border-radius:0}
+html body #adr-l .ag-b.alt,html body #adr-l .ag-b[href*="maps"]{background:#fff;color:#0d2a6b;border-color:#0d2a6b}
+html body .adr-cta{background:#0d2a6b;color:#fff;padding:32px 36px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;border-top:5px solid #3e76d9;margin:10px 0 40px}
+html body .adr-cta b{display:block;font:700 38px/1 "Barlow Condensed",sans-serif;text-transform:uppercase}
+html body .adr-cta span{display:block;color:#dbe7ff;margin-top:8px;font-size:16px}
+html body .adr-cta a{background:#3e76d9;color:#fff;padding:14px 26px;font-weight:700;font-size:16px;text-decoration:none}
 @media(min-width:1000px){
 html body #vid{display:grid;grid-template-columns:290px minmax(0,1fr);column-gap:34px;align-items:start}
 html body #vid .bs-bar{grid-column:1/-1;grid-row:1}
-html body #vid .ad-side{grid-column:1;grid-row:2 / span 2}
-html body .ad-tiles{grid-template-columns:minmax(0,1fr);gap:8px}
-html body #vid .ad-urg{grid-column:2;grid-row:2}
-html body #vid #ad-l{grid-column:2;grid-row:3}
-html body #vid .ad-cta{grid-column:1/-1;grid-row:4}}
-@media(max-width:699px){html body .ad-t:not(#_z) svg{display:none}html body .ad-t:not(#_z){padding:10px 10px 10px 12px;gap:6px}html body .ad-t:not(#_z) b{font-size:15px;overflow-wrap:anywhere}html body .ad-t:not(#_z) i{font-size:11px;padding:2px 7px}}
+html body #vid .adr-side{grid-column:1;grid-row:2 / span 2}
+html body .adr-tiles{grid-template-columns:minmax(0,1fr);gap:8px}
+html body #vid .adr-urg{grid-column:2;grid-row:2}
+html body #vid #adr-l{grid-column:2;grid-row:3}
+html body #vid .adr-cta{grid-column:1/-1;grid-row:4}}
+@media(max-width:699px){html body .adr-t:not(#_z) svg{display:none}html body .adr-t:not(#_z){padding:10px 10px 10px 12px;gap:6px}html body .adr-t:not(#_z) b{font-size:15px;overflow-wrap:anywhere}html body .adr-t:not(#_z) i{font-size:11px;padding:2px 7px}}
 </style>
 
 </body>
