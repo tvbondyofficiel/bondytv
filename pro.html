@@ -528,8 +528,8 @@ html body .bar nav .dd-m{border:1px solid #e3ecfc!important;border-radius:12px;b
   <section class="temoigner" id="temoigner">
     <h1 class="t-big" id="temoigner-titre"></h1>
     <p class="intro" id="temoigner-intro"></p>
-    <div class="hs-inv" style="--bgi:url(/images/atlas-table.jpg)"><div><h2>Faites-vous connaître</h2><p>Commerçants, associations : créez votre compte, puis publiez vos annonces, vos événements, vos affiches.</p></div><a class="hs-btn" href="#pform">Créer mon compte</a></div>
-    <form class="tform" id="pform" novalidate>
+    <div class="hs-inv" style="--bgi:url(/images/atlas-table.jpg)"><div><h2>Faites-vous connaître</h2><p>Commerçants, associations : créez votre compte, puis publiez vos annonces, vos événements, vos affiches.</p></div><a class="hs-btn" href="/habitant.html">Créer mon compte</a></div>
+    <form class="tform" id="pform" novalidate hidden style="display:none">
       <h2 class="t-sub" style="margin:0 0 4px">Créer mon compte</h2>
       <p class="hint">Gratuit pour les associations. Votre compte est créé tout de suite.</p>
       <p aria-hidden="true" class="hp"><label>Ne pas remplir <input autocomplete="off" id="p-bot" tabindex="-1" type="checkbox"/></label></p>
@@ -945,5 +945,6 @@ if(window.matchMedia&&matchMedia("(hover:hover)").matches){var t;d.addEventListe
 function go(){["p-mdp","code","mdp"].forEach(function(id){var i=document.getElementById(id);if(!i||i.type!=="password"||i.parentNode.className==="pw-w")return;var w=document.createElement("span");w.className="pw-w";i.parentNode.insertBefore(w,i);w.appendChild(i);var b=document.createElement("button");b.type="button";b.className="pw-eye";b.setAttribute("aria-label","Afficher le mot de passe");b.setAttribute("aria-pressed","false");b.innerHTML=O;b.onclick=function(){var s=i.type==="password";i.type=s?"text":"password";b.innerHTML=s?C:O;b.setAttribute("aria-pressed",s?"true":"false");b.setAttribute("aria-label",s?"Masquer le mot de passe":"Afficher le mot de passe")};w.appendChild(b)})}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go()})();</script>
 <script src="/compte.js" defer></script>
+<script>(function(){var m=/[?&]profil=(association|commerce|autoentrepreneur)/.exec(location.search);if(location.hash==="#pform"||m)location.replace("/habitant.html"+(m?"?type="+m[1]:""))})();</script>
 </body>
 </html>
