@@ -1160,5 +1160,34 @@ function agCal(L){
 var p=l.querySelector("p");if(p&&/Aucun événement/.test(p.textContent)){l.innerHTML='<div class="ag-vide"><b>L\u2019agenda se remplit</b>Aucun rendez-vous publié pour le moment. Vous êtes une association, un commerce, un habitant ? Soyez le premier à annoncer le vôtre.<br><a href="/habitant.html">Proposer un événement</a></div>';return;}
 if(!p&&++t<60)setTimeout(go,250);}go();})();
 </script>
+<style id="ag-maq">
+html body #vid{display:block;max-width:1100px;margin:28px auto 0;padding:0 20px;box-sizing:border-box}
+html body #vid .ph-head{display:none}
+html body #vid #cal{max-width:none;margin:0 0 20px;border:1px solid #cfdaf0;border-top:3px solid #0d2a6b;border-radius:0;box-shadow:none;padding:16px}
+html body #vid #cal .h b{font-size:22px;color:#0d2a6b}
+html body #vid #cal .h button{width:30px;height:30px;font-size:16px;border-width:1px}
+html body #vid #cal .g span{background:#f3f7ff;border:0;border-radius:50%;min-height:34px;font-weight:600}
+html body #vid #cal .g button{border-radius:50%;min-height:34px;box-shadow:none;background:#0d2a6b}
+html body #vid #cal .d{font-size:12px;color:#5b6b8c}
+html body #vid #ag-l{max-width:none;margin:0;padding:0}
+html body #vid #ag-l:before{content:"Prochains rendez-vous";display:block;font:700 26px/1 "Barlow Condensed",sans-serif;text-transform:uppercase;color:#0d2a6b;letter-spacing:.02em;padding-bottom:10px;border-bottom:2px solid #3e76d9;margin-bottom:14px}
+html body #vid .ag-mo{font:700 15px "Barlow Condensed",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#3e76d9;margin:18px 0 8px}
+html body #vid article.ag{display:flex;gap:0;background:#fff;border:1px solid #cfdaf0;margin:0 0 10px;padding:0;align-items:stretch}
+html body #vid article.ag .ag-d{flex:0 0 66px;background:#0d2a6b;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8px 0;margin:0;border:0}
+html body #vid article.ag .ag-d b{font:700 30px/1 "Barlow Condensed",sans-serif;color:#fff}
+html body #vid article.ag .ag-d span{font:700 12px "Barlow Condensed",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#9db8ff}
+html body #vid article.ag .ag-c{padding:10px 14px;flex:1;min-width:0}
+html body #vid article.ag .ag-c h3{margin:0 0 3px;font:700 20px/1.1 "Barlow Condensed",sans-serif;text-transform:uppercase;color:#0d2a6b}
+html body #vid article.ag .ag-a{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#3e76d9;font-weight:700;margin:0 0 4px;order:-1}
+html body #vid article.ag .ag-c{display:flex;flex-direction:column}
+html body #vid .ag-vide{max-width:none;border:1px solid #cfdaf0;border-top:3px solid #0d2a6b;text-align:left}
+html body #vid .ag-vide a{background:#3e76d9}
+html body #vid .ag-cta{max-width:none;margin:18px 0 0}
+@media(min-width:900px){html body #vid{display:grid;grid-template-columns:330px 1fr;column-gap:36px;align-items:start}
+html body #vid #cal{grid-column:1;grid-row:1 / span 3;position:sticky;top:16px;margin:0}
+html body #vid #ag-l{grid-column:2;grid-row:1}
+html body #vid .ag-cta{grid-column:2;grid-row:2}}
+</style>
+<script id="ag-maq-js">(function(){var t=0;function go(){var v=document.getElementById("vid"),c=document.querySelector(".ag-cta");if(!v||!c||!document.getElementById("cal")){if(++t<80)setTimeout(go,200);return}if(c.parentNode!==v)v.appendChild(c)}go()})();</script>
 </body>
 </html>
