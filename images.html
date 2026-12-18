@@ -716,7 +716,24 @@ html body .bar nav .cpt>summary:hover{background:#0e2a66;color:#fff!important}
 html body .bar nav .dd-m{border:1px solid #e3ecfc!important;border-radius:12px;box-shadow:0 16px 40px rgba(18,20,28,.14)!important;padding:8px!important;min-width:230px}html body .bar nav .dd-m a{border-radius:8px;padding:11px 14px!important}html body .bar nav .dd-m a[aria-current="page"]{background:#eef3fc}
 @media(min-width:1360px){html body .bar nav{gap:6px 20px!important}html body .bar nav>a:not(.cpt),html body .bar nav .dd>summary{font-size:15px!important}}
 </style>
-<style id="brest">@media(max-width:899px){html body .bar{flex-wrap:wrap}html body .bar nav{display:flex!important;flex-wrap:nowrap!important;overflow:visible;width:100%;gap:0!important;justify-content:space-between;padding-bottom:4px}html body .bar nav::-webkit-scrollbar{display:none}html body .bar nav>*{flex:none!important;white-space:nowrap;margin:0!important}html body .bar nav .dd-m{position:fixed!important;left:12px!important;right:12px!important;top:var(--ddtop,150px)!important;width:auto!important;max-width:none!important;z-index:300;border-radius:14px;max-height:70vh;overflow-y:auto}html body .bar nav .dd:not([open])>summary:hover{color:inherit}html body .bar{position:relative}html body .bar nav .cpt{position:absolute!important;top:14px;right:2px;z-index:60}html body .bar nav .cpt>summary{min-height:38px!important;font-size:14px!important}html body .bar nav>a:not(.nav-ecrire),html body .bar nav .dd:not(.cpt)>summary{font-size:clamp(12.5px,3.8vw,14.5px)!important;padding:0 4px!important}html body .bar nav .cpt .cp-n{max-width:84px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}html body .bar .mini{max-width:calc(100% - 140px)}}img[src*="/images/logo.png"],img[src*="logo-bondytv-camera"]{filter:hue-rotate(185deg) saturate(1.25)}</style></head>
+<style id="brest">@media(max-width:899px){html body .bar{flex-wrap:wrap}html body .bar nav{display:flex!important;flex-wrap:nowrap!important;overflow:visible;width:100%;gap:0!important;justify-content:space-between;padding-bottom:4px}html body .bar nav::-webkit-scrollbar{display:none}html body .bar nav>*{flex:none!important;white-space:nowrap;margin:0!important}html body .bar nav .dd-m{position:fixed!important;left:12px!important;right:12px!important;top:var(--ddtop,150px)!important;width:auto!important;max-width:none!important;z-index:300;border-radius:14px;max-height:70vh;overflow-y:auto}html body .bar nav .dd:not([open])>summary:hover{color:inherit}html body .bar{position:relative}html body .bar nav .cpt{position:absolute!important;top:14px;right:2px;z-index:60}html body .bar nav .cpt>summary{min-height:38px!important;font-size:14px!important}html body .bar nav>a:not(.nav-ecrire),html body .bar nav .dd:not(.cpt)>summary{font-size:clamp(12.5px,3.8vw,14.5px)!important;padding:0 4px!important}html body .bar nav .cpt .cp-n{max-width:84px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}html body .bar .mini{max-width:calc(100% - 140px)}}img[src*="/images/logo.png"],img[src*="logo-bondytv-camera"]{filter:hue-rotate(185deg) saturate(1.25)}</style><style id="gal-cadres">
+html{overflow-x:clip}
+#gal{background:#0b1b3d;width:100vw;margin-left:calc(50% - 50vw);box-sizing:border-box;padding:30px max(16px,calc((100vw - 1120px)/2)) 56px;margin-top:10px}
+#gal .ph-head{text-align:center;margin-top:20px}
+#gal .ph-head h1{color:#fff!important;font-size:clamp(46px,9vw,96px)!important}
+#gal .ph-head h1 em{color:#9db8ff!important}
+#gal .ph-head p{color:#dbe7ff!important;border-left:0!important;padding-left:0!important;margin:14px auto 0!important;max-width:620px}
+#gal .hs-t{color:#fff!important;border-color:#9db8ff!important}
+#gal .gm{gap:26px!important;max-width:1120px}
+#gal .gm .gr{gap:26px!important}
+#gal .gm .mb{background:#fff;padding:12px 12px 0;box-shadow:0 18px 36px rgba(0,0,0,.5);border-radius:0;transition:transform .2s ease}
+#gal .gm .mb:hover{transform:translateY(-4px)}
+#gal .gm .mb img{border-radius:0;border:1px solid #d9e2f5}
+#gal .gm .cap{display:flex;align-items:baseline;gap:10px;padding:10px 2px 12px;text-align:left;color:#0b1b3d;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:21px;line-height:1.05;text-transform:uppercase}
+#gal .gm .cap i{font-style:normal;color:#d4141f;font-size:24px}
+@media(max-width:700px){#gal .gm .gr{flex-direction:column}#gal .gm .mb{flex:none!important}}
+</style>
+</head>
 <body>
 <div class="wrap">
   <div class="bar">
@@ -1111,5 +1128,13 @@ all.forEach(function(d){d.addEventListener("toggle",function(){if(d.open)closeOt
 if(window.matchMedia&&matchMedia("(hover:hover)").matches){var t;d.addEventListener("mouseenter",function(){clearTimeout(t);closeOthers(d);d.setAttribute("open","")});d.addEventListener("mouseleave",function(){t=setTimeout(function(){d.removeAttribute("open")},180)});}})})();</script>
 <script id="act-js">document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a.sum-a");if(a&&!(window.matchMedia&&matchMedia("(hover:hover)").matches)){e.preventDefault();var d=a.closest("details");if(d)d.open=!d.open}});</script>
 <script src="/compte.js" defer></script>
+<script id="gal-cap-js">
+(function(){fetch("/content/site.json",{cache:"no-store"}).then(function(r){return r.json();}).then(function(d){
+var ph=((d.en_images||{}).photos)||[],t=0;
+function e(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+function go(){var b=document.querySelectorAll("#gm .mb");if(!b.length){if(++t<60)setTimeout(go,250);return;}
+b.forEach(function(x){if(x.querySelector(".cap"))return;var i=+x.dataset.i,p=ph[i];if(!p)return;var s=document.createElement("span");s.className="cap";s.innerHTML="<i>"+(i<9?"0":"")+(i+1)+"</i><span>"+e(p.titre)+"</span>";x.appendChild(s);});}
+go();}).catch(function(){});})();
+</script>
 </body>
 </html>
