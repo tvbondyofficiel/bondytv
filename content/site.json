@@ -993,12 +993,6 @@
     "bouton": "Voir la chaîne YouTube",
     "items": [
       {
-        "image": "https://i.ytimg.com/vi/dSGuBOXUCWA/hqdefault.jpg",
-        "titre": "Conseil de quartier des Merisiers : l'essentiel",
-        "legende": "",
-        "lien": "https://www.youtube.com/watch?v=dSGuBOXUCWA"
-      },
-      {
         "image": "https://i.ytimg.com/vi/qmY_u0lJAbs/hqdefault.jpg",
         "titre": "Le marché de Noël de Bondy",
         "legende": "",
