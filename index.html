@@ -789,7 +789,7 @@ html{overflow-x:clip}
 #bt-bas .tick{background:#0e2a66}#bt-bas .tick span{color:#fff}#bt-bas .tick i{color:#7fa8f5}
 img[src*="logo-bondy-tv"]:not([src*="blanc"]),img[alt="Bondy TV"]{filter:hue-rotate(185deg) saturate(1.2)}
 img[src*="/images/logo.png"],img[src*="logo-bondytv-camera"]{filter:hue-rotate(185deg) saturate(1.25)}</style><style id="accueil-epure">
-html body #bt-bas{--o:#2f6bdc;--n:#0e2a66;--g:#5b6b8c;--l:rgba(244,247,253,.84)}
+html body #bt-bas{--o:#2f6bdc;--n:#0e2a66;--g:#5b6b8c;--l:transparent}
 html body #bt-bas .sec,html body #bt-bas .es,html body #bt-bas .tt{padding:90px max(24px,calc((100% - 1080px)/2)) 90px}
 html body #bt-bas .kick{margin-bottom:40px;align-items:flex-end;gap:28px}
 html body #bt-bas .kick h2{font-size:clamp(46px,6.2vw,78px);line-height:.95}
@@ -826,7 +826,7 @@ html body #bt-bas .ag .bbt,html body #bt-bas .big .bbt,html body #bt-bas .mg .bb
 html body #bt-bas .ag .bbt.o,html body #bt-bas .mg .bbt.o{background:none!important;color:#2f6bdc!important}
 /* À lire */
 html body #bt-bas .big{background:none!important;color:#0e2a66!important;grid-template-columns:1.1fr 1fr;gap:72px;padding:90px max(24px,calc((100% - 1080px)/2))}
-html body #bt-bas .big .fr{order:-1;transform:none;border:0;box-shadow:none;padding:0;background:rgba(219,229,248,.6)}
+html body #bt-bas .big .fr{order:-1;transform:none;border:0;box-shadow:none;padding:0;background:none}
 html body #bt-bas .big .fr img{aspect-ratio:auto;max-height:400px;object-fit:contain;margin:0 auto}
 html body #bt-bas .big h2.disp{font:800 40px/1.12 Barlow,Arial,sans-serif;text-transform:none;letter-spacing:0;color:#0b1b3d!important;margin:18px 0 16px}
 html body #bt-bas .big p{font-size:18px;line-height:1.6;color:#34425f}
@@ -862,6 +862,7 @@ html body #bt-bas .big,html body #bt-bas .mg{grid-template-columns:1fr;gap:36px}
 html body #bt-bas .mg h2,html body #bt-bas .big h2{font-size:32px}
 html body #bt-bas .sec,html body #bt-bas .es,html body #bt-bas .ag,html body #bt-bas .gen,html body #bt-bas .big,html body #bt-bas .mg,html body #bt-bas .at{padding-top:56px;padding-bottom:56px}}
 </style>
+<style id="accueil-blanc">html body{background-color:#fff!important}html body #bt-bas .big .fr,html body #bt-bas .duo .big,html body #bt-bas .duo .mg{background-color:#fff!important}</style>
 <style id="accueil-duo">
 html body #bt-bas .duo{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:stretch;padding:90px max(24px,calc((100% - 1080px)/2))}
 html body #bt-bas .duo>section{padding:34px!important;margin:0;min-width:0;align-self:stretch;display:grid;gap:28px;align-items:center}
