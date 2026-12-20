@@ -566,6 +566,7 @@ html body .bar{max-width:1180px;margin:0 auto;padding:12px 20px}
 .pt .id{background:#fff;border:1.5px solid #e3e9f5;padding:22px 26px;margin-bottom:16px}
 .pt .id b{display:block;font:800 22px "Barlow",sans-serif;color:#0b1b3d;margin-bottom:8px}
 .pt .id i{font-style:normal;color:#5b6b8c;font-size:15px;margin-left:8px}
+.pt .vt{display:grid;grid-template-columns:1fr auto;gap:20px;align-items:center}.pt .vt .n{text-align:center}.pt .vt .n strong{display:block;font:700 40px/1 "Barlow Condensed",sans-serif;color:#3e76d9}.pt .vt .n span{display:block;color:#5b6b8c;font-size:13px;margin:4px 0 8px}.pt .vt button{border:1.5px solid #3e76d9;background:#fff;color:#3e76d9;padding:7px 16px;font:600 15px "Barlow",sans-serif;cursor:pointer}.pt .vt button:disabled{background:#3e76d9;color:#fff;cursor:default}.pt .id.top{border-color:#3e76d9}
 .pt .ls small{color:#5b6b8c;font-size:15px}
 .pt .cc{display:grid;grid-template-columns:repeat(3,1fr) 300px;gap:28px;align-items:start}
 .pt .cc figure{margin:0}
@@ -596,10 +597,10 @@ html body .bar{max-width:1180px;margin:0 auto;padding:12px 20px}
 <section class="hero"><div class="in"><div class="k">Bondy TV, c’est vous</div><h1>Participez à<br><span>la vie de Bondy</span></h1><p>Proposez un sujet, montrez votre quartier, créez votre affiche. Les plus belles contributions passent dans le magazine et sur nos réseaux.</p></div></section>
 <section><div class="in"><div class="g2"><div class="ph"><img src="/images/marche-bondy-allee.jpg" alt="Le marché de Bondy" loading="lazy"><b>Portrait · décembre</b></div><div><span class="tg">Chaque mois</span><h2 class="tt">Le Bondynois<br><em>du mois</em></h2><p class="tx">Un habitant, un commerçant, une association : un portrait vidéo court qui raconte ce qui fait Bondy. Vous connaissez quelqu’un qui le mérite ? Dites-le nous.</p><a class="bt" href="#idee" data-sujet="Un Bondynois à mettre en avant">Proposer un Bondynois</a> <a class="bt o" href="/videos.html">Voir les vidéos</a></div></div></div></section>
 <section class="alt" id="idee"><div class="in"><h2 class="tt">La boîte<br><em>à idées</em></h2><p class="sub">Le quartier choisit le prochain sujet</p>
-<div class="g2" style="align-items:start"><form class="fm" id="pf" action="https://api.web3forms.com/submit" method="POST"><h3>Proposez un sujet</h3><p>Un problème, un lieu, une personne à mettre en avant.</p>
-<input name="access_key" type="hidden" value="a10cef59-fca0-479e-81ab-13a661ab12b5"><input name="subject" type="hidden" value="Nouvelle idée de sujet : boîte à idées Bondy TV"><input name="from_name" type="hidden" value="Bondy TV Magazine"><input name="page_origine" type="hidden" value="Page : Participer"><p class="hp" aria-hidden="true"><label>Ne pas remplir <input name="botcheck" type="checkbox" tabindex="-1" autocomplete="off"></label></p>
-<input name="idee" id="p-idee" placeholder="Votre idée en une phrase" required maxlength="200"><input name="quartier" placeholder="Votre quartier" maxlength="80"><textarea name="pourquoi" placeholder="Pourquoi ce sujet ?" maxlength="1000"></textarea><input name="email" type="email" placeholder="Votre e-mail (facultatif, pour vous répondre)" maxlength="120"><button type="submit" id="p-send">Envoyer mon idée</button><p class="st" id="p-st" role="status" aria-live="polite"></p></form>
-<div class="ls"><h3>Comment ça marche</h3><div class="id"><b>1. Vous proposez</b>Un sujet en une phrase, avec votre quartier.</div><div class="id"><b>2. Le quartier vote</b>Les idées retenues sont publiées ici. Les votes ouvrent bientôt.</div><div class="id"><b>3. Bondy TV réalise</b>Le sujet le plus voté devient la prochaine vidéo Bondy TV.</div></div></div></div></section>
+<div class="g2" style="align-items:start"><form class="fm" id="pf"><h3>Proposez un sujet</h3><p>Un problème, un lieu, une personne à mettre en avant.</p>
+<p class="hp" aria-hidden="true"><label>Ne pas remplir <input name="botcheck" type="checkbox" tabindex="-1" autocomplete="off"></label></p>
+<input name="titre" id="p-idee" placeholder="Votre idée en une phrase" required maxlength="200"><input name="quartier" placeholder="Votre quartier" maxlength="80"><textarea name="pourquoi" placeholder="Pourquoi ce sujet ?" maxlength="1000"></textarea><input name="email" type="email" placeholder="Votre e-mail (facultatif, pour vous répondre)" maxlength="120"><button type="submit" id="p-send">Envoyer mon idée</button><p class="st" id="p-st" role="status" aria-live="polite"></p></form>
+<div class="ls"><h3>Les plus votées</h3><div id="p-list"><div class="id"><b>Chargement…</b></div></div><small>Le sujet le plus voté devient la prochaine vidéo Bondy TV.</small></div></div></div></section>
 <section><div class="in"><h2 class="tt">Le concours<br><em>d’affiches</em></h2><p class="sub">Chaque mois</p>
 <div class="cc"><figure><div class="fr"><img src="/images/flyer-bondy-tv.jpg" alt="Affiche Bondy TV" loading="lazy"></div><figcaption><b>Affiche du mois</b><span>Bondy TV</span></figcaption></figure><figure><div class="fr"><img src="/images/pub-bondy-tv-flyer.jpg" alt="Affiche Bondy TV, flyer" loading="lazy"></div><figcaption><b>Le flyer Bondy TV</b><span>Bondy TV</span></figcaption></figure><figure><div class="fr"><img src="/images/pub-as-bondy-judo.jpg" alt="Affiche AS Bondy Judo" loading="lazy"></div><figcaption><b>AS Bondy Judo</b><span>Une association de Bondy</span></figcaption></figure>
 <div class="jo"><h3>À vous de jouer</h3><p>Créez votre affiche dans l’atelier, envoyez-la, et peut-être la verrez-vous dans le magazine.</p><a href="/atelier.html">Ouvrir l’atelier</a></div></div></div></section>
@@ -607,10 +608,23 @@ html body .bar{max-width:1180px;margin:0 auto;padding:12px 20px}
   <footer id="pied"></footer>
 </div>
 <noscript><p style="padding:24px">Ce magazine a besoin de JavaScript pour s'afficher.</p></noscript>
-<script>(function(){var f=document.getElementById("pf"),st=document.getElementById("p-st"),b=document.getElementById("p-send");
+<script>(function(){
+var f=document.getElementById("pf"),st=document.getElementById("p-st"),b=document.getElementById("p-send"),L=document.getElementById("p-list");
+function E(t){return String(t).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+var votes={};try{votes=JSON.parse(localStorage.getItem("bt-idees-votes")||"{}")}catch(e){}
+function draw(l){if(!l.length){L.innerHTML='<div class="id"><b>Pas encore d’idée publiée</b>Proposez la première, elle apparaîtra ici.</div>';return}
+L.innerHTML=l.map(function(i,k){return '<div class="id vt'+(k===0&&i.votes>0?' top':'')+'"><div><b>'+E(i.titre)+'</b>'+(i.quartier?'<span class="tg">'+E(i.quartier)+'</span>':'')+'</div><div class="n"><strong>'+i.votes+'</strong><span>vote'+(i.votes>1?'s':'')+'</span><button type="button" data-id="'+E(i.id)+'"'+(votes[i.id]?' disabled>Voté':'>Voter')+'</button></div></div>'}).join("")}
+function load(){fetch("/api/idees").then(function(r){return r.json()}).then(function(j){draw(j.idees||[])}).catch(function(){L.innerHTML='<div class="id"><b>Les idées ne s’affichent pas pour le moment.</b></div>'})}
+L.addEventListener("click",function(e){var x=e.target.closest("button[data-id]");if(!x||x.disabled)return;x.disabled=true;
+fetch("/api/idees",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:"voter",id:x.getAttribute("data-id")})}).then(function(r){return r.json().then(function(j){return{s:r.status,j:j}})}).then(function(o){if(o.j.ok||o.s===409){votes[x.getAttribute("data-id")]=1;try{localStorage.setItem("bt-idees-votes",JSON.stringify(votes))}catch(e){}load()}else{x.disabled=false}}).catch(function(){x.disabled=false})});
 document.querySelectorAll("a[data-sujet]").forEach(function(a){a.addEventListener("click",function(){var i=document.getElementById("p-idee");if(i&&!i.value)i.value=a.getAttribute("data-sujet")+" : "})});
-f.addEventListener("submit",function(e){e.preventDefault();b.disabled=true;st.textContent="Envoi en cours…";
-fetch(f.action,{method:"POST",body:new FormData(f)}).then(function(r){return r.json()}).then(function(j){if(j&&j.success){st.textContent="Merci, votre idée est bien envoyée.";f.reset()}else{st.textContent="L’envoi n’a pas marché. Réessayez dans un instant."}b.disabled=false}).catch(function(){st.textContent="L’envoi n’a pas marché. Réessayez dans un instant.";b.disabled=false})})})();</script>
+f.addEventListener("submit",function(e){e.preventDefault();b.disabled=true;st.textContent="Envoi en cours…";var d=Object.fromEntries(new FormData(f));d.action="proposer";d.botcheck=f.botcheck&&f.botcheck.checked;
+fetch("/api/idees",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(d)}).then(function(r){return r.json().then(function(j){return{s:r.status,j:j}})}).then(function(o){
+if(o.j.ok){st.textContent=o.j.publie?"Merci, votre idée est publiée et ouverte au vote.":"Merci, votre idée est envoyée. Elle sera relue avant d’être publiée.";f.reset();if(o.j.publie)load()}
+else if(o.s===429){st.textContent="Vous avez déjà envoyé plusieurs idées aujourd’hui. Revenez demain."}
+else if(o.j.error==="titre"){st.textContent="Votre idée est trop courte : écrivez une phrase."}
+else{st.textContent="L’envoi n’a pas marché. Réessayez dans un instant."}b.disabled=false}).catch(function(){st.textContent="L’envoi n’a pas marché. Réessayez dans un instant.";b.disabled=false})});
+load();})();</script>
 <script>(function(){var all=document.querySelectorAll(".bar nav .dd");function closeOthers(x){all.forEach(function(d){if(d!==x)d.removeAttribute("open")})}
 document.addEventListener("click",function(e){all.forEach(function(d){if(!d.contains(e.target))d.removeAttribute("open")})});
 all.forEach(function(d){d.addEventListener("toggle",function(){if(d.open)closeOthers(d)});
