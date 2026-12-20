@@ -153,6 +153,29 @@ body.dragover:after{content:"Dépose tes fichiers ici";position:fixed;inset:12px
 .ibt svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .dz{border:1.5px dashed #3A4050;border-radius:8px;padding:30px;color:var(--mute);text-align:center}
 #tlempty{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:3;pointer-events:none;color:var(--mute);border:1.5px dashed #3A4050;border-radius:8px;padding:34px 60px}
+
+@media(max-width:820px){
+html,body{height:auto;min-height:100%}
+body{overflow:auto;padding:0 6px 8px}
+.top{flex-wrap:wrap;height:auto;padding:8px;gap:6px;margin:0 -6px}
+.top .l{order:1}.top .r{order:2;margin-left:auto;flex-wrap:wrap;gap:6px}
+.top .mid{position:static;transform:none;order:3;width:100%}
+.pname{width:100%!important;text-align:center}
+.main{flex-direction:column;flex:none;gap:8px}
+.center{order:1;flex:none;padding:0 8px 6px}
+.stage{flex:none;height:230px}
+.left{order:2;width:100%;height:360px;flex:none}
+.right{order:3;width:100%;flex:none;max-height:420px}
+.tabs{overflow-x:auto;justify-content:flex-start;gap:2px}
+.tab{flex:none;padding:9px 10px 8px}
+.side{width:104px;padding:8px 6px}
+.side button{padding:0 6px;font-size:11px}
+.lbody{padding:10px}
+.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.bot{height:340px;flex:none}
+.lab{width:104px;padding:0 4px 0 8px}
+.ctrl{gap:10px}
+}
 </style>
 </head>
 <body>
@@ -486,7 +509,7 @@ const TEMPLATES=[
  {n:'Citation',d:'Texte centré sur dégradé doux',bg:'linear-gradient(135deg,#C9D3FF,#F6D6E6)',build:async()=>{const bg=await tplBase({type:'grad',c1:'#C9D3FF',c2:'#F6D6E6',ang:135,name:'Fond citation'},6);bg.tin='fade';bg.tout='fade';tplText(bg,{text:'Une belle citation\nsur deux lignes',size:62,color:'#1F2430',font:'Georgia, serif',bold:false,shadow:false,tin:'fade',tout:'fade',delay:.4,dur:5.2});refreshAll()}}];
 
 /* ---------- timeline ---------- */
-const LW=132;
+const LW=(window.innerWidth<=820?104:132);
 const IC={eye:'<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',spk:'<path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9a4 4 0 010 6"/>',lock:'<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/>'};
 const icb=(id,k,on,ic,title)=>`<button data-tg="${k}" data-id="${id}" class="${on?'off':''}" title="${title}"><svg viewBox="0 0 24 24">${IC[ic]}</svg></button>`;
 function clipLabel(c){const m=media(c);return c.kind==='text'?(c.text.split('\n')[0]||'Titre'):c.kind==='sticker'?SHAPES[c.shape]:(m?(m.missing?m.name+' (à relier)':m.name):c.name)}
