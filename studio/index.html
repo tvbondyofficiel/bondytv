@@ -176,6 +176,11 @@ body{overflow:auto;padding:0 6px 8px}
 .lab{width:104px;padding:0 4px 0 8px}
 .ctrl{gap:10px}
 }
+#tip{position:fixed;z-index:80;width:270px;background:#fff;color:#0A2257;border-radius:10px;padding:12px 14px;box-shadow:0 12px 32px rgba(0,0,0,.45);pointer-events:none;opacity:0;transition:opacity .08s;font-size:13px}
+#tip.on{opacity:1}
+#tip b{display:block;font-size:14px;margin-right:60px}
+#tip span{display:block;margin-top:5px;color:#4A5876;line-height:1.45}
+#tip i{position:absolute;right:12px;top:12px;font-style:normal;background:#EEF3FC;color:#4A5876;border-radius:4px;padding:2px 8px;font-size:11px}
 </style>
 </head>
 <body>
@@ -225,6 +230,7 @@ body{overflow:auto;padding:0 6px 8px}
 <input type="file" id="fileProj" accept=".bondy,application/json" style="display:none">
 <input type="file" id="fileSrt" accept=".srt,text/plain" style="display:none">
 <div id="toast"></div>
+<div id="tip" role="tooltip"></div>
 <div id="modal"><div class="dlg" id="dlg"></div></div>
 
 <script>
@@ -511,7 +517,7 @@ const TEMPLATES=[
 /* ---------- timeline ---------- */
 const LW=(window.innerWidth<=820?104:132);
 const IC={eye:'<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',spk:'<path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9a4 4 0 010 6"/>',lock:'<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/>'};
-const icb=(id,k,on,ic,title)=>`<button data-tg="${k}" data-id="${id}" class="${on?'off':''}" title="${title}"><svg viewBox="0 0 24 24">${IC[ic]}</svg></button>`;
+const icb=(id,k,on,ic,title)=>`<button data-tg="${k}" data-id="${id}" class="${on?'off':''}" ><svg viewBox="0 0 24 24">${IC[ic]}</svg></button>`;
 function clipLabel(c){const m=media(c);return c.kind==='text'?(c.text.split('\n')[0]||'Titre'):c.kind==='sticker'?SHAPES[c.shape]:(m?(m.missing?m.name+' (à relier)':m.name):c.name)}
 function renderTimeline(){
  const te=$('#tlempty');if(te)te.style.display=S.clips.length?'none':'block';
@@ -962,6 +968,83 @@ window.addEventListener('keydown',e=>{
  else if(e.key==='Delete'||e.key==='Backspace'){e.preventDefault();e.shiftKey?rippleDel():delSel()}
  else if(e.key==='Escape'){S.sel=null;renderTimeline();renderProps();draw()}
  else if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();pause();S.t=clamp(S.t+(e.key==='ArrowRight'?1:-1)*(e.shiftKey?1:1/30),0,total());updatePlayhead(true);updateTC();draw()}});
+
+
+/* ---------- bulles d'aide ---------- */
+const TIPS={
+ bImport:['Importer','Ajoute des vidéos, des photos ou des sons depuis ton ordinateur. Tu peux aussi les glisser dans la fenêtre.'],
+ bOpen:['Ouvrir un projet','Rouvre un montage enregistré (fichier .bondy). Il te demandera ensuite de resélectionner tes fichiers d\'origine.'],
+ bSave:['Enregistrer','Enregistre ton montage dans un fichier .bondy pour le reprendre plus tard.','Cmd S'],
+ bExport:['Exporter','Crée ta vidéo terminée, prête à partager. L\'export se fait en temps réel : il dure autant que ta vidéo.'],
+ pname:['Nom du projet','Clique pour donner un nom à ton montage. Ce nom est aussi celui du fichier exporté.'],
+ fmt:['Format de l\'image','16:9 pour YouTube et l\'ordinateur. 9:16 pour TikTok, Reels et Shorts. 1:1 pour un carré.'],
+ bStart:['Début','Ramène la lecture au début de la vidéo.'],
+ bPlay:['Lecture et pause','Lance ou arrête la lecture de ton montage.','Espace'],
+ bEnd:['Fin','Va à la fin de la vidéo.'],
+ scrub:['Barre de lecture','Fais-la glisser pour parcourir ta vidéo.'],
+ vol:['Volume d\'écoute','Règle le volume que tu entends pendant le montage. Ça ne change pas le son de la vidéo exportée.'],
+ bSnap:['Capture','Enregistre l\'image affichée dans le lecteur sous forme de fichier PNG.'],
+ bFull:['Plein écran','Affiche le lecteur sur tout l\'écran.'],
+ tUndo:['Annuler','Revient en arrière sur ta dernière action. Tu peux le répéter plusieurs fois.','Cmd Z'],
+ tRedo:['Rétablir','Refait l\'action que tu viens d\'annuler.','Cmd Maj Z'],
+ tDel:['Supprimer','Enlève le clip sélectionné de la timeline. Le vide qu\'il laisse reste en place.','Suppr'],
+ tRip:['Supprimer et fermer le vide','Enlève le clip et rapproche tous les clips suivants pour boucher le trou.','Maj Suppr'],
+ tSplit:['Couper','Coupe le clip en deux, à l\'endroit où se trouve la tête de lecture (la barre bleue).','S'],
+ tDup:['Dupliquer','Fait une copie du clip sélectionné, placée juste après lui.','Cmd D'],
+ tText:['Ajouter un texte','Ajoute un titre sur la vidéo. Tu choisis ensuite sa police, sa couleur et son animation.'],
+ tCrop:['Recadrer, position et taille','Règle la taille, la position et le recadrage du clip dans l\'image. Tu peux aussi le tirer à la souris dans le lecteur.'],
+ tRot:['Rotation 90 degrés','Fait pivoter le clip d\'un quart de tour à chaque clic.'],
+ tFlip:['Miroir','Retourne l\'image de gauche à droite, comme dans un miroir.'],
+ tSpeed:['Vitesse et volume','Accélère ou ralentit le clip, et règle son volume sonore.'],
+ tColor:['Couleur','Change les couleurs du clip : luminosité, contraste, saturation, filtres.'],
+ tFreeze:['Image figée','Arrête l\'image à la tête de lecture pendant 3 secondes, comme une photo.'],
+ tDetach:['Détacher le son','Sépare le son de la vidéo pour le mettre sur sa propre piste audio. Tu peux alors le couper ou le baisser seul.'],
+ tVoice:['Voix off','Enregistre ta voix avec le micro, à partir de la tête de lecture. Clique de nouveau pour arrêter.'],
+ tMark:['Marqueur','Pose un repère sur la timeline à la tête de lecture, pour retrouver un moment précis.','M'],
+ tSnap:['Magnétisme','Quand il est actif, les clips se collent aux bords des autres clips quand tu les déplaces.'],
+ tFit:['Ajuster','Zoome la timeline pour voir tout ton montage d\'un coup.'],
+ zoom:['Zoom de la timeline','Agrandit ou réduit la timeline.','Cmd + molette']};
+const TIPT={media:['Mes Médias','Tous tes fichiers importés : vidéos, photos et sons. Glisse-les sur la timeline.'],free:['Médias libres','Des fonds en couleur unie et en dégradé, à utiliser comme arrière-plan.'],audio:['Audio','Des effets sonores prêts à l\'emploi, tes musiques, et l\'enregistrement de ta voix.'],titles:['Titres','Des styles de titres animés, et l\'import de sous-titres au format .srt.'],trans:['Transitions','Un effet de passage entre deux images, au début ou à la fin d\'un clip.'],fx:['Effets','Des filtres de couleur et des effets : pixélisation, négatif, incrustation de fond uni.'],stick:['Autocollants','Des formes à poser sur la vidéo : étoile, flèche, cœur, bulle.'],tpl:['Modèles','Des ensembles prêts à l\'emploi, comme l\'intro Bondy TV, à modifier ensuite.']};
+const TIPG={hide:['Masquer la piste','Cache les clips de cette piste dans le lecteur et dans la vidéo exportée.'],mute:['Couper le son de la piste','Rend muet tout ce qui se trouve sur cette piste.'],lock:['Verrouiller la piste','Empêche de déplacer ou de modifier les clips de cette piste par erreur.']};
+const TIPK={scale:['Échelle','Agrandit ou réduit le clip dans l\'image.'],opacity:['Opacité','Rend le clip plus ou moins transparent.'],x:['Position horizontale','Déplace le clip vers la gauche ou la droite.'],y:['Position verticale','Déplace le clip vers le haut ou le bas.'],rot:['Rotation','Fait tourner le clip, de -180 à 180 degrés.'],flipH:['Miroir horizontal','Retourne l\'image de gauche à droite.'],flipV:['Miroir vertical','Retourne l\'image de haut en bas.'],cropL:['Recadrer à gauche','Coupe une partie du bord gauche de l\'image.'],cropR:['Recadrer à droite','Coupe une partie du bord droit de l\'image.'],cropT:['Recadrer en haut','Coupe une partie du haut de l\'image.'],cropB:['Recadrer en bas','Coupe une partie du bas de l\'image.'],blend:['Mode de fusion','Mélange le clip avec ce qui est derrière lui, pour des effets de lumière ou de superposition.'],speed:['Vitesse','Accélère ou ralentit le clip. Sa durée sur la timeline s\'adapte.'],bright:['Luminosité','Éclaircit ou assombrit l\'image.'],contrast:['Contraste','Accentue ou réduit l\'écart entre les zones claires et sombres.'],sat:['Saturation','Rend les couleurs plus vives ou plus ternes.'],hue:['Teinte','Fait tourner toutes les couleurs de l\'image.'],temp:['Température','Réchauffe l\'image vers l\'orange ou la refroidit vers le bleu.'],blur:['Flou','Rend l\'image floue.'],vignette:['Vignettage','Assombrit les bords de l\'image pour attirer l\'œil vers le centre.'],grain:['Grain de film','Ajoute un grain, comme sur une vieille pellicule.'],fxAmt:['Intensité de l\'effet','Règle la force de l\'effet choisi.'],fxSoft:['Douceur des bords','Adoucit le contour de l\'incrustation.'],keyColor:['Couleur à retirer','La couleur du fond uni qui deviendra transparent.'],volume:['Volume','Règle le volume sonore du clip. Au-delà de 100 %, le son est amplifié.'],fadeIn:['Fondu entrant','Le son monte doucement au début du clip.'],fadeOut:['Fondu sortant','Le son baisse doucement à la fin du clip.'],eq:['Égaliseur','Change le timbre du son : voix claire, basses, aigus, téléphone.'],text:['Texte','Écris ici le texte du titre. Entrée pour passer à la ligne.'],size:['Taille','Règle la taille du texte ou de la forme.'],font:['Police','Choisis l\'écriture du texte.'],color:['Couleur','Choisis la couleur du texte ou de la forme.'],stroke:['Contour','Ajoute un trait autour des lettres ou de la forme.'],strokeColor:['Couleur du contour','Choisis la couleur du trait.'],spacing:['Espacement des lettres','Écarte ou rapproche les lettres.'],anim:['Animation','Choisis comment le texte ou la forme apparaît.'],motion:['Mouvement de caméra','Zoom lent ou balayage pendant le clip, pour donner de la vie à une photo.'],motionAmt:['Amplitude','Règle l\'ampleur du mouvement de caméra.'],tin:['Transition d\'entrée','L\'effet qui accompagne l\'arrivée du clip.'],tout:['Transition de sortie','L\'effet qui accompagne la fin du clip.']};
+const TIPD={flt:['Filtre','Applique ce style de couleurs au clip sélectionné.'],fxk:['Effet','Applique cet effet au clip sélectionné.'],fx:['Effet','Applique cet effet au clip sélectionné.'],tr:['Transition','Applique cette transition au clip sélectionné, selon le choix Début, Fin ou Les deux.'],tp:['Style de titre','Ajoute ce titre sur la vidéo, à la position de lecture.'],st:['Autocollant','Ajoute cette forme sur la vidéo, à la position de lecture.'],tpl:['Modèle','Ajoute cet ensemble prêt à l\'emploi à la position de lecture.'],bg:['Fond','Ajoute ce fond à la position de lecture.'],sfx:['Effet sonore','Ajoute ce son sur la piste audio, à la position de lecture.'],m:['Média','Double-clique pour l\'ajouter à la timeline, ou glisse-le à l\'endroit voulu.'],f:['Dossier','Choisis où chercher tes médias.'],shape:['Forme','Change la forme de l\'autocollant.'],al:['Alignement','Place le texte à gauche, au centre ou à droite.'],tg2:['Option','Active ou désactive cette option.'],col:['Couleur','Choisis cette couleur.']};
+const tipEl=document.getElementById('tip');let tipTarget=null,tipTimer;
+function tipFor(t){
+ if(!t||!t.closest)return null;
+ const byId=t.closest('[id]');
+ let e=t.closest('button[id],input[id],select[id]');if(e&&TIPS[e.id])return {el:e,d:TIPS[e.id]};
+ if(t.closest('#pname'))return {el:$('#pname'),d:TIPS.pname};
+ e=t.closest('.tab');if(e&&TIPT[e.dataset.t])return {el:e,d:TIPT[e.dataset.t]};
+ e=t.closest('[data-tg]');if(e&&TIPG[e.dataset.tg])return {el:e,d:TIPG[e.dataset.tg]};
+ const rb=t.closest('#rbody');
+ if(rb){
+  const k=t.closest('[data-flt],[data-fxk],[data-col],[data-tg2],[data-al],[data-shape]');
+  if(k){const n=['flt','fxk','col','tg2','al','shape'].find(x=>k.dataset[x]!==undefined);
+   if(n==='tg2'&&TIPK[k.dataset.tg2])return {el:k,d:TIPK[k.dataset.tg2]};
+   return {el:k,d:TIPD[n]}}
+  let blk=t.closest('#rbody>div,#rbody .row2>div');
+  if(blk){const inp=blk.querySelector('[data-k]');if(inp&&TIPK[inp.dataset.k])return {el:blk,d:TIPK[inp.dataset.k]}}
+  return null}
+ const lb=t.closest('#lbody');
+ if(lb){const k=t.closest('[data-flt],[data-fx],[data-tr],[data-tp],[data-st],[data-tpl],[data-bg],[data-sfx],.card');
+  if(k){const n=k.classList.contains('card')?'m':['flt','fx','tr','tp','st','tpl','bg','sfx'].find(x=>k.dataset[x]!==undefined);return {el:k,d:TIPD[n]}}}
+ e=t.closest('#side button');if(e)return {el:e,d:TIPD.f};
+ return null}
+function showTip(r){
+ const d=r.d,b=r.el.getBoundingClientRect();
+ tipEl.innerHTML=`<b>${esc(d[0])}</b>${d[2]?`<i>${esc(d[2])}</i>`:''}<span>${esc(d[1])}</span>`;
+ tipEl.classList.add('on');
+ const w=270,h=tipEl.offsetHeight;
+ let x=Math.min(Math.max(8,b.left+b.width/2-w/2),window.innerWidth-w-8),y=b.bottom+10;
+ if(y+h>window.innerHeight-8)y=Math.max(8,b.top-h-10);
+ tipEl.style.left=x+'px';tipEl.style.top=y+'px'}
+function hideTip(){tipEl.classList.remove('on');tipTarget=null}
+document.addEventListener('mouseover',e=>{const r=tipFor(e.target);if(!r){hideTip();return}if(r.el===tipTarget)return;tipTarget=r.el;showTip(r)});
+document.addEventListener('mouseout',e=>{if(!e.relatedTarget)hideTip()});
+document.addEventListener('mousedown',hideTip);
+document.addEventListener('scroll',hideTip,true);
+document.addEventListener('touchstart',e=>{const r=tipFor(e.target);if(!r)return;tipTarget=r.el;showTip(r);clearTimeout(tipTimer);tipTimer=setTimeout(hideTip,2600)},{passive:true});
+document.querySelectorAll('.ibt').forEach(b=>b.removeAttribute('title'));
 
 /* ---------- démarrage ---------- */
 renderLeft();renderTimeline();renderProps();updateTC();fitCanvas();draw();
