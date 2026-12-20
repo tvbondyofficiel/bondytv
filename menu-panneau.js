@@ -3,6 +3,7 @@
   st.id = "menu-panneau-css";
   st.textContent =
     "html body .bar nav>a.nav-home:not(.nav-pub):not(#_z):not(#_y),html body .bar nav>details.dd:not(.cpt):not(#_z):not(#_y),html body .bar nav>a.nav-participer:not(#_z):not(#_y){display:none!important}" +
+    "html body .bar nav>a.nav-acc-btn:not(#_z):not(#_y){background-color:#0d2a6b!important}" +
     "#mp{position:fixed;top:0;right:0;bottom:0;left:var(--mp-l,0);z-index:9998;background:#3e76d9;color:#fff;overflow-y:auto;font-family:Barlow,Arial,sans-serif;display:none}" +
     "#mp.on{display:block}" +
     "#mp .mp-h{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:22px 40px}" +
@@ -68,6 +69,10 @@
     btn.className = "nav-menu-btn"; btn.href = "/sommaire.html"; btn.textContent = "Menu";
     btn.addEventListener("click", toggle);
     bar.insertBefore(btn, bar.firstChild);
+    var acc = document.createElement("a");
+    acc.className = "nav-acc-btn"; acc.href = "/"; acc.textContent = "Accueil";
+    var mont = bar.querySelector("a.nav-montage");
+    bar.insertBefore(acc, mont || btn.nextSibling);
     function sync() { btn.style.setProperty("display", railOn() ? "none" : "", railOn() ? "important" : ""); }
     sync(); window.addEventListener("resize", sync);
   }
