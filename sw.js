@@ -1,4 +1,4 @@
-const VERSION = "bondy-tv-v931";
+const VERSION = "bondy-tv-v932";
 const SHELL = ["/", "/manifest.webmanifest", "/icons/icon-192.png", "/icons/icon-512.png", "/icons/apple-touch-icon.png"];
 
 self.addEventListener("install", (e) => {
@@ -28,7 +28,7 @@ self.addEventListener("fetch", (e) => {
       fetch(req).then((res) => {
         if (res && res.ok) { const copy = res.clone(); caches.open(VERSION).then((c) => c.put(req, copy)); }
         return res;
-      }).catch(() => caches.match(req).then((r) => r || caches.match("/")))
+      }).catch(() => caches.match(req).then((r) => r || (url.pathname === "/" ? caches.match("/") : Response.error())))
     );
     return;
   }
